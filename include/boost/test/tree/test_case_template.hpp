@@ -28,6 +28,11 @@
 #include <boost/mpl/for_each.hpp>
 #include <boost/mpl/identity.hpp>
 #include <boost/type.hpp>
+#if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
+#include <boost/function/function0.hpp>
+#else
+#include <functional>
+#endif
 
 #if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
 #  include <boost/core/demangle.hpp>
