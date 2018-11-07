@@ -59,6 +59,13 @@ Boost.Test releases:
   In particular the instance given to `BOOST_CLASS_TEST_CASE` and `BOOST_PARAM_CLASS_TEST_CASE` should now be
   a `std::shared_ptr`, and the types `boost::unit_test::decorator::base_ptr` and
   `boost::unit_test::test_unit_fixture_ptr` are aliases of `std::shared_ptr`.
+* The forwarding headers that emit a deprecation message since Boost 1.71 have been removed. The header to include instead is
+
+  * `boost/test/unit_test.hpp` for `boost/test/auto_unit_test.hpp` and `boost/test/test_case_template.hpp`
+  * `boost/test/included/unit_test.hpp` for `boost/test/included/unit_test_framework.hpp`
+  * `boost/test/tools/floating_point_comparison.hpp` for `boost/test/floating_point_comparison.hpp`
+  * `boost/test/tools/output_test_stream.hpp` for `boost/test/output_test_stream.hpp`
+  * `boost/test/tools/assertion_result.hpp` for `boost/test/predicate_result.hpp`
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]
