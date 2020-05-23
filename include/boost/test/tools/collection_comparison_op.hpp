@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/utils/boost_helpers.hpp>
 #include <boost/test/tools/assertion.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/utils/is_forward_iterable.hpp>
 #include <boost/test/utils/is_cstring.hpp>
@@ -408,12 +409,12 @@ public:                                                             \
               typename is_c_array<Lhs>::type,                       \
               typename is_c_array<Rhs>::type                        \
           >::value,                                                 \
-          std::true_type,                                               \
+          std::true_type,                                  \
           typename                                                  \
               mpl::if_c<std::is_same<typename std::decay<Lhs>::type,          \
                                 typename std::decay<Rhs>::type>::value,  \
                         typename cctraits<OP>::is_specialized,      \
-                        std::false_type>::type                          \
+                        std::false_type>::type             \
           >::type is_specialized;                                   \
                                                                     \
     typedef name<typename t_Lhs_iterator_helper::value_type,        \

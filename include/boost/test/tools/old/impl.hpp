@@ -19,6 +19,7 @@
 #include <boost/test/unit_test_log.hpp>
 #include <boost/test/tools/assertion_result.hpp>
 #include <boost/test/tools/floating_point_comparison.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/tools/detail/fwd.hpp>
 #include <boost/test/tools/detail/print_helper.hpp>

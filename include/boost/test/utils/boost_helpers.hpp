@@ -100,4 +100,14 @@ private:
 
 
 
+#if !defined(BOOST_TEST_USE_BOOST)
+#define BOOST_DEDUCED_TYPENAME typename
+#define BOOST_CTOR_TYPENAME typename
+#endif
+
+// boost::ref
+// static_assert with or without message
+
+
+
 #endif /* BOOST_TEST_BOOST_HELPERS_HPP__ */

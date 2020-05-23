@@ -14,6 +14,7 @@
 
 // Boost.Test
 #include <boost/test/data/config.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 #include <boost/test/data/monomorphic/fwd.hpp>
 #include <boost/test/data/index_sequence.hpp>
 
