@@ -24,6 +24,7 @@
 
 #if defined(BOOST_TEST_FWD_ITERABLE_CXX03)
 // Boost
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <list>

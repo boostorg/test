@@ -115,7 +115,7 @@ namespace result_of {
 //! Result type of the join operation on datasets.
 template<typename DataSet1Gen, typename DataSet2Gen>
 struct join {
-    typedef monomorphic::join<typename DataSet1Gen::type,typename DataSet2Gen::type> type;
+    typedef monomorphic::join<typename DataSet1Gen::type, typename DataSet2Gen::type> type;
 };
 
 } // namespace result_of
@@ -127,7 +127,7 @@ template<typename DataSet1, typename DataSet2,
 inline typename result_of::join<mpl::identity<DataSet1>,mpl::identity<DataSet2>>::type
 operator+( DataSet1&& ds1, DataSet2&& ds2 )
 {
-    return join<DataSet1,DataSet2>( std::forward<DataSet1>( ds1 ),  std::forward<DataSet2>( ds2 ) );
+    return join<DataSet1,DataSet2>( std::forward<DataSet1>( ds1 ), std::forward<DataSet2>( ds2 ) );
 }
 
 //____________________________________________________________________________//

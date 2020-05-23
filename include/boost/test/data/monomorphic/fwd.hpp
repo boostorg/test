@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/data/config.hpp>
 #include <boost/test/data/size.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/utils/is_forward_iterable.hpp>
 

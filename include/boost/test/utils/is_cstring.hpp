@@ -13,6 +13,7 @@
 #define BOOST_TEST_UTILS_IS_CSTRING_HPP
 
 // Boost
+#include <boost/test/utils/boost_helpers.hpp>
 #include <type_traits>
 
 #include <boost/test/utils/basic_cstring/basic_cstring_fwd.hpp>

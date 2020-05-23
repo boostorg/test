@@ -18,6 +18,7 @@
 // Boost
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // Boost.Test
 #include <boost/test/utils/rtti.hpp>
