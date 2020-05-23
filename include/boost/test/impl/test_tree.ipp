@@ -15,6 +15,7 @@
 
 // Boost.Test
 #include <boost/detail/workaround.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/framework.hpp>
 #include <boost/test/results_collector.hpp>
