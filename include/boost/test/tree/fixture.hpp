@@ -14,13 +14,13 @@
 
 // Boost.Test
 #include <boost/test/detail/config.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <functional>
 #include <memory>
 #include <type_traits>
 #include <utility>
-#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
