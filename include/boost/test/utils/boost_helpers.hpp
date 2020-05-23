@@ -80,6 +80,10 @@ private:
 
 #include <boost/test/detail/config.hpp>
 
+#if (__cplusplus < 201103L)
+  #define BOOST_TEST_USE_BOOST
+#endif
+
 #undef BOOST_NO_CXX11_HDR_FUNCTIONAL
 
 
@@ -109,6 +113,7 @@ private:
 // static_assert with or without message
 // addressof
 // shared_ptr
+// bind
 
 
 

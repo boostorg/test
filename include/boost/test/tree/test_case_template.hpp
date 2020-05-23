@@ -28,19 +28,14 @@
 #include <boost/mpl/for_each.hpp>
 #include <boost/mpl/identity.hpp>
 #include <boost/type.hpp>
-#if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
-#include <boost/function/function0.hpp>
-#else
-#include <functional>
-#endif
 
 #if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
 #  include <boost/core/demangle.hpp>
 #endif
 
 // STL
-#include <string>   // for std::string
-#include <list>     // for std::list
+#include <string>
+#include <list>
 
 #if !defined(BOOST_NO_CXX11_VARIADIC_TEMPLATES) && \
     !defined(BOOST_NO_CXX11_AUTO_DECLARATIONS)
