@@ -14,6 +14,7 @@
 
 // Boost.Test
 #include <boost/test/data/config.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/data/monomorphic/generators/keywords.hpp>
 #include <boost/test/data/monomorphic/generate.hpp>

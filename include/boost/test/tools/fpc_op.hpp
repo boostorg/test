@@ -17,6 +17,7 @@
 
 #include <boost/test/tools/floating_point_comparison.hpp>
 #include <boost/test/tools/fpc_tolerance.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // Boost
 #include <type_traits>
@@ -173,7 +174,7 @@ compare_fpv( Lhs const& lhs, Rhs const& rhs, op::NE<Lhs,Rhs>* )
 
 #define DEFINE_FPV_COMPARISON( oper, name, rev, name_inverse )          \
 template<typename Lhs,typename Rhs>                                     \
-struct name<Lhs,Rhs,typename std::enable_if<                        \
+struct name<Lhs,Rhs, std::enable_if<                              \
     (fpc::tolerance_based<Lhs>::value &&                                \
      fpc::tolerance_based<Rhs>::value) ||                               \
     (fpc::tolerance_based<Lhs>::value &&                                \

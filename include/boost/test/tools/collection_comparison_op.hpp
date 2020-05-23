@@ -13,6 +13,7 @@
 #define BOOST_TEST_TOOLS_COLLECTION_COMPARISON_OP_HPP_050815GER
 
 // Boost.Test
+#include <boost/test/utils/boost_helpers.hpp>
 #include <boost/test/tools/assertion.hpp>
 
 #include <boost/test/utils/is_forward_iterable.hpp>
@@ -388,7 +389,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GE<L, R> >*
 
 #define DEFINE_COLLECTION_COMPARISON( oper, name, rev, name_inverse ) \
 template<typename Lhs,typename Rhs>                                 \
-struct name<Lhs,Rhs,typename std::enable_if<                    \
+struct name<Lhs,Rhs, typename std::enable_if<                 \
     unit_test::is_forward_iterable<Lhs>::value                      \
     &&   !unit_test::is_cstring_comparable<Lhs>::value              \
     && unit_test::is_forward_iterable<Rhs>::value                   \

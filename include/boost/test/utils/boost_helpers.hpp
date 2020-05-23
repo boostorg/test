@@ -78,6 +78,11 @@ private:
 } // namespace unit_test
 } // namespace boost
 
+#include <boost/test/detail/config.hpp>
+
+#undef BOOST_NO_CXX11_HDR_FUNCTIONAL
+
+
 #if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
 #include <boost/function/function0.hpp>
 #else
@@ -91,5 +96,8 @@ private:
 #else
 #define BOOST_TEST_FUNCTION std::function
 #endif
+
+
+
 
 #endif /* BOOST_TEST_BOOST_HELPERS_HPP__ */
