@@ -35,7 +35,7 @@ namespace op {
 
 #define DEFINE_CSTRING_COMPARISON( oper, name, rev, name_inverse )  \
 template<typename Lhs,typename Rhs>                                 \
-struct name<Lhs,Rhs, std::enable_if<                          \
+struct name<Lhs,Rhs, typename std::enable_if<                 \
     (   unit_test::is_cstring_comparable<Lhs>::value                \
      && unit_test::is_cstring_comparable<Rhs>::value)               \
     >::type >                                                       \
