@@ -109,7 +109,6 @@ private:
 #define BOOST_CTOR_TYPENAME typename
 #endif
 
-// boost::ref
 // static_assert with or without message
 // addressof
 // shared_ptr

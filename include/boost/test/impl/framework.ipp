@@ -21,6 +21,8 @@
 #include <boost/test/debug.hpp>
 #include <boost/test/unit_test_parameters.hpp>
 
+#include <boost/test/utils/boost_helpers.hpp>
+
 #include <boost/test/unit_test_log.hpp>
 #include <boost/test/unit_test_log_formatter.hpp>
 #include <boost/test/unit_test_monitor.hpp>
