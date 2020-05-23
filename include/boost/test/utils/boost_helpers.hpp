@@ -107,6 +107,9 @@ private:
 
 // boost::ref
 // static_assert with or without message
+// addressof
+// shared_ptr
+
 
 
 
