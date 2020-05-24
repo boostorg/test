@@ -20,10 +20,8 @@
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 #include <boost/test/utils/basic_cstring/io.hpp> // operator<<(boost::runtime::cstring)
 
-// Boost
-#include <memory>
-
 // STL
+#include <memory>
 #include <map>
 
 namespace boost {

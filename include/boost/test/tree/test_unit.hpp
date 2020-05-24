@@ -251,7 +251,7 @@ struct user_tc_method_invoker {
     void operator()() { ((*m_inst).*m_test_method)(); }
 
     std::shared_ptr<InstanceType> m_inst;
-    TestMethod               m_test_method;
+    TestMethod                         m_test_method;
 };
 
 } // namespace ut_detail

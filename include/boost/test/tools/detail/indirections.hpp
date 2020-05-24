@@ -21,8 +21,8 @@
 #include <boost/test/tools/assertion_result.hpp>
 #include <boost/test/utils/lazy_ostream.hpp>
 
-#include <memory>
 #include <list>
+#include <memory>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 

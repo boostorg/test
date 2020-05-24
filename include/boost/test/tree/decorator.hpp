@@ -25,9 +25,6 @@
 #include <boost/test/tools/assertion_result.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 
-// Boost
-#include <memory>
-
 #include <boost/test/detail/suppress_warnings.hpp>
 
 // STL

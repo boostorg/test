@@ -109,7 +109,7 @@ struct user_param_tc_method_invoker {
 
     // Data members
     std::shared_ptr<UserTestCase> m_inst;
-    test_method              m_test_method;
+    test_method                        m_test_method;
 };
 
 //____________________________________________________________________________//
@@ -153,7 +153,7 @@ make_test_case( void (UserTestCase::*test_method )( ParamType ),
                 const_string                           tc_name,
                 const_string                           tc_file,
                 std::size_t                            tc_line,
-                std::shared_ptr<UserTestCase> const& user_test_case,
+                std::shared_ptr<UserTestCase> const& user_test_case, // TODO breaks users' code
                 ParamIter                              par_begin,
                 ParamIter                              par_end )
 {
