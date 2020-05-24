@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/unit_test_log_formatter.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/utils/setcolor.hpp>
 

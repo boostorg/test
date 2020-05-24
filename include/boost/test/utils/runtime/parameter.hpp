@@ -186,7 +186,6 @@ public:
         // 
         ostr  << "  ";
         {
-
           BOOST_TEST_SCOPE_SETCOLOR( use_color, ostr, term_attr::BRIGHT, term_color::GREEN );
           ostr << p_name;
         }

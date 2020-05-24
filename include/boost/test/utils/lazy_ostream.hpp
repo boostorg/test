@@ -14,6 +14,7 @@
 // Boost.Test
 #include <boost/test/detail/config.hpp>
 #include <boost/test/tools/detail/print_helper.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <iosfwd>

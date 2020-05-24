@@ -987,7 +987,7 @@ setup_loggers()
             runtime_config::stream_holder& stream_logger = s_frk_state().m_log_sinks[format];
             if( runtime_config::has( runtime_config::btrt_log_sink ) ) {
                 // we remove all streams in this case, so we do not specify the format
-                std::function< void () > log_cleaner = []() { unit_test_log.set_stream( std::cout ); };
+                BOOST_TEST_FUNCTION< void () > log_cleaner = []() { unit_test_log.set_stream( std::cout ); };
                 stream_logger.setup( runtime_config::get<std::string>( runtime_config::btrt_log_sink ),
                                      log_cleaner );
             }
@@ -1117,7 +1117,7 @@ setup_loggers()
                     unit_test_log.set_threshold_level( format, formatter_log_level );
 
                     runtime_config::stream_holder& stream_logger = s_frk_state().m_log_sinks[format];
-                    std::function< void () > log_cleaner = [format]() { unit_test_log.set_stream( format, std::cout ); };
+                    BOOST_TEST_FUNCTION< void () > log_cleaner = [format]() { unit_test_log.set_stream( format, std::cout ); };
                     if( ++current_format_specs != utils::string_token_iterator() &&
                         current_format_specs->size() ) {
                         stream_logger.setup( *current_format_specs,
@@ -1172,7 +1172,7 @@ init( init_unit_test_func init_func, int argc, char* argv[] )
     results_reporter::set_format( runtime_config::get<output_format>( runtime_config::btrt_report_format ) );
 
     if( runtime_config::has( runtime_config::btrt_report_sink ) ) {
-        std::function< void () > report_cleaner = []() { results_reporter::set_stream( std::cerr ); };
+        BOOST_TEST_FUNCTION< void () > report_cleaner = []() { results_reporter::set_stream( std::cerr ); };
         s_frk_state().m_report_sink.setup( runtime_config::get<std::string>( runtime_config::btrt_report_sink ),
                                            report_cleaner );
     }

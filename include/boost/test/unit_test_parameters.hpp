@@ -103,7 +103,7 @@ public:
     }
 
     void            setup( const const_string& stream_name,
-                           std::function<void ()> const &cleaner_callback = std::function<void ()>() )
+                           BOOST_TEST_FUNCTION<void ()> const &cleaner_callback = BOOST_TEST_FUNCTION<void ()>() )
     {
         if(stream_name.empty())
             return;
@@ -138,7 +138,7 @@ public:
 
 private:
     struct callback_cleaner {
-        callback_cleaner(std::function<void ()> cleaner_callback)
+        callback_cleaner(BOOST_TEST_FUNCTION<void ()> cleaner_callback)
         : m_cleaner_callback(cleaner_callback)
         , m_file() {
         }
@@ -146,13 +146,13 @@ private:
             if( m_cleaner_callback )
                 m_cleaner_callback();
         }
-        std::function<void ()> m_cleaner_callback;
+        BOOST_TEST_FUNCTION<void ()> m_cleaner_callback;
         std::ofstream m_file;
     };
 
     // Data members
-    std::shared_ptr<callback_cleaner>   m_cleaner;
-    std::ostream*                         m_stream;
+    std::shared_ptr<callback_cleaner> m_cleaner;
+    std::ostream*                          m_stream;
 };
 
 } // namespace runtime_config

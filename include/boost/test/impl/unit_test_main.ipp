@@ -19,6 +19,7 @@
 #include <boost/test/framework.hpp>
 #include <boost/test/results_collector.hpp>
 #include <boost/test/results_reporter.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/tree/visitor.hpp>
 #include <boost/test/tree/test_unit.hpp>

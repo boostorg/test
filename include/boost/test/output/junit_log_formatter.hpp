@@ -16,8 +16,7 @@
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/unit_test_log_formatter.hpp>
 #include <boost/test/tree/test_unit.hpp>
-
-//#include <boost/test/results_collector.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <cstddef> // std::size_t

@@ -19,6 +19,7 @@
 #include <boost/test/results_reporter.hpp>
 #include <boost/test/results_collector.hpp>
 #include <boost/test/framework.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/output/plain_report_formatter.hpp>
 #include <boost/test/output/xml_report_formatter.hpp>
@@ -26,8 +27,6 @@
 #include <boost/test/tree/visitor.hpp>
 #include <boost/test/tree/test_unit.hpp>
 #include <boost/test/tree/traverse.hpp>
-
-#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <memory>

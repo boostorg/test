@@ -14,7 +14,6 @@
 
 // Boost.Test
 #include <boost/test/detail/config.hpp>
-#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <functional>

@@ -14,6 +14,7 @@
 
 // Boost.Test
 #include <boost/test/tree/observer.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <iosfwd>   // for std::ostream&

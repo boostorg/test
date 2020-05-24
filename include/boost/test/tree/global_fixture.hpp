@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/detail/config.hpp>
 #include <boost/test/detail/global_typedef.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/tree/observer.hpp>
 #include <boost/test/tree/fixture.hpp>

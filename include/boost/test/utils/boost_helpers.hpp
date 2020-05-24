@@ -78,37 +78,80 @@ private:
 } // namespace unit_test
 } // namespace boost
 
-#include <boost/test/detail/config.hpp>
-
 #if (__cplusplus < 201103L)
   #define BOOST_TEST_USE_BOOST
-#endif
-
-
-// std::function abstract
-#if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
-#include <boost/function/function0.hpp>
-#include <boost/function/function1.hpp>
-#include <boost/function/function2.hpp>
-#define BOOST_TEST_FUNCTION boost::function
+  #include <boost/config.hpp>
 #else
-#include <functional>
-#define BOOST_TEST_FUNCTION std::function
+  #if defined(BOOST_TEST_USE_BOOST)
+    #error "BOOST_TEST_USE_BOOST already defined"
+  #endif
+#endif
+
+// ************************************************************************** //
+// **************               macro indirections             ************** //
+// ************************************************************************** //
+
+// BOOST_TEST_ATTRIBUTE_UNUSED <-> BOOST_ATTRIBUTE_UNUSED
+#if defined(BOOST_TEST_USE_BOOST)
+  // from boost/config
+  #define BOOST_TEST_ATTRIBUTE_UNUSED BOOST_ATTRIBUTE_UNUSED
+#else
+  // clang
+  #define BOOST_TEST_ATTRIBUTE_UNUSED __attribute__((__unused__))
+#endif
+
+// BOOST_TEST_VERSION <-> BOOST_VERSION
+#if defined(BOOST_TEST_USE_BOOST)
+  #include <boost/version.hpp>
+  #define BOOST_TEST_VERSION BOOST_VERSION
+#else
+  #define BOOST_TEST_VERSION 107400
+#endif
+
+// BOOST_TEST_DEDUCED_TYPENAME <-> BOOST_DEDUCED_TYPENAME
+#if defined(BOOST_TEST_USE_BOOST)
+  #define BOOST_TEST_DEDUCED_TYPENAME BOOST_DEDUCED_TYPENAME
+  #define BOOST_TEST_CTOR_TYPENAME BOOST_CTOR_TYPENAME
+#else
+  #define BOOST_TEST_DEDUCED_TYPENAME typename
+  #define BOOST_TEST_CTOR_TYPENAME typename
 #endif
 
 
 
 
-#if !defined(BOOST_TEST_USE_BOOST)
-#define BOOST_DEDUCED_TYPENAME typename
-#define BOOST_CTOR_TYPENAME typename
+// ************************************************************************** //
+// **************               function indirections          ************** //
+// ************************************************************************** //
+
+// BOOST_TEST_FUNCTION <-> std::function/boost::function
+#if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
+  #include <boost/function/function0.hpp>
+  #include <boost/function/function1.hpp>
+  #include <boost/function/function2.hpp>
+  #define BOOST_TEST_FUNCTION boost::function
+#else
+  #include <functional>
+  #define BOOST_TEST_FUNCTION std::function
 #endif
+
+
+
+
 
 // static_assert with or without message
 // addressof
-// shared_ptr
 // bind
 
+// BOOST_NO_EXCEPTIONS
+// BOOST_NORETURN
+
+// BOOST_PLATFORM
+// BOOST_COMPILER
+// BOOST_STDLIB
+// BOOST_FALLTHROUGH
+// BOOST_NO_FENV_H
+// BOOST_JOIN
 
 
 

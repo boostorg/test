@@ -21,6 +21,7 @@
 #include <boost/test/utils/xml_printer.hpp>
 #include <boost/test/utils/string_cast.hpp>
 #include <boost/test/framework.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/tree/visitor.hpp>
 #include <boost/test/tree/traverse.hpp>
@@ -452,7 +453,7 @@ public:
                 m_stream  << "<property name=\"stl\" value" << utils::attr_value() << BOOST_STDLIB << " />" << std::endl;
 
                 std::ostringstream o;
-                o << BOOST_VERSION/100000 << "." << BOOST_VERSION/100 % 1000 << "." << BOOST_VERSION % 100;
+                o << BOOST_TEST_VERSION/100000 << "." << BOOST_TEST_VERSION/100 % 1000 << "." << BOOST_TEST_VERSION % 100;
                 m_stream  << "<property name=\"boost\" value" << utils::attr_value() << o.str() << " />" << std::endl;
                 m_stream  << "</properties>" << std::endl;
             }

@@ -16,6 +16,7 @@
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/utils/wrap_stringstream.hpp>
 #include <boost/test/tools/assertion_result.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
 #include <cstddef>          // for std::size_t

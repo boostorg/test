@@ -17,6 +17,7 @@
 
 // Boost.Test Runtime parameters
 #include <boost/test/utils/runtime/fwd.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // Boost.Test
 #include <boost/test/utils/string_cast.hpp>

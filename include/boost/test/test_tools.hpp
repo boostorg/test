@@ -14,8 +14,6 @@
 #ifndef BOOST_TEST_TOOLS_HPP_111812GER
 #define BOOST_TEST_TOOLS_HPP_111812GER
 
-#include <boost/config.hpp>
-
 // brings some compiler configuration like BOOST_PP_VARIADICS
 #include <boost/test/detail/config.hpp>
 
