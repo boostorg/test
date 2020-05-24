@@ -145,7 +145,7 @@ template<typename DataSet1, typename DataSet2,
 inline typename result_of::grid<mpl::identity<DataSet1>,mpl::identity<DataSet2>>::type
 operator*( DataSet1&& ds1, DataSet2&& ds2 )
 {
-    return grid<DataSet1,DataSet2>( std::forward<DataSet1>( ds1 ),  std::forward<DataSet2>( ds2 ) );
+    return grid<DataSet1, DataSet2>( std::forward<DataSet1>( ds1 ), std::forward<DataSet2>( ds2 ) );
 }
 
 //____________________________________________________________________________//
