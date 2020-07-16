@@ -509,7 +509,7 @@ init_unit_test_suite( int /*argc*/, char* /*argv*/[] )
     test->add( BOOST_TEST_CASE_TEMPLATE( io_test, io_test_types ) );
     test->add( BOOST_TEST_CASE_TEMPLATE( find_test, char_types ) );
     test->add( BOOST_TEST_CASE( &const_conversion ) );
-  
+
 #if defined(BOOST_TEST_STRING_VIEW)
     test->add( BOOST_TEST_CASE_TEMPLATE( string_view_support, char_types ) );
 #endif

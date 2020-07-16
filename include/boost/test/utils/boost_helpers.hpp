@@ -78,13 +78,21 @@ private:
 } // namespace unit_test
 } // namespace boost
 
-#if (__cplusplus < 201103L)
-  #define BOOST_TEST_USE_BOOST
-  #include <boost/config.hpp>
-#else
-  #if defined(BOOST_TEST_USE_BOOST)
-    #error "BOOST_TEST_USE_BOOST already defined"
+#if !defined(BOOST_TEST_USE_BOOST)
+    #if (__cplusplus < 201103L)
+        #define BOOST_TEST_USE_BOOST 1
+    #else
+        #define BOOST_TEST_USE_BOOST 0
+    #endif
+#endif
+
+
+// include boost/config if we are using boost
+#if BOOST_TEST_USE_BOOST==0
+  #if (__cplusplus < 201103L)
+    #error "Cannot use BOOST_TEST_USE_BOOST==0 for pre-C++11 compilers"
   #endif
+  #include <boost/config.hpp>
 #endif
 
 // ************************************************************************** //
@@ -92,7 +100,7 @@ private:
 // ************************************************************************** //
 
 // BOOST_TEST_ATTRIBUTE_UNUSED <-> BOOST_ATTRIBUTE_UNUSED
-#if defined(BOOST_TEST_USE_BOOST)
+#if BOOST_TEST_USE_BOOST==1
   // from boost/config
   #define BOOST_TEST_ATTRIBUTE_UNUSED BOOST_ATTRIBUTE_UNUSED
 #else
@@ -101,15 +109,15 @@ private:
 #endif
 
 // BOOST_TEST_VERSION <-> BOOST_VERSION
-#if defined(BOOST_TEST_USE_BOOST)
+#if BOOST_TEST_USE_BOOST==1
   #include <boost/version.hpp>
   #define BOOST_TEST_VERSION BOOST_VERSION
 #else
-  #define BOOST_TEST_VERSION 107400
+  #define BOOST_TEST_VERSION 107401
 #endif
 
 // BOOST_TEST_DEDUCED_TYPENAME <-> BOOST_DEDUCED_TYPENAME
-#if defined(BOOST_TEST_USE_BOOST)
+#if BOOST_TEST_USE_BOOST==1
   #define BOOST_TEST_DEDUCED_TYPENAME BOOST_DEDUCED_TYPENAME
   #define BOOST_TEST_CTOR_TYPENAME BOOST_CTOR_TYPENAME
 #else
@@ -125,7 +133,7 @@ private:
 // ************************************************************************** //
 
 // BOOST_TEST_FUNCTION <-> std::function/boost::function
-#if defined(BOOST_NO_CXX11_HDR_FUNCTIONAL)
+#if BOOST_TEST_USE_BOOST==1
   #include <boost/function/function0.hpp>
   #include <boost/function/function1.hpp>
   #include <boost/function/function2.hpp>
@@ -139,6 +147,8 @@ private:
 
 
 
+#define BOOST_TEST_PLATFORM BOOST_PLATFORM
+
 // static_assert with or without message
 // addressof
 // bind
@@ -146,7 +156,6 @@ private:
 // BOOST_NO_EXCEPTIONS
 // BOOST_NORETURN
 
-// BOOST_PLATFORM
 // BOOST_COMPILER
 // BOOST_STDLIB
 // BOOST_FALLTHROUGH
