@@ -13,9 +13,8 @@
 #define BOOST_TEST_CONFIG_HPP_071894GER
 
 // Boost configuration and tools/macros wrapper
-#include <boost/test/utils/boost_helpers.hpp>
 
-#include <boost/detail/workaround.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 #if defined(_WIN32) && !defined(BOOST_DISABLE_WIN32) && \
     (!defined(__COMO__) && !defined(__MWERKS__)      && \
@@ -32,11 +31,13 @@ class type_info;
 
 //____________________________________________________________________________//
 
+/* Does not seem to be used anywhere
 #if BOOST_WORKAROUND(BOOST_BORLANDC, BOOST_TESTED_AT(0x570)) || \
     BOOST_WORKAROUND(__IBMCPP__, BOOST_TESTED_AT(600))     || \
     (defined __sgi && BOOST_WORKAROUND(_COMPILER_VERSION, BOOST_TESTED_AT(730)))
 #  define BOOST_TEST_SHIFTED_LINE
 #endif
+*/
 
 //____________________________________________________________________________//
 

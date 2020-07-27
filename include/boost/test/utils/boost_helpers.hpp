@@ -78,6 +78,11 @@ private:
 } // namespace unit_test
 } // namespace boost
 
+#if !defined(BOOST_TEST_CONFIG_HPP_071894GER)
+/// @todo make it MSVC as well
+#warning "including without config"
+#endif
+
 #if !defined(BOOST_TEST_USE_BOOST)
     #if (__cplusplus < 201103L)
         #define BOOST_TEST_USE_BOOST 1
@@ -88,16 +93,24 @@ private:
 
 
 // include boost/config if we are using boost
-#if BOOST_TEST_USE_BOOST==0
-  #if (__cplusplus < 201103L)
-    #error "Cannot use BOOST_TEST_USE_BOOST==0 for pre-C++11 compilers"
-  #endif
+#if BOOST_TEST_USE_BOOST==1
   #include <boost/config.hpp>
+#else
+  #if (__cplusplus < 201103L)
+    #error "Cannot use BOOST_TEST_USE_BOOST==1 for pre-C++11 compilers"
+  #endif
 #endif
 
 // ************************************************************************** //
 // **************               macro indirections             ************** //
 // ************************************************************************** //
+
+#if BOOST_TEST_USE_BOOST==1
+  #include <boost/detail/workaround.hpp>
+#else
+  #define BOOST_WORKAROUND(x, y) (x) != 0 && (x y)
+  #define BOOST_TESTED_AT(x) != ((x) - (x))
+#endif
 
 // BOOST_TEST_ATTRIBUTE_UNUSED <-> BOOST_ATTRIBUTE_UNUSED
 #if BOOST_TEST_USE_BOOST==1
