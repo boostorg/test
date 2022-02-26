@@ -1387,7 +1387,7 @@ public:
 } // namespace detail
 
 int
-execution_monitor::catch_signals( std::function<int ()> const& F )
+execution_monitor::catch_signals( result_func_t const& F )
 {
     return detail::do_invoke( m_custom_translators , F );
 }

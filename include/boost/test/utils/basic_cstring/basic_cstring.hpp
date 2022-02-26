@@ -20,14 +20,12 @@
 #include <boost/test/utils/basic_cstring/basic_cstring_fwd.hpp>
 #include <boost/test/utils/basic_cstring/bcs_char_traits.hpp>
 
-// Boost
-#include <type_traits>
-
 // STL
 #include <string>
 
 #if defined(BOOST_TEST_STRING_VIEW)
 #include <string_view>
+#include <type_traits>
 #endif
 
 #include <boost/test/detail/suppress_warnings.hpp>

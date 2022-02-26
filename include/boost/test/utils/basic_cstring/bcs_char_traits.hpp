@@ -17,7 +17,6 @@
 
 // Boost
 #include <boost/test/detail/config.hpp>
-#include <boost/detail/workaround.hpp>
 #include <type_traits>
 
 // STL

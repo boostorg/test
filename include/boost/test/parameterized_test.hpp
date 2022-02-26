@@ -20,8 +20,6 @@
 #include <functional>
 #include <memory>
 
-#include <boost/bind/bind.hpp>
-
 #include <boost/test/detail/suppress_warnings.hpp>
 
 

@@ -86,6 +86,7 @@ private:
 #if !defined(BOOST_TEST_USE_BOOST)
     #if (__cplusplus < 201103L)
         #define BOOST_TEST_USE_BOOST 1
+#error
     #else
         #define BOOST_TEST_USE_BOOST 0
     #endif
@@ -136,6 +137,14 @@ private:
 #else
   #define BOOST_TEST_DEDUCED_TYPENAME typename
   #define BOOST_TEST_CTOR_TYPENAME typename
+#endif
+
+#if BOOST_TEST_USE_BOOST==1
+    #define BOOST_TEST_DELETED_FUNCTION BOOST_DELETED_FUNCTION
+    #define BOOST_TEST_DEFAULTED_FUNCTION BOOST_DEFAULTED_FUNCTION
+#else
+#   define BOOST_TEST_DELETED_FUNCTION(fun) fun = delete;
+#   define BOOST_TEST_DEFAULTED_FUNCTION(fun, body) fun = default;
 #endif
 
 
