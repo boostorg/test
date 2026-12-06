@@ -7,11 +7,52 @@
 
 [section:decorators Decorators]
 
+Commit 4e07a4a
+anandgupta0017
+anandgupta0017
+authored
+3 minutes ago
+Verified
+Update decorators.qbk
+develop
+1 parent 
+35bb91a
+ commit 
+4e07a4a
+1 file changed
+
++3
+-2
+Lines changed: 3 additions & 2 deletions
+File tree
+Filter files…
+doc/test_organization
+decorators.qbk
+Search within code
+ 
+‎doc/test_organization/decorators.qbk‎
++3
+-2
+Lines changed: 3 additions & 2 deletions
+Original file line number	Diff line number	Diff line change
+@@ -9,8 +9,9 @@
+
 "Decorator" is a uniform mechanism for updating various attributes of the automatically registered test units. These
 attributes affect how the test tree is processed during the execution of the test module and include test unit
+description, floating-point tolerance and the number of expected failures among others. They are listed in detail in
+the following sections.
 description, floating-point tolerance and the number of expected failures among others. They are listed in the
 [link boost_test.utf_reference.test_org_reference Test organization reference] and
 [link boost_test.testing_tools.summary Testing tools summary].
+
+[h4 Test case decorators]
+
+0 commit comments
+Comments
+0
+ (0)
+Comment
+You're not receiving notifications from this thread.
 
 [h4 Test case decorators]
 
