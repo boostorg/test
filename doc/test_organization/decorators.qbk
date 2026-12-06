@@ -9,8 +9,9 @@
 
 "Decorator" is a uniform mechanism for updating various attributes of the automatically registered test units. These
 attributes affect how the test tree is processed during the execution of the test module and include test unit
-description, floating-point tolerance and the number of expected failures among others. They are listed in detail in
-the following sections.
+description, floating-point tolerance and the number of expected failures among others. They are listed in the
+[link boost_test.utf_reference.test_org_reference Test organization reference] and
+[link boost_test.testing_tools.summary Testing tools summary].
 
 [h4 Test case decorators]
 
