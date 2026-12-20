@@ -40,6 +40,9 @@
 #include <iostream>
 #include <fstream>
 #include <set>
+#include <iomanip>
+#include <locale>
+#include <sstream>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -254,7 +257,7 @@ public:
         // test case name and time taken
         m_stream
             << " name"      << utils::attr_value() << name
-            << " time"      << utils::attr_value() << double(tr->p_duration_microseconds) * 1E-6
+            << " time"      << utils::attr_value() << format_duration(tr->p_duration_microseconds)
             << ">" << std::endl;
     }
 
@@ -441,7 +444,7 @@ public:
                      - tr.p_test_cases_aborted // failed is not aborted in the Junit sense
               << " id"        << utils::attr_value() << m_id++
               << " name"      << utils::attr_value() << tu_name_normalize(ts.p_name)
-              << " time"      << utils::attr_value() << (tr.p_duration_microseconds * 1E-6)
+              << " time"      << utils::attr_value() << format_duration(tr.p_duration_microseconds)
               << ">" << std::endl;
 
             if(m_display_build_info)
@@ -483,6 +486,16 @@ public:
     }
 
 private:
+    // JUnit time attributes are decimal seconds, without an exponent.
+    static std::string format_duration( counter_t microseconds )
+    {
+        std::ostringstream os;
+        os.imbue( std::locale::classic() );
+        os << microseconds / 1000000 << '.'
+           << std::setfill('0') << std::setw(6) << microseconds % 1000000;
+        return os.str();
+    }
+
     // Data members
     std::ostream& m_stream;
     test_unit const& m_ts;
