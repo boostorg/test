@@ -42,6 +42,8 @@ Boost.Test releases:
 [h5 New features]
 
 * remove dependency on Boost.StaticAssert
+* remove dependency on Boost.Algorithm
+
 
 [h5 Breaking changes]
 

@@ -9,7 +9,6 @@ project(boost_test VERSION "${BOOST_SUPERPROJECT_VERSION}" LANGUAGES CXX)
 # Dependencies (please retain formatting, one target per line, no punct.)
 
 set(_boost_test_dependencies
-  Boost::algorithm
   Boost::assert
   Boost::bind
   Boost::config
