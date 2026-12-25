@@ -16,6 +16,7 @@
 #define BOOST_TEST_MODULE Named function parameters test
 #include <boost/test/unit_test.hpp>
 #include <boost/test/utils/named_params.hpp>
+#include <type_traits>
 namespace utf = boost::unit_test;
 namespace nfp = boost::nfp;
 
@@ -441,7 +442,7 @@ nfp::keyword<struct k4_t> k4;
 template<typename T, typename D, typename Params, typename KW>
 void dotest0( Params const&, KW const& )
 {
-    typedef boost::is_same<typename nfp::param_type<Params,KW,D>::type,T> check;
+    typedef std::is_same<typename nfp::param_type<Params,KW,D>::type,T> check;
     BOOST_TEST( check::value );
 }
 

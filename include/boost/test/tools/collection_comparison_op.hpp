@@ -19,10 +19,8 @@
 #include <boost/test/utils/is_cstring.hpp>
 
 // Boost
-#include <boost/mpl/bool.hpp>
+#include <type_traits>
 #include <boost/mpl/if.hpp>
-#include <boost/utility/enable_if.hpp>
-#include <boost/type_traits/decay.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -37,21 +35,21 @@ namespace assertion {
 // ************************************************************************** //
 
 template<typename T>
-struct specialized_compare : public mpl::false_ {};
+struct specialized_compare : public std::false_type {};
 
 template <typename T>
-struct is_c_array : public mpl::false_ {};
+struct is_c_array : public std::false_type {};
 
 template<typename T, std::size_t N>
-struct is_c_array<T [N]> : public mpl::true_ {};
+struct is_c_array<T [N]> : public std::true_type {};
 
 template<typename T, std::size_t N>
-struct is_c_array<T (&)[N]> : public mpl::true_ {};
+struct is_c_array<T (&)[N]> : public std::true_type {};
 
 #define BOOST_TEST_SPECIALIZED_COLLECTION_COMPARE(Col)          \
 namespace boost { namespace test_tools { namespace assertion {  \
 template<>                                                      \
-struct specialized_compare<Col> : public mpl::true_ {};         \
+struct specialized_compare<Col> : public std::true_type {};         \
 }}}                                                             \
 /**/
 
@@ -64,7 +62,7 @@ namespace op {
 template <typename OP, bool can_be_equal, bool prefer_shorter,
           typename Lhs, typename Rhs>
 inline
-typename boost::enable_if_c<
+typename std::enable_if<
        unit_test::is_forward_iterable<Lhs>::value && !unit_test::is_cstring<Lhs>::value
     && unit_test::is_forward_iterable<Rhs>::value && !unit_test::is_cstring<Rhs>::value,
     assertion_result>::type
@@ -129,7 +127,7 @@ lexicographic_compare( Lhs const& lhs, Rhs const& rhs )
 template <typename OP, bool can_be_equal, bool prefer_shorter,
           typename Lhs, typename Rhs>
 inline
-typename boost::enable_if_c<
+typename std::enable_if<
     (unit_test::is_cstring<Lhs>::value || unit_test::is_cstring<Rhs>::value),
     assertion_result>::type
 lexicographic_compare( Lhs const& lhs, Rhs const& rhs )
@@ -150,7 +148,7 @@ lexicographic_compare( Lhs const& lhs, Rhs const& rhs )
 
 template <typename OP, typename Lhs, typename Rhs>
 inline
-typename boost::enable_if_c<
+typename std::enable_if<
        unit_test::is_forward_iterable<Lhs>::value && !unit_test::is_cstring<Lhs>::value
     && unit_test::is_forward_iterable<Rhs>::value && !unit_test::is_cstring<Rhs>::value,
     assertion_result>::type
@@ -192,7 +190,7 @@ element_compare( Lhs const& lhs, Rhs const& rhs )
 // In case string comparison is branching here
 template <typename OP, typename Lhs, typename Rhs>
 inline
-typename boost::enable_if_c<
+typename std::enable_if<
     (unit_test::is_cstring<Lhs>::value || unit_test::is_cstring<Rhs>::value),
     assertion_result>::type
 element_compare( Lhs const& lhs, Rhs const& rhs )
@@ -296,7 +294,7 @@ struct cctraits<op::GE<Lhs, Rhs> > {
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*, mpl::true_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*, std::true_type )
 {
     return assertion::op::element_compare<op::EQ<L, R> >( lhs, rhs );
 }
@@ -305,7 +303,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*, std::false_type )
 {
     return lhs == rhs;
 }
@@ -314,7 +312,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::EQ<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::NE<L, R> >*, mpl::true_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::NE<L, R> >*, std::true_type )
 {
     return assertion::op::non_equality_compare<op::NE<L, R> >( lhs, rhs );
 }
@@ -323,7 +321,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::NE<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::NE<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::NE<L, R> >*, std::false_type )
 {
     return lhs != rhs;
 }
@@ -341,7 +339,7 @@ lexicographic_compare( Lhs const& lhs, Rhs const& rhs )
 
 template <typename Lhs, typename Rhs, typename OP>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<OP>*, mpl::true_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<OP>*, std::true_type )
 {
     return lexicographic_compare<OP>( lhs, rhs );
 }
@@ -350,7 +348,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<OP>*, mpl::true
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LT<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LT<L, R> >*, std::false_type )
 {
     return lhs < rhs;
 }
@@ -359,7 +357,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LT<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LE<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LE<L, R> >*, std::false_type )
 {
     return lhs <= rhs;
 }
@@ -368,7 +366,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::LE<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GT<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GT<L, R> >*, std::false_type )
 {
     return lhs > rhs;
 }
@@ -377,7 +375,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GT<L, R> >*
 
 template <typename Lhs, typename Rhs, typename L, typename R>
 inline assertion_result
-compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GE<L, R> >*, mpl::false_ )
+compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GE<L, R> >*, std::false_type )
 {
     return lhs >= rhs;
 }
@@ -390,7 +388,7 @@ compare_collections( Lhs const& lhs, Rhs const& rhs, boost::type<op::GE<L, R> >*
 
 #define DEFINE_COLLECTION_COMPARISON( oper, name, rev, name_inverse ) \
 template<typename Lhs,typename Rhs>                                 \
-struct name<Lhs,Rhs,typename boost::enable_if_c<                    \
+struct name<Lhs,Rhs,typename std::enable_if<                    \
     unit_test::is_forward_iterable<Lhs>::value                      \
     &&   !unit_test::is_cstring_comparable<Lhs>::value              \
     && unit_test::is_forward_iterable<Rhs>::value                   \
@@ -409,12 +407,12 @@ public:                                                             \
               typename is_c_array<Lhs>::type,                       \
               typename is_c_array<Rhs>::type                        \
           >::value,                                                 \
-          mpl::true_,                                               \
+          std::true_type,                                               \
           typename                                                  \
-              mpl::if_c<is_same<typename decay<Lhs>::type,          \
-                                typename decay<Rhs>::type>::value,  \
+              mpl::if_c<std::is_same<typename std::decay<Lhs>::type,          \
+                                typename std::decay<Rhs>::type>::value,  \
                         typename cctraits<OP>::is_specialized,      \
-                        mpl::false_>::type                          \
+                        std::false_type>::type                          \
           >::type is_specialized;                                   \
                                                                     \
     typedef name<typename t_Lhs_iterator_helper::value_type,        \

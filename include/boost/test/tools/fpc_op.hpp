@@ -19,9 +19,7 @@
 #include <boost/test/tools/fpc_tolerance.hpp>
 
 // Boost
-#include <boost/type_traits/common_type.hpp>
-#include <boost/type_traits/is_arithmetic.hpp>
-#include <boost/utility/enable_if.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -175,16 +173,16 @@ compare_fpv( Lhs const& lhs, Rhs const& rhs, op::NE<Lhs,Rhs>* )
 
 #define DEFINE_FPV_COMPARISON( oper, name, rev, name_inverse )          \
 template<typename Lhs,typename Rhs>                                     \
-struct name<Lhs,Rhs,typename boost::enable_if_c<                        \
+struct name<Lhs,Rhs,typename std::enable_if<                        \
     (fpc::tolerance_based<Lhs>::value &&                                \
      fpc::tolerance_based<Rhs>::value) ||                               \
     (fpc::tolerance_based<Lhs>::value &&                                \
-     boost::is_arithmetic<Rhs>::value) ||                               \
-    (boost::is_arithmetic<Lhs>::value &&                                \
+     std::is_arithmetic<Rhs>::value) ||                               \
+    (std::is_arithmetic<Lhs>::value &&                                \
      fpc::tolerance_based<Rhs>::value)                                  \
      >::type> {                                                         \
 public:                                                                 \
-    typedef typename common_type<Lhs,Rhs>::type FPT;                    \
+    typedef typename std::common_type<Lhs,Rhs>::type FPT;                    \
     typedef name<Lhs,Rhs> OP;                                           \
     typedef name_inverse<Lhs, Rhs> inverse;                             \
                                                                         \

@@ -17,8 +17,7 @@
 #include <boost/test/utils/string_cast.hpp>
 
 // Boost
-#include <boost/type_traits/remove_reference.hpp>
-#include <boost/type_traits/remove_const.hpp>
+#include <type_traits>
 
 #include <boost/bind/bind.hpp>
 #include <boost/function/function1.hpp>
@@ -130,7 +129,7 @@ make_test_case( boost::function<void (ParamType)> const& test_func,
 
 template<typename ParamType, typename ParamIter>
 inline ut_detail::param_test_case_generator<
-    BOOST_DEDUCED_TYPENAME remove_const<BOOST_DEDUCED_TYPENAME remove_reference<ParamType>::type>::type,ParamIter>
+    BOOST_DEDUCED_TYPENAME std::remove_const<BOOST_DEDUCED_TYPENAME std::remove_reference<ParamType>::type>::type,ParamIter>
 make_test_case( void (*test_func)( ParamType ),
                 const_string  tc_name,
                 const_string  tc_file,
@@ -138,7 +137,7 @@ make_test_case( void (*test_func)( ParamType ),
                 ParamIter     par_begin,
                 ParamIter     par_end )
 {
-    typedef BOOST_DEDUCED_TYPENAME remove_const<BOOST_DEDUCED_TYPENAME remove_reference<ParamType>::type>::type param_value_type;
+    typedef BOOST_DEDUCED_TYPENAME std::remove_const<BOOST_DEDUCED_TYPENAME std::remove_reference<ParamType>::type>::type param_value_type;
     return ut_detail::param_test_case_generator<param_value_type,ParamIter>( test_func, tc_name, tc_file, tc_line, par_begin, par_end );
 }
 
@@ -146,7 +145,7 @@ make_test_case( void (*test_func)( ParamType ),
 
 template<typename UserTestCase,typename ParamType, typename ParamIter>
 inline ut_detail::param_test_case_generator<
-    BOOST_DEDUCED_TYPENAME remove_const<BOOST_DEDUCED_TYPENAME remove_reference<ParamType>::type>::type,ParamIter>
+    BOOST_DEDUCED_TYPENAME std::remove_const<BOOST_DEDUCED_TYPENAME std::remove_reference<ParamType>::type>::type,ParamIter>
 make_test_case( void (UserTestCase::*test_method )( ParamType ),
                 const_string                           tc_name,
                 const_string                           tc_file,
@@ -155,7 +154,7 @@ make_test_case( void (UserTestCase::*test_method )( ParamType ),
                 ParamIter                              par_begin,
                 ParamIter                              par_end )
 {
-    typedef BOOST_DEDUCED_TYPENAME remove_const<BOOST_DEDUCED_TYPENAME remove_reference<ParamType>::type>::type param_value_type;
+    typedef BOOST_DEDUCED_TYPENAME std::remove_const<BOOST_DEDUCED_TYPENAME std::remove_reference<ParamType>::type>::type param_value_type;
     return ut_detail::param_test_case_generator<param_value_type,ParamIter>(
                ut_detail::user_param_tc_method_invoker<UserTestCase,ParamType>( user_test_case, test_method ),
                tc_name,

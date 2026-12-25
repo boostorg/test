@@ -19,7 +19,7 @@
 #include <boost/test/utils/basic_cstring/compare.hpp>
 
 // Boost
-#include <boost/utility/enable_if.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -36,7 +36,7 @@ namespace op {
 
 #define DEFINE_CSTRING_COMPARISON( oper, name, rev, name_inverse )  \
 template<typename Lhs,typename Rhs>                                 \
-struct name<Lhs,Rhs,typename boost::enable_if_c<                    \
+struct name<Lhs,Rhs,typename std::enable_if<                    \
     (   unit_test::is_cstring_comparable<Lhs>::value                \
      && unit_test::is_cstring_comparable<Rhs>::value)               \
     >::type >                                                       \

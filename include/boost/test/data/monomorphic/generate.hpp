@@ -17,6 +17,7 @@
 #include <boost/test/data/monomorphic/fwd.hpp>
 
 #include <boost/core/ref.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -98,7 +99,7 @@ private:
 
 //! A generated dataset is a dataset.
 template<typename Generator>
-struct is_dataset<generated_by<Generator>> : mpl::true_ {};
+struct is_dataset<generated_by<Generator>> : std::true_type {};
 
 } // namespace monomorphic
 } // namespace data

@@ -22,10 +22,8 @@
 // Boost
 #include <boost/mpl/or.hpp>
 #include <boost/static_assert.hpp>
-#include <boost/type_traits/is_array.hpp>
-#include <boost/type_traits/is_function.hpp>
-#include <boost/type_traits/is_abstract.hpp>
-#include <boost/type_traits/has_left_shift.hpp>
+#include <type_traits>
+#include <utility>
 
 #include <ios>
 #include <iostream>
@@ -51,9 +49,20 @@ namespace tt_detail {
 // ************************************************************************** //
 
     namespace impl {
+        // detects if "ostr << t" is a valid expression
+        struct has_left_shift_impl {
+            template <class U>
+            static auto test( int ) -> decltype( std::declval<std::ostream&>() << std::declval<U const&>(), std::true_type() );
+            template <class U>
+            static std::false_type test( ... );
+        };
+
+        template <class T>
+        struct has_left_shift : decltype( has_left_shift_impl::test<T>( 0 ) ) {};
+
         template <class T>
         std::ostream& boost_test_print_type(std::ostream& ostr, T const& t) {
-            BOOST_STATIC_ASSERT_MSG( (boost::has_left_shift<std::ostream,T>::value),
+            BOOST_STATIC_ASSERT_MSG( (has_left_shift<T>::value),
                                     "Type has to implement operator<< to be printable");
             ostr << t;
             return ostr;
@@ -85,7 +94,7 @@ template<typename T>
 struct print_log_value {
     void    operator()( std::ostream& ostr, T const& t )
     {
-        typedef typename mpl::or_<is_array<T>,is_function<T>,is_abstract<T> >::type cant_use_nl;
+        typedef typename std::integral_constant<bool, std::is_array<T>::value || std::is_function<T>::value || std::is_abstract<T>::value >::type cant_use_nl;
 
         std::streamsize old_precision = set_precision( ostr, cant_use_nl() );
 
@@ -97,7 +106,7 @@ struct print_log_value {
             ostr.precision( old_precision );
     }
 
-    std::streamsize set_precision( std::ostream& ostr, mpl::false_ )
+    std::streamsize set_precision( std::ostream& ostr, std::false_type )
     {
         if( std::numeric_limits<T>::is_specialized && std::numeric_limits<T>::radix == 2 )
             return ostr.precision( 2 + std::streamsize(std::numeric_limits<T>::digits) * 301/1000 );
@@ -118,7 +127,7 @@ struct print_log_value {
         return (std::streamsize)-1;
     }
 
-    std::streamsize set_precision( std::ostream&, mpl::true_ ) { return (std::streamsize)-1; }
+    std::streamsize set_precision( std::ostream&, std::true_type ) { return (std::streamsize)-1; }
 };
 
 //____________________________________________________________________________//

@@ -23,18 +23,13 @@
 #include <boost/test/utils/rtti.hpp>
 #include <boost/test/utils/assign_op.hpp>
 
-#include <boost/type_traits/remove_reference.hpp>
-#include <boost/type_traits/remove_cv.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/throw_exception.hpp>
 
 // Boost
 #include <boost/mpl/if.hpp>
 #include <boost/mpl/or.hpp>
-#include <boost/type_traits/is_same.hpp>
-#include <boost/type_traits/remove_cv.hpp>
-#include <boost/utility/enable_if.hpp>
-#include <boost/mpl/bool.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -60,13 +55,13 @@ template<typename NP1,typename NP2>                             struct named_par
 /// is_named_param_pack<T>::value is true if T is parameters pack
 
 template<typename T>
-struct is_named_param_pack : public mpl::false_ {};
+struct is_named_param_pack : public std::false_type {};
 
 template<typename T, typename unique_id, typename RefType>
-struct is_named_param_pack<named_parameter<T,unique_id,RefType> > : public mpl::true_ {};
+struct is_named_param_pack<named_parameter<T,unique_id,RefType> > : public std::true_type {};
 
 template<typename NP, typename Rest>
-struct is_named_param_pack<named_parameter_combine<NP,Rest> > : public mpl::true_ {};
+struct is_named_param_pack<named_parameter_combine<NP,Rest> > : public std::true_type {};
 
 // ************************************************************************** //
 // **************                  param_type                  ************** //
@@ -77,14 +72,14 @@ struct is_named_param_pack<named_parameter_combine<NP,Rest> > : public mpl::true
 
 template<typename NP, typename Keyword, typename DefaultType=void>
 struct param_type
-: mpl::if_<typename is_same<typename NP::id,typename Keyword::id>::type,
-           typename remove_cv<typename NP::data_type>::type,
+: mpl::if_<typename std::is_same<typename NP::id,typename Keyword::id>::type,
+           typename std::remove_cv<typename NP::data_type>::type,
            DefaultType> {};
 
 template<typename NP, typename Rest, typename Keyword, typename DefaultType>
 struct param_type<named_parameter_combine<NP,Rest>,Keyword,DefaultType>
-: mpl::if_<typename is_same<typename NP::id,typename Keyword::id>::type,
-           typename remove_cv<typename NP::data_type>::type,
+: mpl::if_<typename std::is_same<typename NP::id,typename Keyword::id>::type,
+           typename std::remove_cv<typename NP::data_type>::type,
            typename param_type<Rest,Keyword,DefaultType>::type> {};
 
 // ************************************************************************** //
@@ -95,11 +90,11 @@ struct param_type<named_parameter_combine<NP,Rest>,Keyword,DefaultType>
 /// to the Keyword
 
 template<typename NP, typename Keyword>
-struct has_param : is_same<typename NP::id,typename Keyword::id> {};
+struct has_param : std::is_same<typename NP::id,typename Keyword::id> {};
 
 template<typename NP, typename Rest, typename Keyword>
 struct has_param<named_parameter_combine<NP,Rest>,Keyword>
-: mpl::or_<typename is_same<typename NP::id,typename Keyword::id>::type,
+: mpl::or_<typename std::is_same<typename NP::id,typename Keyword::id>::type,
            typename has_param<Rest,Keyword>::type> {};
 
 // ************************************************************************** //
@@ -330,7 +325,7 @@ struct typed_keyword<bool,unique_id,required>
 // ************************************************************************** //
 
 template<typename T, typename Params, typename Keyword>
-inline typename enable_if_c<!has_param<Params,Keyword>::value,void>::type
+inline typename std::enable_if<!has_param<Params,Keyword>::value,void>::type
 opt_assign( T& /*target*/, Params const& /*p*/, Keyword /*k*/ )
 {
 }
@@ -338,7 +333,7 @@ opt_assign( T& /*target*/, Params const& /*p*/, Keyword /*k*/ )
 //____________________________________________________________________________//
 
 template<typename T, typename Params, typename Keyword>
-inline typename enable_if_c<has_param<Params,Keyword>::value,void>::type
+inline typename std::enable_if<has_param<Params,Keyword>::value,void>::type
 opt_assign( T& target, Params const& p, Keyword k )
 {
     using namespace unit_test;
@@ -364,7 +359,7 @@ opt_get( Params const& p, Keyword k, T default_val )
 // ************************************************************************** //
 
 template<typename Params, typename NP>
-inline typename enable_if_c<!has_param<Params,keyword<typename NP::id> >::value,
+inline typename std::enable_if<!has_param<Params,keyword<typename NP::id> >::value,
 named_parameter_combine<NP,Params> >::type
 opt_append( Params const& params, NP const& np )
 {
@@ -374,7 +369,7 @@ opt_append( Params const& params, NP const& np )
 //____________________________________________________________________________//
 
 template<typename Params, typename NP>
-inline typename enable_if_c<has_param<Params,keyword<typename NP::id> >::value,Params>::type
+inline typename std::enable_if<has_param<Params,keyword<typename NP::id> >::value,Params>::type
 opt_append( Params const& params, NP const& )
 {
     return params;

@@ -26,7 +26,7 @@
 // Boost
 #include <boost/limits.hpp>
 #include <boost/numeric/conversion/conversion_traits.hpp> // for numeric::conversion_traits
-#include <boost/type_traits/is_array.hpp>
+#include <type_traits>
 
 #include <boost/preprocessor/repetition/repeat.hpp>
 #include <boost/preprocessor/arithmetic/add.hpp>
@@ -125,14 +125,14 @@ inline assertion_result equal_impl( wchar_t* left, wchar_t* right )       { retu
 struct equal_impl_frwd {
     template <typename Left, typename Right>
     inline assertion_result
-    call_impl( Left const& left, Right const& right, mpl::false_ ) const
+    call_impl( Left const& left, Right const& right, std::false_type ) const
     {
         return equal_impl( left, right );
     }
 
     template <typename Left, typename Right>
     inline assertion_result
-    call_impl( Left const& left, Right const& right, mpl::true_ ) const
+    call_impl( Left const& left, Right const& right, std::true_type ) const
     {
         return (*this)( right, &left[0] );
     }
@@ -141,7 +141,7 @@ struct equal_impl_frwd {
     inline assertion_result
     operator()( Left const& left, Right const& right ) const
     {
-        typedef typename is_array<Left>::type left_is_array;
+        typedef typename std::is_array<Left>::type left_is_array;
         return call_impl( left, right, left_is_array() );
     }
 };
@@ -282,7 +282,7 @@ struct comp_supertype {
     // value of integral type is promoted to the floating. The same for float and double
     // But we don't want to compare two values of integral types using this tool.
     typedef typename numeric::conversion_traits<FPT1,FPT2>::supertype type;
-    BOOST_STATIC_ASSERT_MSG( !is_integral<type>::value, "Only floating-point types can be compared!");
+    BOOST_STATIC_ASSERT_MSG( !std::is_integral<type>::value, "Only floating-point types can be compared!");
 };
 
 } // namespace tt_detail

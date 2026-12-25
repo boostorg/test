@@ -20,13 +20,7 @@
 #include <boost/limits.hpp>  // for std::numeric_limits
 #include <boost/static_assert.hpp>
 #include <boost/assert.hpp>
-#include <boost/mpl/bool.hpp>
-#include <boost/type_traits/is_floating_point.hpp>
-#include <boost/type_traits/is_array.hpp>
-#include <boost/type_traits/is_reference.hpp>
-#include <boost/type_traits/is_void.hpp>
-#include <boost/type_traits/conditional.hpp>
-#include <boost/utility/enable_if.hpp>
+#include <type_traits>
 
 // STL
 #include <iosfwd>
@@ -50,7 +44,7 @@ template <typename T, bool enabled>
 struct tolerance_based_delegate;
 
 template <typename T>
-struct tolerance_based_delegate<T, false> : mpl::false_ {};
+struct tolerance_based_delegate<T, false> : std::false_type {};
 
 // from https://stackoverflow.com/a/16509511/1617295
 template<typename T>
@@ -62,8 +56,8 @@ class is_abstract_class_or_function
 
 public:
     static const bool value =
-           !is_reference<T>::value
-        && !is_void<T>::value
+           !std::is_reference<T>::value
+        && !std::is_void<T>::value
         && (sizeof(test<T>(0)) == sizeof(Two));
 };
 
@@ -71,15 +65,14 @@ public:
 // prior to the specialization below
 template <typename T>
 struct tolerance_based_delegate<T, true>
-: mpl::bool_<
-    is_floating_point<T>::value ||
+: std::integral_constant<bool, std::is_floating_point<T>::value ||
     (!std::numeric_limits<T>::is_integer && std::numeric_limits<T>::is_specialized && !std::numeric_limits<T>::is_exact)>
 {};
 
 
 /*!@brief Indicates if a type can be compared using a tolerance scheme
  *
- * This is a metafunction that should evaluate to @c mpl::true_ if the type
+ * This is a metafunction that should evaluate to @c std::true_type if the type
  * @c T can be compared using a tolerance based method, typically for floating point
  * types.
  *
@@ -87,7 +80,7 @@ struct tolerance_based_delegate<T, true>
  * floating point (eg. boost.multiprecision).
  */
 template <typename T>
-struct tolerance_based : tolerance_based_delegate<T, !is_array<T>::value && !is_abstract_class_or_function<T>::value>::type {};
+struct tolerance_based : tolerance_based_delegate<T, !std::is_array<T>::value && !is_abstract_class_or_function<T>::value>::type {};
 
 // ************************************************************************** //
 // **************                 fpc::strength                ************** //
@@ -161,7 +154,7 @@ struct fpt_non_specialized_limits
 };
 
 template<typename FPT>
-struct fpt_limits : boost::conditional<std::numeric_limits<FPT>::is_specialized,
+struct fpt_limits : std::conditional<std::numeric_limits<FPT>::is_specialized,
                                        fpt_specialized_limits<FPT>,
                                        fpt_non_specialized_limits<FPT>
                                       >::type

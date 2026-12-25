@@ -20,8 +20,7 @@
 
 // Boost
 #include <boost/optional.hpp>
-#include <boost/utility/enable_if.hpp>
-#include <boost/type_traits/is_unsigned.hpp>
+#include <type_traits>
 
 // STL
 #include <limits>
@@ -94,8 +93,8 @@ namespace ds_detail {
 
 template<typename SampleType, typename StepType=SampleType>
 struct make_xrange {
-    static StepType    abs( StepType s, boost::true_type* )   { return s; }
-    static StepType    abs( StepType s, boost::false_type* )  { return std::abs(s); }
+    static StepType    abs( StepType s, std::true_type* )   { return s; }
+    static StepType    abs( StepType s, std::false_type* )  { return std::abs(s); }
 
     typedef xrange_t<SampleType, StepType> range_gen;
 
@@ -116,7 +115,7 @@ struct make_xrange {
             BOOST_TEST_DS_ASSERT( (step_val < 0) ^ (begin_val < *end_val), "Invalid step direction" );
 
             SampleType  abs_distance    = step_val < 0 ? begin_val - *end_val : *end_val-begin_val;
-            StepType    abs_step        = make_xrange::abs(step_val, (typename boost::is_unsigned<StepType>::type*)0 );
+            StepType    abs_step        = make_xrange::abs(step_val, (typename std::is_unsigned<StepType>::type*)0 );
             std::size_t s = static_cast<std::size_t>(abs_distance/abs_step);
 
             if( static_cast<SampleType>(s*abs_step) < abs_distance )
@@ -179,7 +178,7 @@ xrange( SampleType const& end_val )
 
 /// @overload boost::unit_test::data::xrange()
 template<typename SampleType, typename Params>
-inline typename enable_if_c<nfp::is_named_param_pack<Params>::value,
+inline typename std::enable_if<nfp::is_named_param_pack<Params>::value,
                             monomorphic::generated_by<monomorphic::xrange_t<SampleType>>>::type
 xrange( SampleType const& end_val, Params const& params )
 {
