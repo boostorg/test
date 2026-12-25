@@ -25,7 +25,6 @@
 #include <boost/test/tree/auto_registration.hpp>
 #include <boost/test/tree/global_fixture.hpp>
 
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/basic_cstring/io.hpp>
 
 #include <boost/test/unit_test_parameters.hpp>
@@ -110,7 +109,7 @@ test_unit::add_precondition( precondition_t const& pc )
 test_tools::assertion_result
 test_unit::check_preconditions() const
 {
-    BOOST_TEST_FOREACH( test_unit_id, dep_id, p_dependencies.get() ) {
+    for( test_unit_id dep_id : p_dependencies.get() ) {
         test_unit const& dep = framework::get( dep_id, TUT_ANY );
 
         if( !dep.is_enabled() ) {
@@ -133,7 +132,7 @@ test_unit::check_preconditions() const
         }
     }
 
-    BOOST_TEST_FOREACH( precondition_t, precondition, p_preconditions.get() ) {
+    for( precondition_t precondition : p_preconditions.get() ) {
         test_tools::assertion_result res = precondition( p_id );
         if( !res ) {
             test_tools::assertion_result res_out(false);
@@ -352,7 +351,7 @@ test_suite::remove( test_unit_id id )
 test_unit_id
 test_suite::get( const_string tu_name ) const
 {
-    BOOST_TEST_FOREACH( test_unit_id, id, m_children ) {
+    for( test_unit_id id : m_children ) {
         if( tu_name == framework::get( id, ut_detail::test_id_2_unit_type( id ) ).p_name.get() )
             return id;
     }

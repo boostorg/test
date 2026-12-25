@@ -23,7 +23,6 @@
 
 // Boost.Test
 #include <boost/test/utils/class_properties.hpp>
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/setcolor.hpp>
 
 // Boost
@@ -196,7 +195,7 @@ public:
           commandline_pretty_print(ostr, "    ", p_description) << '\n';
         }
 
-        BOOST_TEST_FOREACH( parameter_cla_id const&, id, cla_ids() ) {
+        for( parameter_cla_id const& id : cla_ids() ) {
             if( id.m_prefix == help_prefix )
                 continue;
 
@@ -451,7 +450,7 @@ private:
         if( this->p_value_hint.empty() ) {
             ostr << "<";
             bool first = true;
-            BOOST_TEST_FOREACH( cstring, name, m_valid_names ) {
+            for( cstring name : m_valid_names ) {
                 if( first )
                     first = false;
                 else

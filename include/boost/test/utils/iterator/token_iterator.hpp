@@ -25,7 +25,6 @@
 #include <boost/test/utils/iterator/input_iterator_facade.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 #include <boost/test/utils/named_params.hpp>
-#include <boost/test/utils/foreach.hpp>
 
 // STL
 #include <iosfwd>
@@ -101,7 +100,7 @@ public:
     {
         switch( m_type ) {
         case dt_char: {
-            BOOST_TEST_FOREACH( CharT, delim, m_delimeters )
+            for( CharT delim : m_delimeters )
                 if( CharCompare()( delim, c ) )
                     return true;
 

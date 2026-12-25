@@ -713,7 +713,7 @@ init( int& argc, char** argv )
     BOOST_TEST_I_CATCH( rt::ambiguous_param, ex ) {
         std::cerr << ex.msg << "\n Did you mean one of these?\n";
 
-        BOOST_TEST_FOREACH( rt::cstring, name, ex.m_amb_candidates )
+        for( rt::cstring name : ex.m_amb_candidates )
             std::cerr << "   " << name << "\n";
 
         BOOST_TEST_I_THROW( framework::nothing_to_test( boost::exit_exception_failure ) );
@@ -724,7 +724,7 @@ init( int& argc, char** argv )
         if( !ex.m_typo_candidates.empty() ) {
             std::cerr << " Did you mean one of these?\n";
 
-            BOOST_TEST_FOREACH( rt::cstring, name, ex.m_typo_candidates )
+            for( rt::cstring name : ex.m_typo_candidates )
                 std::cerr << "   " << name << "\n";
         }
         else if( parser ) {

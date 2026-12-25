@@ -9,6 +9,7 @@
 
 Boost.Test releases:
 
+* [link ref_CHANGE_LOG_3_26 Boost.Test v3.26 / boost 1.94]
 * [link ref_CHANGE_LOG_3_25 Boost.Test v3.25 / boost 1.93]
 * [link ref_CHANGE_LOG_3_24 Boost.Test v3.24 / boost 1.91]
 * [link ref_CHANGE_LOG_3_23 Boost.Test v3.23 / boost 1.90]
@@ -36,142 +37,12 @@ Boost.Test releases:
 * [link ref_CHANGE_LOG_3_1 Boost.Test v3.1 / boost 1.60]
 * [link ref_CHANGE_LOG_3_0 Boost.Test v3 / boost 1.59]
 
-[#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]
-
-[h5 New features]
-
-* `std::optional` and `std::nullopt_t` operands are now printed in the assertion messages, with the same output as
-  `boost::optional` and `boost::none_t`. Thanks to [@https://github.com/Flamefire Alexander Grund] for this feature.
+[#ref_CHANGE_LOG_3_26][h4 Boost.Test v3.26 / boost 1.94]
 
 [h5 Breaking changes]
 
-* The human readable log now reads ['"occurred in the following context"] instead of ['"occurred in a following context"]
-  when reporting an assertion that has a context. Tools that parse this output may need an update.
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 417] Bug in documentation formatting
-# [github_issue 495] Alternate signal stack: `--use_alt_stack=no` cannot prevent the install, and `SIGSTKSZ` sizing
-  aborts the test binary on musl
-
-# [pull_request 489] Add support for `std::optional`
-# [pull_request 493] doc: Fix formatting in API summary
-# [pull_request 496] Size the alternate signal stack from the kernel minimum, and stop discarding the caller's
-# [pull_request 498] Fix wording for failure in context
-
-[#ref_CHANGE_LOG_3_24][h4 Boost.Test v3.24 / boost 1.91]
-
-[h5 New features]
-
-* Boost.Test does not depend on Boost.StaticAssert anymore.
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 475] Comparing `std::optional` in `BOOST_TEST` is ambiguous until GCC 10
-# [github_issue 479] clang 22.1.0 dislikes the use of `__COUNTER__` with cpp standard 23
-
-# [pull_request 473] Explicitly ignore `getchar()` result
-# [pull_request 474] Remove dependencies on Boost.StaticAssert
-# [pull_request 476] Add friend operators for comparisons of `std::optional` with GCC < 10
-# [pull_request 480] Ignore `c2y-extensions` warning with Clang >= 22
-# [pull_request 482] Reapply "Remove dependencies on Boost.StaticAssert"
-
-[#ref_CHANGE_LOG_3_23][h4 Boost.Test v3.23 / boost 1.90]
-
-[h5 New features]
-
-* The CMake project has a new `BOOST_TEST_HEADERS_ONLY` option (`OFF` by default), that installs the headers only.
-  Thanks to [@https://github.com/hebasto Hennadii Stepanov] for this feature.
-* Support for the modular build structure of Boost.Build, thanks to [@https://github.com/grafikrobot René Ferdinand Rivera Morell].
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 465] Unit Test Framework doesn't build on Clang for Windows when warnings-as-errors is on
-
-# [pull_request 426] Add support for modular build structure
-# [pull_request 444] cmake: fix build warnings on windows
-# [pull_request 445] cmake: Add `BOOST_TEST_HEADERS_ONLY` configuration variable
-# [pull_request 461] Fix required CMake version
-# [pull_request 466] Disable more Clang warnings
-
-[#ref_CHANGE_LOG_3_22][h4 Boost.Test v3.22 / boost 1.88]
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 436] Build error: `execution_monitor.ipp: error: expected ')' before 'PRIxPTR'`
-
-# [pull_request 432] Rename method arguments to avoid collision with linux UAPI macro
-# [pull_request 437] Add additional paths to guarantee `BOOST_TEST_PRIxPTR` is defined
-# [pull_request 438] `execution_monitor.ipp`: follow-up fix for macOS
-# [pull_request 439] Include `<cstddef>` in `<boost/test/data/size.hpp>`
-
-[#ref_CHANGE_LOG_3_21][h4 Boost.Test v3.21 / boost 1.87]
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 430] dynamic link with clang causes `boost::runtime::arg_type_mismatch`
-
-# [pull_request 348] Remove `::boost::test_tools::tt_detail::dummy_cond`
-# [pull_request 431] Add `BOOST_SYMBOL_VISIBLE` to enum
-
-[#ref_CHANGE_LOG_3_20][h4 Boost.Test v3.20 / boost 1.86]
-
-[h5 Bugfixes and feature requests]
-
-# [pull_request 413] Don't use obsolete `predef/checks/predef.jam` B2 module
-# [pull_request 414] Don't use obsolete `predef/checks/predef.jam` B2 module
-# [pull_request 415] Fix `-Wundef` in configuration
-# [pull_request 421] Fix unused variable warning
-
-[#ref_CHANGE_LOG_3_19][h4 Boost.Test v3.19 / boost 1.85]
-
-[h5 Breaking changes]
-
-* The minimum C++ standard declared in the metadata of the library is now C++11 (it was C++03).
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 339] Library-specific `_NO_LIB` macros should be recognized and disable autolink
-# [github_issue 398] Overflow warning in `print_helper.hpp`
-
-# [pull_request 399] Fix overflow warning in `print_helper.hpp`
-# [pull_request 406] Respect library-specific `_NO_LIB` macros
-# [pull_request 407] Suppresses MSVC C4702 from `__builtin_unreachable()`
-
-[#ref_CHANGE_LOG_3_18][h4 Boost.Test v3.18 / boost 1.84]
-
-[h5 Breaking changes]
-
-* Boost.Test is not tested in C++03 mode anymore.
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 391] `execution_monitor.ipp` doesn't compile with glibc 2.17
-
-# [pull_request 390] Fix MSVC compiler warning
-# [pull_request 392] Fix definition of `BOOST_TEST_PRIxPTR` for glibc 2.2-2.17
-# [pull_request 400] Remove C++03 Testing and Fix Clang STL Failures
-
-[#ref_CHANGE_LOG_3_17][h4 Boost.Test v3.17 / boost 1.83]
-
-[h5 Bugfixes and feature requests]
-
-# [pull_request 353] Use portable `PRIxPTR` printf format for `uintptr_t`
-# [pull_request 374] Fix string construction
-# [pull_request 375] Use `BOOST_DEFAULTED_FUNCTION` on empty destructors
-# [pull_request 382] Fix `check_is_close_t` for C++23 `<stdfloat>` types
-# [pull_request 386] Fix 375 and 353 for older compilers
-
-[#ref_CHANGE_LOG_3_16][h4 Boost.Test v3.16 / boost 1.82]
-
-[h5 Bugfixes and feature requests]
-
-# [github_issue 357] Undefined behavior in `rfind`
-
-# [pull_request 360] Fix undefined behavior in `basic_cstring::rfind`
-# [pull_request 366] Fix for `sprintf` deprecation warning
-# [pull_request 372] Silence unused variable warnings
-# [pull_request 377] fixed link to `BOOST_IDENTITY_TYPE`
+* The header `boost/test/utils/foreach.hpp` and its macros `BOOST_TEST_FOREACH` and `BOOST_TEST_REVERSE_FOREACH`
+  have been removed. They were an internal utility of the library, which now uses range-based `for` loops.
 
 [#ref_CHANGE_LOG_3_15][h4 Boost.Test v3.15 / boost 1.79]
 

@@ -20,7 +20,6 @@
 #include <boost/test/utils/runtime/cla/argv_traverser.hpp>
 
 // Boost.Test
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/algorithm.hpp>
 #include <boost/test/detail/throw_exception.hpp>
 #include <boost/test/detail/global_typedef.hpp>
@@ -68,7 +67,7 @@ struct parameter_trie {
     {
         parameter_trie_ptr res;
 
-        BOOST_TEST_FOREACH( char, c, s )
+        for( char c : s )
             res = (res ? res->make_subtrie( c ) : make_subtrie( c ));
 
         return res;
@@ -431,11 +430,7 @@ public:
 
         ostr << "\n\n  The following parameters are supported:\n";
 
-        BOOST_TEST_FOREACH(
-            parameters_store::storage_type::value_type const&,
-            v,
-            parameters.all() )
-        {
+        for( parameters_store::storage_type::value_type const& v : parameters.all() ) {
             basic_param_ptr param = v.second;
             ostr << "\n";
             param->usage( ostr, m_negation_prefix, use_color);
@@ -452,11 +447,11 @@ private:
     build_trie( parameters_store const& parameters )
     {
         // Iterate over all parameters
-        BOOST_TEST_FOREACH( parameters_store::storage_type::value_type const&, v, parameters.all() ) {
+        for( parameters_store::storage_type::value_type const& v : parameters.all() ) {
             basic_param_ptr param = v.second;
 
             // Register all parameter's ids in trie.
-            BOOST_TEST_FOREACH( parameter_cla_id const&, id, param->cla_ids() ) {
+            for( parameter_cla_id const& id : param->cla_ids() ) {
                 // This is the trie corresponding to the prefix.
                 trie_ptr next_trie = m_param_trie[id.m_prefix];
                 if( !next_trie )
@@ -523,7 +518,7 @@ private:
         std::vector<trie_ptr> next_typo_candidates;
         trie_ptr next_trie;
 
-        BOOST_TEST_FOREACH( char, c, name ) {
+        for( char c : name ) {
             if( curr_trie ) {
                 // locate next subtrie corresponding to the char
                 next_trie = curr_trie->get_subtrie( c );
@@ -533,7 +528,7 @@ private:
                 else {
                     // Initiate search for typo candicates. We will account for 'wrong char' typo
                     // 'missing char' typo and 'extra char' typo
-                    BOOST_TEST_FOREACH( trie_per_char::value_type const&, typo_cand, curr_trie->m_subtrie ) {
+                    for( trie_per_char::value_type const& typo_cand : curr_trie->m_subtrie ) {
                         // 'wrong char' typo
                         typo_candidates.push_back( typo_cand.second );
 
@@ -550,7 +545,7 @@ private:
             }
             else {
                 // go over existing typo candidates and see if they are still viable
-                BOOST_TEST_FOREACH( trie_ptr, typo_cand, typo_candidates ) {
+                for( trie_ptr typo_cand : typo_candidates ) {
                     trie_ptr next_typo_cand = typo_cand->get_subtrie( c );
 
                     if( next_typo_cand )
@@ -568,12 +563,12 @@ private:
             typo_candidate_names.reserve( typo_candidates.size() );
 // !! ??            unique_typo_candidate.reserve( typo_candidates.size() );
 
-            BOOST_TEST_FOREACH( trie_ptr, trie_cand, typo_candidates ) {
+            for( trie_ptr trie_cand : typo_candidates ) {
                 // avoid ambiguos candidate trie
                 if( trie_cand->m_id_candidates.size() > 1 )
                     continue;
 
-                BOOST_TEST_FOREACH( parameter_cla_id const&, param_cand, trie_cand->m_id_candidates ) {
+                for( parameter_cla_id const& param_cand : trie_cand->m_id_candidates ) {
                     if( !unique_typo_candidate.insert( &param_cand ).second )
                         continue;
 
@@ -594,7 +589,7 @@ private:
 
         if( curr_trie->m_id_candidates.size() > 1 ) {
             std::vector<cstring> amb_names;
-            BOOST_TEST_FOREACH( parameter_cla_id const&, param_id, curr_trie->m_id_candidates )
+            for( parameter_cla_id const& param_id : curr_trie->m_id_candidates )
                 amb_names.push_back( param_id.m_tag );
 
 #ifndef BOOST_NO_CXX11_RVALUE_REFERENCES

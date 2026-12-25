@@ -19,7 +19,6 @@
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 #include <boost/test/utils/custom_manip.hpp>
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/basic_cstring/io.hpp>
 
 // Boost
@@ -64,7 +63,7 @@ print_escaped( std::ostream& where_to, const_string value )
     }
 #endif
 
-    BOOST_TEST_FOREACH( char, c, value ) {
+    for( char c : value ) {
         std::map<char,char const*>::const_iterator found_ref = char_type.find( c );
 
         if( found_ref != char_type.end() )

@@ -40,7 +40,6 @@
 #include <boost/test/utils/iterator/token_iterator.hpp>
 #endif
 
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/basic_cstring/io.hpp>
 #include <boost/test/utils/basic_cstring/compare.hpp>
 
@@ -162,7 +161,7 @@ assign_sibling_rank( test_unit_id tu_id, order_info_per_tu& tuoi )
     tu.p_sibling_rank.value = (std::numeric_limits<counter_t>::max)();
 
     counter_t new_rank = 1;
-    BOOST_TEST_FOREACH( test_unit_id, sibling_id, info.dependant_siblings )
+    for( test_unit_id sibling_id : info.dependant_siblings )
         new_rank = (std::max)(new_rank, assign_sibling_rank( sibling_id, tuoi ) + 1);
 
     return tu.p_sibling_rank.value = new_rank;
@@ -352,7 +351,7 @@ public:
     {
         const_cast<test_unit&>(tu).p_run_status.value = m_new_status == test_unit::RS_INVALID ? tu.p_default_status : m_new_status;
         if( m_dep_collector ) {
-            BOOST_TEST_FOREACH( test_unit_id, dep_id, tu.p_dependencies.get() ) {
+            for( test_unit_id dep_id : tu.p_dependencies.get() ) {
                 test_unit const& dep = framework::get( dep_id, TUT_ANY );
 
                 if( dep.p_run_status == tu.p_run_status )
@@ -402,7 +401,7 @@ parse_filters( test_unit_id master_tu_id, test_unit_id_list& tu_to_enable, test_
 
     std::vector<std::string> const& filters = runtime_config::get<std::vector<std::string> >( runtime_config::btrt_run_filters );
 
-    BOOST_TEST_FOREACH( const_string, filter, filters ) {
+    for( const_string filter : filters ) {
         BOOST_TEST_SETUP_ASSERT( !filter.is_empty(), "Invalid filter specification" );
 
         // each --run_test command may also be separated by a ':' (environment variable)
@@ -522,7 +521,7 @@ public:
         test_unit& tu = framework::get( tu_id, TUT_ANY );
 
         // collect all sibling dependencies from tu own list
-        BOOST_TEST_FOREACH( test_unit_id, dep_id, tu.p_dependencies.get() )
+        for( test_unit_id dep_id : tu.p_dependencies.get() )
             collect_dependant_siblings( tu_id, dep_id, master_tu_id, tuoi );
 
         if( tu.p_type != TUT_SUITE )
@@ -531,11 +530,11 @@ public:
         test_suite& ts = static_cast<test_suite&>(tu);
 
         // recursive call to children first
-        BOOST_TEST_FOREACH( test_unit_id, chld_id, ts.m_children )
+        for( test_unit_id chld_id : ts.m_children )
             deduce_siblings_order( chld_id, master_tu_id, tuoi );
 
         ts.m_ranked_children.clear();
-        BOOST_TEST_FOREACH( test_unit_id, chld_id, ts.m_children ) {
+        for( test_unit_id chld_id : ts.m_children ) {
             counter_t rank = assign_sibling_rank( chld_id, tuoi );
             ts.m_ranked_children.insert( std::make_pair( rank, chld_id ) );
         }
@@ -556,7 +555,7 @@ public:
         // go through list of children
         if( tu.p_type == TUT_SUITE ) {
             bool has_enabled_child = false;
-            BOOST_TEST_FOREACH( test_unit_id, chld_id, static_cast<test_suite const&>(tu).m_children )
+            for( test_unit_id chld_id : static_cast<test_suite const&>(tu).m_children )
                 has_enabled_child |= finalize_default_run_status( chld_id, tu.p_default_status );
 
             tu.p_default_status.value = has_enabled_child ? test_suite::RS_ENABLED : test_suite::RS_DISABLED;
@@ -574,7 +573,7 @@ public:
         // go through list of children
         if( tu.p_type == TUT_SUITE ) {
             bool has_enabled_child = false;
-            BOOST_TEST_FOREACH( test_unit_id, chld_id, static_cast<test_suite const&>(tu).m_children)
+            for( test_unit_id chld_id : static_cast<test_suite const&>(tu).m_children )
                 has_enabled_child |= finalize_run_status( chld_id );
 
             tu.p_run_status.value = has_enabled_child ? test_suite::RS_ENABLED : test_suite::RS_DISABLED;
@@ -667,7 +666,7 @@ public:
         execution_result result = unit_test_monitor_t::test_ok;
 
         if( !tu.is_enabled() ) {
-            BOOST_TEST_FOREACH( test_observer*, to, m_observers )
+            for( test_observer* to : m_observers )
                 to->test_unit_skipped( tu, "disabled" );
             return result;
         }
@@ -676,7 +675,7 @@ public:
         // successful execution of all dependencies
         if( timeout_microseconds == TIMEOUT_EXCEEDED ) {
             // notify all observers about skipped test unit
-            BOOST_TEST_FOREACH( test_observer*, to, m_observers )
+            for( test_observer* to : m_observers )
                 to->test_unit_skipped( tu, "timeout for the test unit is exceeded" );
 
             return unit_test_monitor_t::os_timeout;
@@ -688,7 +687,7 @@ public:
         test_tools::assertion_result const precondition_res = tu.check_preconditions();
         if( !precondition_res ) {
             // notify all observers about skipped test unit
-            BOOST_TEST_FOREACH( test_observer*, to, m_observers )
+            for( test_observer* to : m_observers )
                 to->test_unit_skipped( tu, precondition_res.message() );
 
             // It is not an error to skip the test if any of the parent tests
@@ -698,11 +697,11 @@ public:
         }
 
         // 20. Notify all observers about the start of the test unit
-        BOOST_TEST_FOREACH( test_observer*, to, m_observers )
+        for( test_observer* to : m_observers )
             to->test_unit_start( tu );
 
         // 30. Execute setup fixtures if any; any failure here leads to test unit abortion
-        BOOST_TEST_FOREACH( test_unit_fixture_ptr, F, tu.p_fixtures.get() ) {
+        for( test_unit_fixture_ptr F : tu.p_fixtures.get() ) {
             ut_detail::test_unit_id_restore restore_current_test_unit(m_curr_test_unit, tu.p_id);
             result = unit_test_monitor.execute_and_translate( boost::bind( &test_unit_fixture::setup, F ) );
             if( result != unit_test_monitor_t::test_ok )
@@ -731,7 +730,7 @@ public:
                 if( runtime_config::get<unsigned>( runtime_config::btrt_random_seed ) == 0 ) {
                     typedef std::pair<counter_t,test_unit_id> value_type;
 
-                    BOOST_TEST_FOREACH( value_type, chld, ts.m_ranked_children ) {
+                    for( value_type chld : ts.m_ranked_children ) {
                         // tu_timer.elapsed() returns nanosec, timeout and child_timeout in microsec
                         unsigned long int chld_timeout = child_timeout(
                             timeout_microseconds,
@@ -746,7 +745,7 @@ public:
                         elapsed_microseconds = static_cast<unsigned long int>( microsecond_wall_time(tu_timer.elapsed()) );
 
                         if( (timeout_microseconds > 0) && (elapsed_microseconds > timeout_microseconds) && (timeout_microseconds != TIMEOUT_EXCEEDED ) ) {
-                            BOOST_TEST_FOREACH( test_observer*, to, m_observers ) {
+                            for( test_observer* to : m_observers ) {
                                 to->test_unit_timed_out(tu);
                             }
                             result = (std::min)( result, unit_test_monitor_t::os_timeout );
@@ -776,7 +775,7 @@ public:
 
                         impl::random_shuffle( children_with_the_same_rank.begin(), children_with_the_same_rank.end(), rand_gen );
 
-                        BOOST_TEST_FOREACH( test_unit_id, chld, children_with_the_same_rank ) {
+                        for( test_unit_id chld : children_with_the_same_rank ) {
                             unsigned long int chld_timeout = child_timeout(
                                 timeout_microseconds,
                                 static_cast<unsigned long int>(microsecond_wall_time(tu_timer.elapsed())) );
@@ -789,7 +788,7 @@ public:
                             // we check for the time elapsed. If this is too high, we fail the current suite and return from here
                             elapsed_microseconds = static_cast<unsigned long int>( microsecond_wall_time(tu_timer.elapsed()) );
                             if( (timeout_microseconds > 0) && (elapsed_microseconds > timeout_microseconds) && (timeout_microseconds != TIMEOUT_EXCEEDED ) ) {
-                                BOOST_TEST_FOREACH( test_observer*, to, m_observers ) {
+                                for( test_observer* to : m_observers ) {
                                     to->test_unit_timed_out(tu);
                                 }
                                 result = (std::min)( result, unit_test_monitor_t::os_timeout );
@@ -825,7 +824,9 @@ public:
         // if run error is critical skip teardown, who knows what the state of the program at this point
         if( !unit_test_monitor.is_critical_error( result ) ) {
             // execute teardown fixtures if any in reverse order
-            BOOST_TEST_REVERSE_FOREACH( test_unit_fixture_ptr, F, tu.p_fixtures.get() ) {
+            test_unit::fixture_list_t const& fixtures = tu.p_fixtures.get();
+            for( test_unit::fixture_list_t::const_reverse_iterator it = fixtures.rbegin(); it != fixtures.rend(); ++it ) {
+                test_unit_fixture_ptr F = *it;
                 ut_detail::test_unit_id_restore restore_current_test_unit(m_curr_test_unit, tu.p_id);
                 result = (std::min)( result, unit_test_monitor.execute_and_translate( boost::bind( &test_unit_fixture::teardown, F ), 0 ) );
 
@@ -836,13 +837,13 @@ public:
 
         // notify all observers about abortion
         if( unit_test_monitor.is_critical_error( result ) ) {
-            BOOST_TEST_FOREACH( test_observer*, to, m_observers )
+            for( test_observer* to : m_observers )
                 to->test_aborted();
         }
 
         // notify all observers about completion
-        BOOST_TEST_REVERSE_FOREACH( test_observer*, to, m_observers )
-            to->test_unit_finish( tu, elapsed_microseconds );
+        for( observer_store::const_reverse_iterator it = m_observers.rbegin(); it != m_observers.rend(); ++it )
+            (*it)->test_unit_finish( tu, elapsed_microseconds );
 
         return result;
     }
@@ -951,13 +952,13 @@ unregister_global_fixture_and_configuration()
 {
     // we make a copy as the set will change in the iteration
     std::set<global_fixture*> gfixture_copy(s_frk_state().m_global_fixtures);
-    BOOST_TEST_FOREACH( global_fixture*, tuf, gfixture_copy ) {
+    for( global_fixture* tuf : gfixture_copy ) {
         tuf->unregister_from_framework();
     }
     s_frk_state().m_global_fixtures.clear();
 
     state::observer_store gobserver_copy(s_frk_state().m_observers);
-    BOOST_TEST_FOREACH( test_observer*, to, gobserver_copy ) {
+    for( test_observer* to : gobserver_copy ) {
         framework::deregister_observer( *to );
     }
     s_frk_state().m_observers.clear();
@@ -1023,7 +1024,7 @@ setup_loggers()
 
             bool is_first = true;
 
-            BOOST_TEST_FOREACH( const_string, current_multi_config, v_output_format ) {
+            for( const_string current_multi_config : v_output_format ) {
 
     #ifdef BOOST_TEST_SUPPORT_TOKEN_ITERATOR
 
@@ -1047,7 +1048,7 @@ setup_loggers()
                     }
                 }
 
-                BOOST_TEST_FOREACH( std::string const&, current_config, v_processed_tokens ) {
+                for( std::string const& current_config : v_processed_tokens ) {
 
                     utils::string_token_iterator current_format_specs( current_config, (utils::keep_empty_tokens,
                                                                                         utils::dropped_delimeters = ",",
@@ -1236,7 +1237,7 @@ finalize_setup_phase( test_unit_id master_tu_id )
 
         bool    visit( test_unit const& tu ) BOOST_OVERRIDE
         {
-            BOOST_TEST_FOREACH( decorator::base_ptr, d, tu.p_decorators.get() )
+            for( decorator::base_ptr d : tu.p_decorators.get() )
                 d->apply( const_cast<test_unit&>(tu) );
 
             return true;
@@ -1661,7 +1662,7 @@ run( test_unit_id id, bool continue_test )
         // indicates the framework that no test is in progress now if observers need to be notified
         impl::s_frk_state().m_test_in_progress = false;
         // unit_test::framework_init_observer will get cleared first
-        BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers ) {
+        for( test_observer* to : impl::s_frk_state().m_observers ) {
             BOOST_TEST_I_TRY {
                 ut_detail::test_unit_id_restore restore_current_test_unit(impl::s_frk_state().m_curr_test_unit, id);
                 unit_test_monitor_t::error_level result = unit_test_monitor.execute_and_translate( boost::bind( &test_observer::test_start, to, tcc.p_count, id ) );
@@ -1697,7 +1698,7 @@ run( test_unit_id id, bool continue_test )
         std::vector<test_unit_fixture_ptr> v_saved_fixture(entry_test_unit.p_fixtures.value.begin(),
                                                            entry_test_unit.p_fixtures.value.end());
 
-        BOOST_TEST_FOREACH( test_unit_fixture*, tuf, impl::s_frk_state().m_global_fixtures ) {
+        for( test_unit_fixture* tuf : impl::s_frk_state().m_global_fixtures ) {
             entry_test_unit.p_fixtures.value.insert( entry_test_unit.p_fixtures.value.begin(),
                                                      test_unit_fixture_ptr(new impl::global_fixture_handle(tuf)) );
         }
@@ -1737,9 +1738,10 @@ run( test_unit_id id, bool continue_test )
         // and this is a teardown, so assertions should not raise any exception otherwise an exception
         // might be raised in a dtor of a global fixture
         impl::s_frk_state().m_test_in_progress = false;
-        BOOST_TEST_REVERSE_FOREACH( test_observer*, to, impl::s_frk_state().m_observers ) {
+        state::observer_store const& observers = impl::s_frk_state().m_observers;
+        for( state::observer_store::const_reverse_iterator it = observers.rbegin(); it != observers.rend(); ++it ) {
             ut_detail::test_unit_id_restore restore_current_test_unit(impl::s_frk_state().m_curr_test_unit, id);
-            to->test_finish();
+            (*it)->test_finish();
         }
     }
 
@@ -1766,7 +1768,7 @@ run( test_unit const* tu, bool continue_test )
 void
 assertion_result( unit_test::assertion_result ar )
 {
-    BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers )
+    for( test_observer* to : impl::s_frk_state().m_observers )
         to->assertion_result( ar );
 }
 
@@ -1779,7 +1781,7 @@ assertion_result( unit_test::assertion_result ar )
 void
 exception_caught( execution_exception const& ex )
 {
-    BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers )
+    for( test_observer* to : impl::s_frk_state().m_observers )
         to->exception_caught( ex );
 }
 
@@ -1792,7 +1794,7 @@ exception_caught( execution_exception const& ex )
 void
 test_unit_aborted( test_unit const& tu )
 {
-    BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers )
+    for( test_observer* to : impl::s_frk_state().m_observers )
         to->test_unit_aborted( tu );
 }
 
@@ -1803,7 +1805,7 @@ test_unit_aborted( test_unit const& tu )
 void
 test_aborted( )
 {
-    BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers )
+    for( test_observer* to : impl::s_frk_state().m_observers )
         to->test_aborted( );
 }
 

@@ -26,7 +26,6 @@
 
 #include <boost/test/unit_test_parameters.hpp>
 
-#include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/basic_cstring/io.hpp>
 
 // Boost
@@ -117,7 +116,7 @@ private:
             if( !tu.p_labels->empty() ) {
                 m_os << "|labels:";
 
-                BOOST_TEST_FOREACH( std::string const&, l, tu.p_labels.get() )
+                for( std::string const& l : tu.p_labels.get() )
                     m_os << " @" << l;
             }
             m_os << "\"];\n";
@@ -126,7 +125,7 @@ private:
         if( !master_ts )
             m_os << "tu" << tu.p_parent_id << " -> " << "tu" << tu.p_id << ";\n";
 
-        BOOST_TEST_FOREACH( test_unit_id, dep_id, tu.p_dependencies.get() ) {
+        for( test_unit_id dep_id : tu.p_dependencies.get() ) {
             test_unit const& dep = framework::get( dep_id, TUT_ANY );
 
             m_os << "tu" << tu.p_id << " -> " << "tu" << dep.p_id << "[color=red,style=dotted,constraint=false];\n";
