@@ -59,6 +59,8 @@ Boost.Test releases:
   In particular the instance given to `BOOST_CLASS_TEST_CASE` and `BOOST_PARAM_CLASS_TEST_CASE` should now be
   a `std::shared_ptr`, and the types `boost::unit_test::decorator::base_ptr` and
   `boost::unit_test::test_unit_fixture_ptr` are aliases of `std::shared_ptr`.
+* The header `boost/test/utils/foreach.hpp` and its macros `BOOST_TEST_FOREACH` and `BOOST_TEST_REVERSE_FOREACH`
+  have been removed. They were an internal utility of the library, which now uses range-based `for` loops.
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]

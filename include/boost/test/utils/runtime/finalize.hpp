@@ -20,7 +20,6 @@
 #include <boost/test/utils/runtime/argument.hpp>
 
 // Boost.Test
-#include <boost/test/utils/foreach.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -30,7 +29,7 @@ namespace runtime {
 inline void
 finalize_arguments( parameters_store const& params, runtime::arguments_store& args )
 {
-    BOOST_TEST_FOREACH( parameters_store::storage_type::value_type const&, v, params.all() ) {
+    for( parameters_store::storage_type::value_type const& v : params.all() ) {
         basic_param_ptr param = v.second;
 
         if( !args.has( param->p_name ) ) {

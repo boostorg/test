@@ -115,7 +115,6 @@ test-suite "utils-ts"
   [ boost.test-self-test run : utils-ts : algorithm-test ]
   [ boost.test-self-test run : utils-ts : basic_cstring-test ]
   [ boost.test-self-test run : utils-ts : class_properties-test ]
-  [ boost.test-self-test run : utils-ts : foreach-test ]
   [ boost.test-self-test run : utils-ts : named_params-test ]
   [ boost.test-self-test run : utils-ts : runtime-param-test : : : : : : [ requires cxx11_auto_declarations cxx11_function_template_default_args cxx11_lambdas cxx11_hdr_initializer_list cxx11_template_aliases ] ]
   [ boost.test-self-test run : utils-ts : string_cast-test ]
