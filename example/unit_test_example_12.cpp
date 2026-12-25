@@ -14,7 +14,6 @@ using namespace boost::unit_test;
 
 // BOOST
 #include <boost/functional.hpp>
-#include <boost/static_assert.hpp>
 #include <boost/mem_fn.hpp>
 #include <boost/bind/bind.hpp>
 
@@ -44,7 +43,7 @@ struct power_of_10<0> {
 template<int AlphabetSize>
 class hash_function {
 public:
-    BOOST_STATIC_ASSERT( AlphabetSize <= 5 );
+    static_assert( AlphabetSize <= 5, "the alphabet should have at most 5 characters" );
 
     explicit        hash_function( std::string const& alphabet )
     : m_alphabet( alphabet )
