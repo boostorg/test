@@ -15,6 +15,7 @@
 
 #include <boost/test/tools/output_test_stream.hpp>
 #include <boost/test/utils/algorithm.hpp>
+#include <boost/version.hpp>
 
 using namespace boost::unit_test;
 using boost::test_tools::output_test_stream;
