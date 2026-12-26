@@ -25,6 +25,9 @@
 #include <boost/test/detail/throw_exception.hpp>
 #include <boost/test/detail/global_typedef.hpp>
 
+// Boost
+#include <boost/version.hpp>
+
 // STL
 #include <memory>
 #include <algorithm>

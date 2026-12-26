@@ -16,10 +16,8 @@ constant boost_dependencies :
     /boost/io//boost_io
     /boost/iterator//boost_iterator
     /boost/mpl//boost_mpl
-    /boost/numeric_conversion//boost_numeric_conversion
     /boost/optional//boost_optional
-    /boost/preprocessor//boost_preprocessor
-    /boost/utility//boost_utility ;
+    /boost/preprocessor//boost_preprocessor ;
 
 project /boost/test
     : common-requirements

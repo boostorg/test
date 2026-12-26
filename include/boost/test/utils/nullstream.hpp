@@ -21,8 +21,8 @@
 #include <streambuf>  // for std::basic_streambuf
 #include <string>     // for std::char_traits
 
-// Boost
-#include <boost/utility/base_from_member.hpp>
+// Boost.Test
+#include <boost/test/utils/boost_helpers.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -77,10 +77,10 @@ typedef basic_nullbuf<wchar_t>  wnullbuf;
 #endif
 
 template< typename CharType, class CharTraits = ::std::char_traits<CharType> >
-class basic_onullstream : private boost::base_from_member<basic_nullbuf<CharType, CharTraits> >
+class basic_onullstream : private unit_test::ut_detail::base_from_member<basic_nullbuf<CharType, CharTraits> >
                         , public ::std::basic_ostream<CharType, CharTraits> {
-    typedef boost::base_from_member<basic_nullbuf<CharType, CharTraits> >   pbase_type;
-    typedef ::std::basic_ostream<CharType, CharTraits>                      base_type;
+    typedef unit_test::ut_detail::base_from_member<basic_nullbuf<CharType, CharTraits> > pbase_type;
+    typedef ::std::basic_ostream<CharType, CharTraits>                                   base_type;
 public:
     // Constructor
     basic_onullstream() : pbase_type(), base_type( &this->pbase_type::member ) {}

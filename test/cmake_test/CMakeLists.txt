@@ -27,19 +27,17 @@ else()
       io
       iterator
       mpl
-      numeric/conversion
       optional
       preprocessor
-      utility
 
       # Secondary dependencies
+      utility
       smart_ptr
       type_traits
       concept_check
       throw_exception
       tuple
       typeof
-      conversion
       function_types
       fusion
       predef

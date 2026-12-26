@@ -18,12 +18,12 @@
 
 // Boost.Test
 #include <boost/test/detail/config.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 
 // Boost
 #if !BOOST_WORKAROUND(__IBMCPP__, BOOST_TESTED_AT(600))
 #include <boost/preprocessor/seq/for_each.hpp>
 #endif
-#include <boost/call_traits.hpp>
 #include <type_traits>
 #include <boost/utility/addressof.hpp>
 
@@ -44,8 +44,8 @@ namespace unit_test {
 template<class PropertyType>
 class class_property {
 protected:
-    typedef typename call_traits<PropertyType>::const_reference     read_access_t;
-    typedef typename call_traits<PropertyType>::param_type          write_param_t;
+    typedef PropertyType const&                                         read_access_t;
+    typedef typename ut_detail::call_param_type<PropertyType>::type     write_param_t;
     typedef typename std::add_pointer<typename std::add_const<PropertyType>::type>::type address_res_t;
 public:
     // Constructor
