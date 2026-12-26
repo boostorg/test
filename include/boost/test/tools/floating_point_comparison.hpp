@@ -18,7 +18,6 @@
 
 // Boost
 #include <boost/limits.hpp>  // for std::numeric_limits
-#include <boost/static_assert.hpp>
 #include <boost/assert.hpp>
 #include <type_traits>
 
