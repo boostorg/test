@@ -16,8 +16,6 @@
 #include <boost/test/data/config.hpp>
 #include <boost/test/data/monomorphic/fwd.hpp>
 
-#include <boost/core/ignore_unused.hpp>
-
 #include <vector>
 #include <type_traits>
 
@@ -57,7 +55,7 @@ public:
     template <class ...Args>
     init_list( Args&& ... args ) {
       int dummy[] = { 0, (m_data.emplace_back(std::forward<Args&&>(args)), 0)... };
-      boost::ignore_unused(dummy);
+      (void)dummy;
     }
 #endif
 

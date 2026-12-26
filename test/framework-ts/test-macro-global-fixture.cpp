@@ -180,7 +180,7 @@ void very_bad_exception()  {
 BOOST_AUTO_TEST_CASE( some_test )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 #line 275
     test_suite* ts_1 = BOOST_TEST_SUITE( "1 test cases inside" );
         ts_1->add( BOOST_TEST_CASE( good_foo ) );

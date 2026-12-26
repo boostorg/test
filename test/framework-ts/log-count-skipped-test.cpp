@@ -113,7 +113,7 @@ struct guard {
 BOOST_AUTO_TEST_CASE( test_logs )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME "log-count-skipped-tests.pattern"
 

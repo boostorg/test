@@ -189,7 +189,7 @@ std::vector<std::string> save_arguments::argv = std::vector<std::string>();
 BOOST_AUTO_TEST_CASE( test_logs )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME "log-formatter-test.pattern"
 
@@ -285,7 +285,7 @@ BOOST_AUTO_TEST_CASE( test_logs )
 BOOST_AUTO_TEST_CASE( test_logs_junit_info_closing_tags )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME_JUNIT "log-formatter-test.pattern.junit"
 
@@ -342,7 +342,7 @@ BOOST_AUTO_TEST_CASE( test_logs_junit_info_closing_tags )
 BOOST_AUTO_TEST_CASE( test_logs_context )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME_CONTEXT "log-formatter-context-test.pattern"
 

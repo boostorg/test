@@ -18,8 +18,6 @@
 // Boost.Test
 #include <boost/test/detail/config.hpp>
 
-#include <boost/core/ignore_unused.hpp>
-#include <boost/core/snprintf.hpp>
 
 // STL
 #include <iostream>
@@ -93,7 +91,7 @@ public:
         #ifdef BOOST_MSVC
         m_command_size = std::sprintf( m_control_command,
         #else
-        m_command_size = boost::core::snprintf( m_control_command, sizeof(m_control_command), 
+        m_command_size = std::snprintf( m_control_command, sizeof(m_control_command), 
         #endif
           "%c[%c;3%c;4%cm",
           0x1B,
@@ -109,7 +107,7 @@ public:
         #ifdef BOOST_MSVC
         m_command_size = std::sprintf( m_control_command, 
         #else
-        m_command_size = boost::core::snprintf(m_control_command, sizeof(m_control_command), 
+        m_command_size = std::snprintf(m_control_command, sizeof(m_control_command), 
         #endif
           "%c[%c;3%c;4%cm",
           0x1B,
@@ -350,7 +348,7 @@ private:
 
 #define BOOST_TEST_SCOPE_SETCOLOR( is_color_output, os, attr, color )               \
     utils::scope_setcolor const sc(is_color_output, os, utils::attr, utils::color); \
-    boost::ignore_unused( sc )                                                      \
+    (void)sc                                                                        \
 /**/
 
 } // namespace utils

@@ -30,7 +30,6 @@
 // Boost
 #include <boost/cstdlib.hpp>    // for exit codes
 #include <boost/config.hpp>     // for workarounds
-#include <boost/core/ignore_unused.hpp> // for ignore_unused
 #ifndef BOOST_NO_EXCEPTIONS
 #include <boost/exception/get_error_info.hpp> // for get_error_info
 #include <boost/exception/current_exception_cast.hpp> // for current_exception_cast
@@ -1418,7 +1417,7 @@ execution_monitor::execute( boost::function<int ()> const& F )
 
     BOOST_TEST_I_TRY {
         detail::fpe_except_guard G( p_detect_fp_exceptions );
-        boost::ignore_unused( G );
+        (void)G;
 
         return catch_signals( F );
     }
@@ -1569,7 +1568,7 @@ namespace fpe {
 unsigned
 enable( unsigned mask )
 {
-    boost::ignore_unused(mask);
+    (void)mask;
 #if defined(BOOST_TEST_FPE_SUPPORT_WITH_SEH__)
     _clearfp();
 
@@ -1606,7 +1605,7 @@ enable( unsigned mask )
 unsigned
 disable( unsigned mask )
 {
-    boost::ignore_unused(mask);
+    (void)mask;
 
 #if defined(BOOST_TEST_FPE_SUPPORT_WITH_SEH__)
     _clearfp();
