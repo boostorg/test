@@ -34,13 +34,13 @@ class BOOST_TEST_DECL progress_monitor_t : public test_observer {
 public:
     /// @name Test observer interface
     /// @{
-    void    test_start( counter_t test_cases_amount, test_unit_id ) BOOST_OVERRIDE;
-    void    test_aborted() BOOST_OVERRIDE;
+    void    test_start( counter_t test_cases_amount, test_unit_id ) override;
+    void    test_aborted() override;
 
-    void    test_unit_finish( test_unit const&, unsigned long ) BOOST_OVERRIDE;
-    void    test_unit_skipped( test_unit const&, const_string ) BOOST_OVERRIDE;
+    void    test_unit_finish( test_unit const&, unsigned long ) override;
+    void    test_unit_skipped( test_unit const&, const_string ) override;
 
-    int     priority() BOOST_OVERRIDE { return 4; }
+    int     priority() override { return 4; }
     /// @}
 
     /// @name Configuration

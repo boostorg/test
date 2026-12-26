@@ -397,7 +397,7 @@ public:
         m_stream << "</testcase>" << std::endl;
     }
 
-    void    visit( test_case const& tc ) BOOST_OVERRIDE
+    void    visit( test_case const& tc ) override
     {
 
         test_results const& tr = results_collector.results( tc.p_id );
@@ -412,7 +412,7 @@ public:
         }
     }
 
-    bool    test_suite_start( test_suite const& ts ) BOOST_OVERRIDE
+    bool    test_suite_start( test_suite const& ts ) override
     {
         test_results const& tr = results_collector.results( ts.p_id );
 
@@ -471,7 +471,7 @@ public:
         return true; // indicates that the children should also be parsed
     }
 
-    void    test_suite_finish( test_suite const& ts ) BOOST_OVERRIDE
+    void    test_suite_finish( test_suite const& ts ) override
     {
         if( m_ts.p_id == ts.p_id ) {
             write_testcase_system_out(runner_log, 0, false);

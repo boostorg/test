@@ -59,12 +59,12 @@ struct results_reporter_impl : test_tree_visitor {
     {}
 
     // test tree visitor interface implementation
-    void    visit( test_case const& tc ) BOOST_OVERRIDE
+    void    visit( test_case const& tc ) override
     {
         m_formatter->test_unit_report_start( tc, *m_stream );
         m_formatter->test_unit_report_finish( tc, *m_stream );
     }
-    bool    test_suite_start( test_suite const& ts ) BOOST_OVERRIDE
+    bool    test_suite_start( test_suite const& ts ) override
     {
         m_formatter->test_unit_report_start( ts, *m_stream );
 
@@ -74,7 +74,7 @@ struct results_reporter_impl : test_tree_visitor {
         m_formatter->test_unit_report_finish( ts, *m_stream );
         return false;
     }
-    void    test_suite_finish( test_suite const& ts ) BOOST_OVERRIDE
+    void    test_suite_finish( test_suite const& ts ) override
     {
         m_formatter->test_unit_report_finish( ts, *m_stream );
     }
