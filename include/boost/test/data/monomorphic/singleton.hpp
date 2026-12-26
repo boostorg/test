@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/data/config.hpp>
 #include <boost/test/data/monomorphic/fwd.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -33,7 +34,7 @@ namespace monomorphic {
 template<typename T>
 class singleton {
 private:
-    typedef typename boost::decay<T>::type sample;
+    typedef typename std::decay<T>::type sample;
 
 public:
 
@@ -75,7 +76,7 @@ private:
 
 // a singleton is a dataset
 template<typename T>
-struct is_dataset<singleton<T>> : mpl::true_ {};
+struct is_dataset<singleton<T>> : std::true_type {};
 
 //____________________________________________________________________________//
 
@@ -85,7 +86,7 @@ struct is_dataset<singleton<T>> : mpl::true_ {};
 template<typename T>
 inline typename std::enable_if<!is_container_forward_iterable<T>::value && 
                                !monomorphic::is_dataset<T>::value &&
-                               !boost::is_array<typename boost::remove_reference<T>::type>::value, 
+                               !std::is_array<typename std::remove_reference<T>::type>::value, 
                                monomorphic::singleton<T>
 >::type
 make( T&& v )

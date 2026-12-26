@@ -24,8 +24,7 @@
 #include <boost/preprocessor/seq/for_each.hpp>
 #endif
 #include <boost/call_traits.hpp>
-#include <boost/type_traits/add_pointer.hpp>
-#include <boost/type_traits/add_const.hpp>
+#include <type_traits>
 #include <boost/utility/addressof.hpp>
 
 // STL
@@ -47,7 +46,7 @@ class class_property {
 protected:
     typedef typename call_traits<PropertyType>::const_reference     read_access_t;
     typedef typename call_traits<PropertyType>::param_type          write_param_t;
-    typedef typename add_pointer<typename add_const<PropertyType>::type>::type address_res_t;
+    typedef typename std::add_pointer<typename std::add_const<PropertyType>::type>::type address_res_t;
 public:
     // Constructor
                     class_property() : value( PropertyType() ) {}
@@ -166,7 +165,7 @@ public:                                                                         
 template<class PropertyType>
 class readwrite_property : public class_property<PropertyType> {
     typedef class_property<PropertyType>                base_prop;
-    typedef typename add_pointer<PropertyType>::type    arrow_res_t;
+    typedef typename std::add_pointer<PropertyType>::type    arrow_res_t;
     typedef typename base_prop::address_res_t           const_arrow_res_t;
     typedef typename base_prop::write_param_t           write_param_t;
 public:

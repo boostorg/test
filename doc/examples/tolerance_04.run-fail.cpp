@@ -8,6 +8,7 @@
 //[example_code
 #define BOOST_TEST_MODULE tolerance_04
 #include <boost/test/included/unit_test.hpp>
+#include <type_traits>
 #include <boost/rational.hpp>
 namespace utf = boost::unit_test;
 namespace tt = boost::test_tools;
@@ -15,7 +16,7 @@ namespace tt = boost::test_tools;
 namespace boost { namespace math { namespace fpc {
 
   template <typename I>
-  struct tolerance_based< rational<I> > : boost::true_type{};
+  struct tolerance_based< rational<I> > : std::true_type {};
   
 } } }
 

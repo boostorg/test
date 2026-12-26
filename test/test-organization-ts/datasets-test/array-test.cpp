@@ -13,6 +13,7 @@
 #include <boost/test/unit_test.hpp>
 #include <boost/test/data/monomorphic/array.hpp>
 #include <boost/test/data/for_each_sample.hpp>
+#include <type_traits>
 namespace data=boost::unit_test::data;
 
 #include "datasets-test.hpp"
@@ -65,7 +66,7 @@ BOOST_AUTO_TEST_CASE( test_array_make_type )
     int arr1[] = {1,2,3};
 
     typedef int (&arr_t)[3];
-    BOOST_STATIC_ASSERT(( boost::is_array< boost::remove_reference<arr_t>::type >::value ) );
+    BOOST_STATIC_ASSERT(( std::is_array< std::remove_reference<arr_t>::type >::value ) );
 
     typedef data::result_of::make<int (&)[3]>::type dataset_array_type;
     dataset_array_type res = data::make( arr1 );

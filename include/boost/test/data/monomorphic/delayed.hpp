@@ -21,6 +21,8 @@
 
 #include <algorithm>
 #include <memory>
+#include <type_traits>
+#include <utility>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -94,7 +96,7 @@ private:
 
 //! A lazy/delayed dataset is a dataset.
 template <class dataset_t, class ...Args>
-struct is_dataset< delayed_dataset<dataset_t, Args...> > : boost::mpl::true_ {};
+struct is_dataset< delayed_dataset<dataset_t, Args...> > : std::true_type {};
 
 //____________________________________________________________________________//
 

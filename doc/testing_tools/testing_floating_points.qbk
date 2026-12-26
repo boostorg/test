@@ -120,7 +120,7 @@ The __UTF__ recognizes that a given type `T` is suitable for tolerance-based com
 floating-point types as well as any other types that match the following compile-time expression:
 
 ```
-boost::is_floating_point<T>::value ||
+std::is_floating_point<T>::value ||
     ( std::numeric_limits<T>::is_specialized &&
      !std::numeric_limits<T>::is_integer &&
      !std::numeric_limits<T>::is_exact)
@@ -128,7 +128,7 @@ boost::is_floating_point<T>::value ||
 
 If you require your type to also participate in tolerance-based comparisons, regardless of the above expression,
 you can just specialize [classref boost::math::fpc::tolerance_based] for your type directly, and derive it from
-`boost::true_type`. Your type does not even have to be a floating-point type provided that it models concept
+`std::true_type`. Your type does not even have to be a floating-point type provided that it models concept
 [link boost_test.testing_tools.extended_comparison.floating_point.customizing_for_tolerance.concept_tolerance_based `ToleranceCompatible`].
 
 [bt_example tolerance_04..adapting user-defined types for tolerance-based comparison..run-fail]

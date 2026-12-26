@@ -17,6 +17,7 @@
 #include <boost/test/data/index_sequence.hpp>
 
 #include <boost/test/data/monomorphic/fwd.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 

@@ -19,11 +19,8 @@
 
 // Boost
 #include <boost/type.hpp>
-#include <boost/type_traits/decay.hpp>
+#include <type_traits>
 #include <boost/mpl/assert.hpp>
-#include <boost/utility/declval.hpp>
-#include <boost/type_traits/remove_reference.hpp>
-#include <boost/type_traits/remove_const.hpp>
 
 // STL
 #ifndef BOOST_NO_CXX11_RVALUE_REFERENCES
@@ -159,8 +156,8 @@ namespace op {
 
 #ifndef BOOST_NO_CXX11_DECLTYPE
 #   define DEDUCE_RESULT_TYPE( oper )                                   \
-    decltype(boost::declval<Lhs>() oper boost::declval<Rhs>() ) optype; \
-    typedef typename boost::remove_reference<optype>::type              \
+    decltype(std::declval<Lhs>() oper std::declval<Rhs>() ) optype; \
+    typedef typename std::remove_reference<optype>::type              \
 /**/
 #else
 #   define DEDUCE_RESULT_TYPE( oper ) bool
@@ -293,7 +290,7 @@ public:
 
 #ifndef BOOST_NO_CXX11_RVALUE_REFERENCES
     template<typename T>
-    struct RhsT : remove_const<typename remove_reference<T>::type> {};
+    struct RhsT : std::remove_const<typename std::remove_reference<T>::type> {};
 
 // Regular operator support (non-comparison operators)
 #define ADD_OP_SUPPORT( oper, name, _, _i )                     \
@@ -339,11 +336,11 @@ public:
 
 #define ADD_OP_SUPPORT( oper, name, _, _i )                     \
     template<typename T>                                        \
-    binary_expr<ExprType,typename boost::decay<T const>::type,  \
-        op::name<ValType,typename boost::decay<T const>::type> >\
+    binary_expr<ExprType,typename std::decay<T const>::type,  \
+        op::name<ValType,typename std::decay<T const>::type> >\
     operator oper( T const& rhs ) const                         \
     {                                                           \
-        typedef typename boost::decay<T const>::type Rhs;       \
+        typedef typename std::decay<T const>::type Rhs;       \
         return binary_expr<ExprType,Rhs,op::name<ValType,Rhs> > \
             ( *static_cast<ExprType const*>(this),              \
               rhs );                                            \
@@ -393,7 +390,7 @@ public:
 // simple value expression
 
 template<typename T>
-class value_expr : public expression_base<value_expr<T>,typename remove_const<typename remove_reference<T>::type>::type> {
+class value_expr : public expression_base<value_expr<T>,typename std::remove_const<typename std::remove_reference<T>::type>::type> {
 public:
     // Public types
     typedef T                   result_type;

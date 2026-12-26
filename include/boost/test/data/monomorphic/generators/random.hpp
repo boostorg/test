@@ -25,6 +25,7 @@
 
 // STL
 #include <random>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 

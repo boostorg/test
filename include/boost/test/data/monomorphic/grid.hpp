@@ -22,8 +22,9 @@
 #include <boost/test/data/monomorphic/fwd.hpp>
 #include <boost/test/data/monomorphic/sample_merge.hpp>
 
-#include <boost/core/enable_if.hpp>
 #include <boost/mpl/identity.hpp>
+#include <type_traits>
+#include <utility>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -44,8 +45,8 @@ namespace monomorphic {
 //! The arity of the resulting dataset is the sum of the arity of its operands.
 template<typename DataSet1, typename DataSet2>
 class grid {
-    typedef typename boost::decay<DataSet1>::type   dataset1_decay;
-    typedef typename boost::decay<DataSet2>::type   dataset2_decay;
+    typedef typename std::decay<DataSet1>::type   dataset1_decay;
+    typedef typename std::decay<DataSet2>::type   dataset2_decay;
 
     typedef typename dataset1_decay::iterator       dataset1_iter;
     typedef typename dataset2_decay::iterator       dataset2_iter;
@@ -90,7 +91,7 @@ public:
     };
 
 public:
-    static const int arity = boost::decay<DataSet1>::type::arity + boost::decay<DataSet2>::type::arity;
+    static const int arity = std::decay<DataSet1>::type::arity + std::decay<DataSet2>::type::arity;
 
     //! Constructor
     grid( DataSet1&& ds1, DataSet2&& ds2 )
@@ -121,7 +122,7 @@ private:
 
 // A grid dataset is a dataset
 template<typename DataSet1, typename DataSet2>
-struct is_dataset<grid<DataSet1,DataSet2>> : mpl::true_ {};
+struct is_dataset<grid<DataSet1,DataSet2>> : std::true_type {};
 
 //____________________________________________________________________________//
 
@@ -138,10 +139,9 @@ struct grid {
 //____________________________________________________________________________//
 
 //! Grid operation
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<is_dataset<DataSet1>::value && is_dataset<DataSet2>::value,
-                                        result_of::grid<mpl::identity<DataSet1>,mpl::identity<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<is_dataset<DataSet1>::value && is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::grid<mpl::identity<DataSet1>,mpl::identity<DataSet2>>::type
 operator*( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return grid<DataSet1,DataSet2>( std::forward<DataSet1>( ds1 ),  std::forward<DataSet2>( ds2 ) );
@@ -150,10 +150,9 @@ operator*( DataSet1&& ds1, DataSet2&& ds2 )
 //____________________________________________________________________________//
 
 //! @overload boost::unit_test::data::operator*
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<is_dataset<DataSet1>::value && !is_dataset<DataSet2>::value,
-                                        result_of::grid<mpl::identity<DataSet1>,data::result_of::make<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<is_dataset<DataSet1>::value && !is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::grid<mpl::identity<DataSet1>,data::result_of::make<DataSet2>>::type
 operator*( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return std::forward<DataSet1>(ds1) * data::make(std::forward<DataSet2>(ds2));
@@ -162,10 +161,9 @@ operator*( DataSet1&& ds1, DataSet2&& ds2 )
 //____________________________________________________________________________//
 
 //! @overload boost::unit_test::data::operator*
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<!is_dataset<DataSet1>::value && is_dataset<DataSet2>::value,
-                                        result_of::grid<data::result_of::make<DataSet1>,mpl::identity<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<!is_dataset<DataSet1>::value && is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::grid<data::result_of::make<DataSet1>,mpl::identity<DataSet2>>::type
 operator*( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return data::make(std::forward<DataSet1>(ds1)) * std::forward<DataSet2>(ds2);
