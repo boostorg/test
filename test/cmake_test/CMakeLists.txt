@@ -17,7 +17,6 @@ else()
     add_subdirectory(../.. boostorg/test)
     set(deps
       # Primary dependencies
-      algorithm
       assert
       bind
       config
@@ -36,13 +35,9 @@ else()
 
       # Secondary dependencies
       type_traits
-      array
       concept_check
-      range
-      regex
       throw_exception
       tuple
-      unordered
       typeof
       conversion
       function_types

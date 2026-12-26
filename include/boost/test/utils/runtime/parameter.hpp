@@ -28,7 +28,6 @@
 
 // Boost
 #include <boost/function.hpp>
-#include <boost/algorithm/cxx11/all_of.hpp>
 
 // STL
 #include <algorithm>
@@ -85,15 +84,15 @@ struct parameter_cla_id {
     , m_negatable( negatable )
     {
 
-        BOOST_TEST_I_ASSRT( algorithm::all_of( m_prefix.begin(), m_prefix.end(), valid_prefix_char ),
+        BOOST_TEST_I_ASSRT( std::all_of( m_prefix.begin(), m_prefix.end(), valid_prefix_char ),
                             invalid_cla_id() << "Parameter " << m_tag
                                              << " has invalid characters in prefix." );
 
-        BOOST_TEST_I_ASSRT( algorithm::all_of( m_tag.begin(), m_tag.end(), valid_name_char ),
+        BOOST_TEST_I_ASSRT( std::all_of( m_tag.begin(), m_tag.end(), valid_name_char ),
                             invalid_cla_id() << "Parameter " << m_tag
                                              << " has invalid characters in name." );
 
-        BOOST_TEST_I_ASSRT( algorithm::all_of( m_value_separator.begin(), m_value_separator.end(), valid_separator_char ),
+        BOOST_TEST_I_ASSRT( std::all_of( m_value_separator.begin(), m_value_separator.end(), valid_separator_char ),
                             invalid_cla_id() << "Parameter " << m_tag
                                              << " has invalid characters in value separator." );
     }
