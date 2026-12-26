@@ -24,7 +24,6 @@ else()
       detail
       exception
       function
-      iterator
       mpl
       optional
       preprocessor
@@ -34,15 +33,10 @@ else()
       utility
       smart_ptr
       type_traits
-      concept_check
       throw_exception
       tuple
-      typeof
-      function_types
-      fusion
       predef
       move
-      container_hash
       functional
       integer
       mp11
