@@ -26,6 +26,7 @@
 #include <boost/test/detail/global_typedef.hpp>
 
 // STL
+#include <memory>
 #include <algorithm>
 // !! ?? #include <unordered_set>
 #include <set>
@@ -44,7 +45,7 @@ namespace cla {
 namespace rt_cla_detail {
 
 struct parameter_trie;
-typedef shared_ptr<parameter_trie> parameter_trie_ptr;
+typedef std::shared_ptr<parameter_trie> parameter_trie_ptr;
 typedef std::map<char,parameter_trie_ptr> trie_per_char;
 typedef std::vector<boost::reference_wrapper<parameter_cla_id const> > param_cla_id_list;
 

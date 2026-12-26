@@ -23,7 +23,6 @@ set(_boost_test_dependencies
   Boost::numeric_conversion
   Boost::optional
   Boost::preprocessor
-  Boost::smart_ptr
   Boost::utility
 )
 

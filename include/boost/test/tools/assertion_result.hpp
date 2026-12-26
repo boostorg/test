@@ -18,7 +18,7 @@
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 
 // Boost
-#include <boost/shared_ptr.hpp>
+#include <memory>
 #include <boost/detail/workaround.hpp>
 
 // STL
@@ -77,7 +77,7 @@ public:
 
 private:
     // Data members
-    shared_ptr<wrap_stringstream> m_message;
+    std::shared_ptr<wrap_stringstream> m_message;
 };
 
 typedef assertion_result predicate_result;

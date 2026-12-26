@@ -21,6 +21,7 @@
 #include <boost/test/tree/test_unit.hpp>
 
 // STL
+#include <memory>
 #include <list>
 
 #include <boost/test/detail/suppress_warnings.hpp>
@@ -40,7 +41,7 @@ struct BOOST_TEST_DECL auto_test_unit_registrar {
                 auto_test_unit_registrar( test_case* tc, decorator::collector_t& decorators, counter_t exp_fail = 0 );
     explicit    auto_test_unit_registrar( const_string ts_name, const_string ts_file, std::size_t ts_line, decorator::collector_t& decorators );
     explicit    auto_test_unit_registrar( test_unit_generator const& tc_generator, decorator::collector_t& decorators );
-    explicit    auto_test_unit_registrar( boost::shared_ptr<test_unit_generator>  tc_generator, decorator::collector_t& decorators );
+    explicit    auto_test_unit_registrar( std::shared_ptr<test_unit_generator>  tc_generator, decorator::collector_t& decorators );
     explicit    auto_test_unit_registrar( int );
 };
 

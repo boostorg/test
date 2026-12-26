@@ -16,8 +16,7 @@
 #include <boost/test/detail/config.hpp>
 
 // Boost
-#include <boost/shared_ptr.hpp>
-#include <boost/scoped_ptr.hpp>
+#include <memory>
 #include <boost/function/function0.hpp>
 #include <type_traits>
 #include <utility>
@@ -42,7 +41,7 @@ public:
     virtual void    teardown() = 0;
 };
 
-typedef shared_ptr<test_unit_fixture> test_unit_fixture_ptr;
+typedef std::shared_ptr<test_unit_fixture> test_unit_fixture_ptr;
 
 // ************************************************************************** //
 // **************               fixture helper functions       ************** //
@@ -137,7 +136,7 @@ private:
     void    teardown() override      { teardown_conditional(*m_inst); m_inst.reset(); }
 
     // Data members
-    scoped_ptr<F>   m_inst;
+    std::unique_ptr<F> m_inst;
     Arg             m_arg;
 };
 
@@ -147,7 +146,7 @@ template<typename F>
 class class_based_fixture<F,void> : public test_unit_fixture {
 public:
     // Constructor
-    class_based_fixture() : m_inst( 0 ) {}
+    class_based_fixture() : m_inst() {}
 
 private:
     // Fixture interface
@@ -155,7 +154,7 @@ private:
     void    teardown() override      { teardown_conditional(*m_inst); m_inst.reset(); }
 
     // Data members
-    scoped_ptr<F>   m_inst;
+    std::unique_ptr<F> m_inst;
 };
 
 //____________________________________________________________________________//
