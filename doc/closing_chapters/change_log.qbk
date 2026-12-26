@@ -44,6 +44,8 @@ Boost.Test releases:
 * remove dependency on Boost.StaticAssert
 * remove dependency on Boost.Algorithm
 * remove dependency on Boost.SmartPtr
+* remove dependency on Boost.NumericConversion
+* remove dependency on Boost.Utility
 
 
 [h5 Breaking changes]

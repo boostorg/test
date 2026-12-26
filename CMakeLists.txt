@@ -20,10 +20,8 @@ set(_boost_test_dependencies
   Boost::io
   Boost::iterator
   Boost::mpl
-  Boost::numeric_conversion
   Boost::optional
   Boost::preprocessor
-  Boost::utility
 )
 
 option(BOOST_TEST_HEADERS_ONLY "Boost.Test: Only install headers" OFF)

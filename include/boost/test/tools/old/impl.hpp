@@ -25,7 +25,6 @@
 
 // Boost
 #include <boost/limits.hpp>
-#include <boost/numeric/conversion/conversion_traits.hpp> // for numeric::conversion_traits
 #include <type_traits>
 
 #include <boost/preprocessor/repetition/repeat.hpp>
@@ -281,7 +280,12 @@ struct comp_supertype {
     // if one type is floating and the second integral we use floating type and
     // value of integral type is promoted to the floating. The same for float and double
     // But we don't want to compare two values of integral types using this tool.
-    typedef typename numeric::conversion_traits<FPT1,FPT2>::supertype type;
+    // If one of the types is not arithmetic, this is the type we use, and the first one if both are not.
+    typedef typename std::conditional<
+        std::is_arithmetic<FPT1>::value && std::is_arithmetic<FPT2>::value,
+        std::common_type<FPT1,FPT2>,
+        std::conditional<std::is_arithmetic<FPT1>::value,FPT2,FPT1>
+    >::type::type type;
     static_assert( !std::is_integral<type>::value, "Only floating-point types can be compared!");
 };
 
