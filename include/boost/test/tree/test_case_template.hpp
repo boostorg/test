@@ -14,6 +14,7 @@
 
 // Boost.Test
 #include <boost/test/detail/config.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/detail/fwd_decl.hpp>
 #include <boost/test/tree/test_unit.hpp>
@@ -30,9 +31,7 @@
 #include <boost/type.hpp>
 #include <boost/function/function0.hpp>
 
-#if defined(BOOST_NO_TYPEID) || defined(BOOST_NO_RTTI)
-#  include <boost/current_function.hpp>
-#else
+#if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
 #  include <boost/core/demangle.hpp>
 #endif
 
@@ -87,7 +86,7 @@ struct generate_test_case_4_type {
 #if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
         full_name += boost::core::demangle(typeid(TestType).name()); // same as execution_monitor.ipp
 #else
-        full_name += BOOST_CURRENT_FUNCTION;
+        full_name += BOOST_TEST_CURRENT_FUNCTION;
 #endif
 
         // replacing ',' by ', ' first, and then removing any double space
