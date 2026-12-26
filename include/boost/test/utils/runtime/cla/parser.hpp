@@ -25,9 +25,8 @@
 #include <boost/test/detail/throw_exception.hpp>
 #include <boost/test/detail/global_typedef.hpp>
 
-#include <boost/algorithm/cxx11/all_of.hpp> // !! ?? unnecessary after cxx11
-
 // STL
+#include <algorithm>
 // !! ?? #include <unordered_set>
 #include <set>
 #include <iostream>
@@ -138,14 +137,14 @@ public:
         nfp::opt_assign( m_end_of_param_indicator, m, end_of_params );
         nfp::opt_assign( m_negation_prefix, m, negation_prefix );
 
-        BOOST_TEST_I_ASSRT( algorithm::all_of( m_end_of_param_indicator.begin(),
-                                               m_end_of_param_indicator.end(),
-                                               parameter_cla_id::valid_prefix_char ),
+        BOOST_TEST_I_ASSRT( std::all_of( m_end_of_param_indicator.begin(),
+                                         m_end_of_param_indicator.end(),
+                                         parameter_cla_id::valid_prefix_char ),
                             invalid_cla_id() << "End of parameters indicator can only consist of prefix characters." );
 
-        BOOST_TEST_I_ASSRT( algorithm::all_of( m_negation_prefix.begin(),
-                                               m_negation_prefix.end(),
-                                               parameter_cla_id::valid_name_char ),
+        BOOST_TEST_I_ASSRT( std::all_of( m_negation_prefix.begin(),
+                                         m_negation_prefix.end(),
+                                         parameter_cla_id::valid_name_char ),
                             invalid_cla_id() << "Negation prefix can only consist of prefix characters." );
 
         build_trie( parameters );
