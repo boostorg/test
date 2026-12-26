@@ -8,6 +8,7 @@
 //[example_code
 #define BOOST_TEST_MODULE dataset_example68
 #include <boost/test/included/unit_test.hpp>
+#include <type_traits>
 #include <boost/test/data/test_case.hpp>
 #include <boost/test/data/monomorphic.hpp>
 #include <sstream>
@@ -47,7 +48,7 @@ public:
 namespace boost { namespace unit_test { namespace data { namespace monomorphic {
   // registering fibonacci_dataset as a proper dataset
   template <>
-  struct is_dataset<fibonacci_dataset> : boost::mpl::true_ {};
+  struct is_dataset<fibonacci_dataset> : std::true_type {};
 }}}}
 
 // Creating a test-driven dataset, the zip is for checking

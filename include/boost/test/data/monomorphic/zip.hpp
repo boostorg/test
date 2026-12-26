@@ -20,8 +20,9 @@
 #include <boost/test/data/monomorphic/fwd.hpp>
 #include <boost/test/data/monomorphic/sample_merge.hpp>
 
-#include <boost/core/enable_if.hpp>
 #include <boost/mpl/identity.hpp>
+#include <type_traits>
+#include <utility>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -41,8 +42,8 @@ namespace monomorphic {
 //! the function creating the instance (see @c operator^ on datasets).
 template<typename DataSet1, typename DataSet2>
 class zip {
-    typedef typename boost::decay<DataSet1>::type   dataset1_decay;
-    typedef typename boost::decay<DataSet2>::type   dataset2_decay;
+    typedef typename std::decay<DataSet1>::type   dataset1_decay;
+    typedef typename std::decay<DataSet2>::type   dataset2_decay;
 
     typedef typename dataset1_decay::iterator       dataset1_iter;
     typedef typename dataset2_decay::iterator       dataset2_iter;
@@ -123,7 +124,7 @@ private:
 
 //! Zipped datasets results in a dataset.
 template<typename DataSet1, typename DataSet2>
-struct is_dataset<zip<DataSet1,DataSet2>> : mpl::true_ {};
+struct is_dataset<zip<DataSet1,DataSet2>> : std::true_type {};
 
 //____________________________________________________________________________//
 
@@ -140,10 +141,9 @@ struct zip {
 //____________________________________________________________________________//
 
 //! Overload operator for zip support
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<is_dataset<DataSet1>::value && is_dataset<DataSet2>::value,
-                                        result_of::zip<mpl::identity<DataSet1>,mpl::identity<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<is_dataset<DataSet1>::value && is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::zip<mpl::identity<DataSet1>,mpl::identity<DataSet2>>::type
 operator^( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return zip<DataSet1,DataSet2>( std::forward<DataSet1>( ds1 ),
@@ -154,10 +154,9 @@ operator^( DataSet1&& ds1, DataSet2&& ds2 )
 //____________________________________________________________________________//
 
 //! @overload boost::unit_test::data::monomorphic::operator^()
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<is_dataset<DataSet1>::value && !is_dataset<DataSet2>::value,
-                                        result_of::zip<mpl::identity<DataSet1>,data::result_of::make<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<is_dataset<DataSet1>::value && !is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::zip<mpl::identity<DataSet1>,data::result_of::make<DataSet2>>::type
 operator^( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return std::forward<DataSet1>( ds1 ) ^ data::make( std::forward<DataSet2>( ds2 ) );
@@ -166,10 +165,9 @@ operator^( DataSet1&& ds1, DataSet2&& ds2 )
 //____________________________________________________________________________//
 
 //! @overload boost::unit_test::data::monomorphic::operator^()
-template<typename DataSet1, typename DataSet2>
-inline typename boost::lazy_enable_if_c<!is_dataset<DataSet1>::value && is_dataset<DataSet2>::value,
-                                        result_of::zip<data::result_of::make<DataSet1>,mpl::identity<DataSet2>>
->::type
+template<typename DataSet1, typename DataSet2,
+         typename std::enable_if<!is_dataset<DataSet1>::value && is_dataset<DataSet2>::value, int>::type = 0>
+inline typename result_of::zip<data::result_of::make<DataSet1>,mpl::identity<DataSet2>>::type
 operator^( DataSet1&& ds1, DataSet2&& ds2 )
 {
     return data::make( std::forward<DataSet1>( ds1 ) ) ^ std::forward<DataSet2>( ds2 );

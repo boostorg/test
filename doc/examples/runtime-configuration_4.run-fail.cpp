@@ -9,6 +9,7 @@
 #define BOOST_TEST_MODULE runtime_configuration4
 
 #include <boost/test/included/unit_test.hpp>
+#include <type_traits>
 #include <boost/test/data/test_case.hpp>
 
 #include <iostream>
@@ -98,7 +99,7 @@ namespace boost { namespace unit_test { namespace data {
 
 namespace monomorphic {
   template <>
-  struct is_dataset<file_dataset> : boost::mpl::true_ {};
+  struct is_dataset<file_dataset> : std::true_type {};
 }
 }}}
 

@@ -28,11 +28,6 @@
 #include <boost/mpl/for_each.hpp>
 #include <boost/mpl/identity.hpp>
 #include <boost/type.hpp>
-#include <boost/type_traits/is_const.hpp>
-#include <boost/type_traits/is_volatile.hpp>
-#include <boost/type_traits/is_lvalue_reference.hpp>
-#include <boost/type_traits/is_rvalue_reference.hpp>
-#include <boost/type_traits/remove_reference.hpp>
 #include <boost/function/function0.hpp>
 
 #if defined(BOOST_NO_TYPEID) || defined(BOOST_NO_RTTI)
@@ -104,14 +99,14 @@ struct generate_test_case_4_type {
             to_replace, to_replace + sizeof(to_replace)/sizeof(to_replace[0]),
             replacement, replacement + sizeof(replacement)/sizeof(replacement[0]));
 
-        typedef typename boost::remove_reference<TestType>::type TestTypewoRef;
-        if( boost::is_const<TestTypewoRef>::value )
+        typedef typename std::remove_reference<TestType>::type TestTypewoRef;
+        if( std::is_const<TestTypewoRef>::value )
             full_name += "_const";
-        if( boost::is_volatile<TestTypewoRef>::value )
+        if( std::is_volatile<TestTypewoRef>::value )
             full_name += "_volatile";
-        if( boost::is_rvalue_reference<TestType>::value )
+        if( std::is_rvalue_reference<TestType>::value )
             full_name += "_refref";
-        else if( boost::is_lvalue_reference<TestType>::value )
+        else if( std::is_lvalue_reference<TestType>::value )
             full_name += "_ref";
 
         full_name += '>';

@@ -32,10 +32,10 @@ else()
       optional
       preprocessor
       smart_ptr
-      type_traits
       utility
 
       # Secondary dependencies
+      type_traits
       array
       concept_check
       range

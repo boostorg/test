@@ -19,10 +19,8 @@
 #include <boost/test/utils/is_forward_iterable.hpp>
 
 // Boost
-#include <boost/type_traits/remove_const.hpp>
-#include <boost/type_traits/remove_reference.hpp>
-#include <boost/type_traits/is_array.hpp>
-#include <boost/mpl/bool.hpp>
+#include <type_traits>
+#include <utility>
 
 // STL
 #include <tuple>
@@ -69,7 +67,7 @@ class delayed_dataset;
 
 //! Helper metafunction indicating if the specified type is a dataset.
 template<typename DataSet>
-struct is_dataset : mpl::false_ {};
+struct is_dataset : std::false_type {};
 
 //____________________________________________________________________________//
 
@@ -138,7 +136,7 @@ make(DataSet&& ds)
 template<typename T>
 inline typename std::enable_if<!is_container_forward_iterable<T>::value && 
                                !monomorphic::is_dataset<T>::value &&
-                               !is_array<typename remove_reference<T>::type>::value, 
+                               !std::is_array<typename std::remove_reference<T>::type>::value, 
                                monomorphic::singleton<T>>::type
 make( T&& v );
 
@@ -153,7 +151,7 @@ make( C&& c );
 
 //! @overload boost::unit_test::data::make()
 template<typename T, std::size_t size>
-inline monomorphic::array< typename boost::remove_const<T>::type >
+inline monomorphic::array< typename std::remove_const<T>::type >
 make( T (&a)[size] );
 
 //____________________________________________________________________________//
@@ -207,7 +205,7 @@ namespace result_of {
 //! Result of the make call.
 template<typename DataSet>
 struct make {
-    typedef decltype( data::make( declval<DataSet>() ) ) type;
+    typedef decltype( data::make( std::declval<DataSet>() ) ) type;
 };
 
 } // namespace result_of

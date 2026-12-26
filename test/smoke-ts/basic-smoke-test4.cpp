@@ -7,12 +7,12 @@
 
 #define BOOST_TEST_MODULE basic_smoke_test4
 #include <boost/test/included/unit_test.hpp>
-#include <boost/type_traits/is_same.hpp>
+#include <type_traits>
 #include <boost/mpl/list.hpp>
 
 template <class U, class V>
 struct my_struct {
-    typedef typename boost::is_same<U, V>::type type;
+    typedef typename std::is_same<U, V>::type type;
 };
 
 typedef boost::mpl::list<

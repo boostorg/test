@@ -9,6 +9,7 @@
 
 Boost.Test releases:
 
+* [link ref_CHANGE_LOG_3_26 Boost.Test v3.26 / boost 1.94]
 * [link ref_CHANGE_LOG_3_25 Boost.Test v3.25 / boost 1.93]
 * [link ref_CHANGE_LOG_3_24 Boost.Test v3.24 / boost 1.91]
 * [link ref_CHANGE_LOG_3_23 Boost.Test v3.23 / boost 1.90]
@@ -35,6 +36,17 @@ Boost.Test releases:
 * [link ref_CHANGE_LOG_3_2 Boost.Test v3.2 / boost 1.61]
 * [link ref_CHANGE_LOG_3_1 Boost.Test v3.1 / boost 1.60]
 * [link ref_CHANGE_LOG_3_0 Boost.Test v3 / boost 1.59]
+
+[#ref_CHANGE_LOG_3_26][h4 Boost.Test v3.26 / boost 1.94]
+
+[h5 Breaking changes]
+
+* Boost.Test does not depend on Boost.TypeTraits anymore and uses the type traits of the C++11 standard library.
+  The traits of the library that can be specialized by the user, such as `boost::unit_test::is_forward_iterable`,
+  `boost::unit_test::data::monomorphic::is_dataset` or `boost::math::fpc::tolerance_based`, now derive from
+  `std::true_type` or `std::false_type`. Specializations deriving from the `boost` or `boost::mpl` counterparts
+  are still accepted, but the corresponding headers are not included by Boost.Test anymore.
+
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]
 

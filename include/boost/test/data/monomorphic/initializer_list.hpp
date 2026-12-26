@@ -19,6 +19,7 @@
 #include <boost/core/ignore_unused.hpp>
 
 #include <vector>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -121,7 +122,7 @@ private:
 
 //! An array dataset is a dataset
 template<typename T>
-struct is_dataset<init_list<T>> : mpl::true_ {};
+struct is_dataset<init_list<T>> : std::true_type {};
 
 } // namespace monomorphic
 

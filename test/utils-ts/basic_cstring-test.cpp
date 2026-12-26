@@ -32,7 +32,7 @@ using utf::const_string;
 #include <boost/mpl/list.hpp>
 #include <boost/mpl/joint_view.hpp>
 #include <boost/mpl/transform.hpp>
-#include <boost/type_traits/add_const.hpp>
+#include <type_traits>
 
 // STL
 #include <cctype>
@@ -45,7 +45,7 @@ namespace mpl = boost::mpl;
 
 typedef mpl::list2<char const,wchar_t const>                                base_const_char_types;
 typedef mpl::list3<char,unsigned char,wchar_t>                              mutable_char_types;
-typedef mpl::transform<mutable_char_types,boost::add_const<mpl::_1> >::type const_char_types;
+typedef mpl::transform<mutable_char_types,std::add_const<mpl::_1> >::type const_char_types;
 typedef mpl::joint_view<const_char_types,mutable_char_types>                char_types;
 typedef mpl::list2<char,const char>                                         io_test_types;
 
@@ -53,7 +53,7 @@ typedef mpl::list2<char,const char>                                         io_t
 
 template<typename CharT>
 struct string_literal {
-    typedef typename boost::remove_const<CharT>::type   mutable_char;
+    typedef typename std::remove_const<CharT>::type   mutable_char;
 
     string_literal() {}
     string_literal( char const* orig, std::size_t orig_size )
@@ -90,7 +90,7 @@ test_string( CharT* = 0 )
 template<typename CharT, size_t Size>
 CharT (&static_literal(char const (&orig)[Size]))[Size]
 {
-    typedef typename boost::remove_const<CharT>::type mutable_char;
+    typedef typename std::remove_const<CharT>::type mutable_char;
     static mutable_char l[Size];
     
     for (size_t index = 0; index < Size; ++index)

@@ -15,6 +15,7 @@
 // Boost.Test
 #include <boost/test/data/config.hpp>
 #include <boost/test/data/monomorphic/fwd.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -59,7 +60,7 @@ private:
 
 //! An array dataset is a dataset
 template<typename T>
-struct is_dataset<array<T>> : mpl::true_ {};
+struct is_dataset<array<T>> : std::true_type {};
 
 } // namespace monomorphic
 
@@ -67,10 +68,10 @@ struct is_dataset<array<T>> : mpl::true_ {};
 
 //! @overload boost::unit_test::data::make()
 template<typename T, std::size_t size>
-inline monomorphic::array<typename boost::remove_const<T>::type>
+inline monomorphic::array<typename std::remove_const<T>::type>
 make( T (&a)[size] )
 {
-    return monomorphic::array<typename boost::remove_const<T>::type>( a, size );
+    return monomorphic::array<typename std::remove_const<T>::type>( a, size );
 }
 
 } // namespace data

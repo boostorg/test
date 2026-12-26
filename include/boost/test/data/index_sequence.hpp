@@ -14,6 +14,7 @@
 
 // Boost.Test
 #include <boost/test/data/config.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 

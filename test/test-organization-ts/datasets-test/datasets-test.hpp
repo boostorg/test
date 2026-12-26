@@ -16,8 +16,7 @@
 #define BOOST_TEST_TEST_DATASETS_HPP
 
 // Boost
-#include <boost/type_traits/is_same.hpp>
-#include <boost/type_traits/is_convertible.hpp>
+#include <type_traits>
 
 #include <iostream>
 #include <vector>
@@ -48,7 +47,7 @@ struct check_arg_type {
     template<typename S>
     void    operator()( S const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_same<S,T>::value), "Sample type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S,T>::value), "Sample type does not match expected" );
     }
 };
 
@@ -59,8 +58,8 @@ struct check_arg_type<std::tuple<T1,T2>> {
     template<typename S1, typename S2>
     void    operator()( S1 const&, S2 const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_same<S1,T1>::value), "S1 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_same<S2,T2>::value), "S2 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S1,T1>::value), "S1 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S2,T2>::value), "S2 type does not match expected" );
     }
 };
 
@@ -71,9 +70,9 @@ struct check_arg_type<std::tuple<T1,T2,T3>> {
     template<typename S1, typename S2, typename S3>
     void    operator()( S1 const&, S2 const&, S3 const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_same<S1,T1>::value), "S1 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_same<S2,T2>::value), "S2 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_same<S3,T3>::value), "S3 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S1,T1>::value), "S1 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S2,T2>::value), "S2 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_same<S3,T3>::value), "S3 type does not match expected" );
     }
 };
 
@@ -84,7 +83,7 @@ struct check_arg_type_like {
     template<typename S>
     void    operator()( S const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S,T>::value), "Sample type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S,T>::value), "Sample type does not match expected" );
     }
 };
 
@@ -95,8 +94,8 @@ struct check_arg_type_like<std::tuple<T1,T2>> {
     template<typename S1, typename S2>
     void    operator()( S1 const&, S2 const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S1,T1>::value), "S1 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S2,T2>::value), "S2 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S1,T1>::value), "S1 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S2,T2>::value), "S2 type does not match expected" );
     }
 };
 
@@ -107,9 +106,9 @@ struct check_arg_type_like<std::tuple<T1,T2,T3>> {
     template<typename S1, typename S2, typename S3>
     void    operator()( S1 const&, S2 const&, S3 const& ) const
     {
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S1,T1>::value), "S1 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S2,T2>::value), "S2 type does not match expected" );
-        BOOST_CHECK_MESSAGE( (boost::is_convertible<S3,T3>::value), "S3 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S1,T1>::value), "S1 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S2,T2>::value), "S2 type does not match expected" );
+        BOOST_CHECK_MESSAGE( (std::is_convertible<S3,T3>::value), "S3 type does not match expected" );
     }
 };
 

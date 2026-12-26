@@ -25,9 +25,8 @@
 
 // Boost
 #include <boost/type.hpp>
-#include <boost/mpl/bool.hpp>
+#include <type_traits>
 
-#include <boost/type_traits/is_const.hpp>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -76,10 +75,10 @@ static_any_cast( static_any_t a, Iter* = 0 )
 // ************************************************************************** //
 
 template<typename C>
-inline is_const<C>
+inline std::is_const<C>
 is_const_coll( C& )
 {
-    return is_const<C>();
+    return std::is_const<C>();
 }
 
 //____________________________________________________________________________//
@@ -90,7 +89,7 @@ is_const_coll( C& )
 
 template<typename C>
 inline static_any<BOOST_DEDUCED_TYPENAME C::iterator>
-begin( C& t, mpl::false_ )
+begin( C& t, std::false_type )
 {
     return static_any<BOOST_DEDUCED_TYPENAME C::iterator>( t.begin() );
 }
@@ -99,7 +98,7 @@ begin( C& t, mpl::false_ )
 
 template<typename C>
 inline static_any<BOOST_DEDUCED_TYPENAME C::const_iterator>
-begin( C const& t, mpl::true_ )
+begin( C const& t, std::true_type )
 {
     return static_any<BOOST_DEDUCED_TYPENAME C::const_iterator>( t.begin() );
 }
@@ -112,7 +111,7 @@ begin( C const& t, mpl::true_ )
 
 template<typename C>
 inline static_any<BOOST_DEDUCED_TYPENAME C::iterator>
-end( C& t, mpl::false_ )
+end( C& t, std::false_type )
 {
     return static_any<BOOST_DEDUCED_TYPENAME C::iterator>( t.end() );
 }
@@ -121,7 +120,7 @@ end( C& t, mpl::false_ )
 
 template<typename C>
 inline static_any<BOOST_DEDUCED_TYPENAME C::const_iterator>
-end( C const& t, mpl::true_ )
+end( C const& t, std::true_type )
 {
     return static_any<BOOST_DEDUCED_TYPENAME C::const_iterator>( t.end() );
 }
@@ -134,7 +133,7 @@ end( C const& t, mpl::true_ )
 
 template<typename C>
 inline bool
-done( static_any_t cur, static_any_t end, C&, mpl::false_ )
+done( static_any_t cur, static_any_t end, C&, std::false_type )
 {
     return  static_any_cast<BOOST_DEDUCED_TYPENAME C::iterator>( cur ) ==
             static_any_cast<BOOST_DEDUCED_TYPENAME C::iterator>( end );
@@ -144,7 +143,7 @@ done( static_any_t cur, static_any_t end, C&, mpl::false_ )
 
 template<typename C>
 inline bool
-done( static_any_t cur, static_any_t end, C const&, mpl::true_ )
+done( static_any_t cur, static_any_t end, C const&, std::true_type )
 {
     return  static_any_cast<BOOST_DEDUCED_TYPENAME C::const_iterator>( cur ) ==
             static_any_cast<BOOST_DEDUCED_TYPENAME C::const_iterator>( end );
@@ -158,7 +157,7 @@ done( static_any_t cur, static_any_t end, C const&, mpl::true_ )
 
 template<typename C>
 inline void
-next( static_any_t cur, C&, mpl::false_ )
+next( static_any_t cur, C&, std::false_type )
 {
     ++static_any_cast<BOOST_DEDUCED_TYPENAME C::iterator>( cur );
 }
@@ -167,7 +166,7 @@ next( static_any_t cur, C&, mpl::false_ )
 
 template<typename C>
 inline void
-next( static_any_t cur, C const&, mpl::true_ )
+next( static_any_t cur, C const&, std::true_type )
 {
     ++static_any_cast<BOOST_DEDUCED_TYPENAME C::const_iterator>( cur );
 }
@@ -180,7 +179,7 @@ next( static_any_t cur, C const&, mpl::true_ )
 
 template<typename C>
 inline void
-prev( static_any_t cur, C&, mpl::false_ )
+prev( static_any_t cur, C&, std::false_type )
 {
     --static_any_cast<BOOST_DEDUCED_TYPENAME C::iterator>( cur );
 }
@@ -189,7 +188,7 @@ prev( static_any_t cur, C&, mpl::false_ )
 
 template<typename C>
 inline void
-prev( static_any_t cur, C const&, mpl::true_ )
+prev( static_any_t cur, C const&, std::true_type )
 {
     --static_any_cast<BOOST_DEDUCED_TYPENAME C::const_iterator>( cur );
 }
@@ -202,7 +201,7 @@ prev( static_any_t cur, C const&, mpl::true_ )
 
 template<class RefType,typename C>
 inline RefType
-deref( static_any_t cur, C&, ::boost::type<RefType>, mpl::false_ )
+deref( static_any_t cur, C&, ::boost::type<RefType>, std::false_type )
 {
     return *static_any_cast<BOOST_DEDUCED_TYPENAME C::iterator>( cur );
 }
@@ -211,7 +210,7 @@ deref( static_any_t cur, C&, ::boost::type<RefType>, mpl::false_ )
 
 template<class RefType,typename C>
 inline RefType
-deref( static_any_t cur, C const&, ::boost::type<RefType>, mpl::true_ )
+deref( static_any_t cur, C const&, ::boost::type<RefType>, std::true_type )
 {
     return *static_any_cast<BOOST_DEDUCED_TYPENAME C::const_iterator>( cur );
 }

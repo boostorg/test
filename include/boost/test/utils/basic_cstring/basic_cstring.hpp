@@ -21,7 +21,7 @@
 #include <boost/test/utils/basic_cstring/bcs_char_traits.hpp>
 
 // Boost
-#include <boost/type_traits/remove_cv.hpp>
+#include <type_traits>
 
 // STL
 #include <string>
@@ -51,7 +51,7 @@ public:
     typedef typename traits_type::std_string            std_string;
 
     typedef CharT                                       value_type;
-    typedef typename remove_cv<value_type>::type        value_ret_type;
+    typedef typename std::remove_cv<value_type>::type        value_ret_type;
     typedef value_type*                                 pointer;
     typedef value_type const*                           const_pointer;
     typedef value_type&                                 reference;

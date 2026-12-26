@@ -24,7 +24,6 @@
 
 #if defined(BOOST_TEST_FWD_ITERABLE_CXX03)
 // Boost
-#include <boost/mpl/bool.hpp>
 
 // STL
 #include <list>
@@ -36,10 +35,6 @@
 
 // Boost
 #include <boost/static_assert.hpp>
-#include <boost/utility/declval.hpp>
-#include <boost/type_traits/is_same.hpp>
-#include <boost/type_traits/remove_reference.hpp>
-#include <boost/type_traits/remove_cv.hpp>
 #include <boost/test/utils/is_cstring.hpp>
 
 // STL
@@ -61,7 +56,7 @@ struct is_forward_iterable;
 
 #if defined(BOOST_TEST_FWD_ITERABLE_CXX03) && !defined(BOOST_TEST_DOXYGEN_DOC__)
 template<typename T>
-struct is_forward_iterable : public mpl::false_ {};
+struct is_forward_iterable : public std::false_type {};
 
 template<typename T>
 struct is_forward_iterable<T const> : public is_forward_iterable<T> {};
@@ -70,24 +65,24 @@ template<typename T>
 struct is_forward_iterable<T&> : public is_forward_iterable<T> {};
 
 template<typename T, std::size_t N>
-struct is_forward_iterable< T [N] > : public mpl::true_ {};
+struct is_forward_iterable< T [N] > : public std::true_type {};
 
 template<typename T, typename A>
-struct is_forward_iterable< std::vector<T, A> > : public mpl::true_ {};
+struct is_forward_iterable< std::vector<T, A> > : public std::true_type {};
 
 template<typename T, typename A>
-struct is_forward_iterable< std::list<T, A> > : public mpl::true_ {};
+struct is_forward_iterable< std::list<T, A> > : public std::true_type {};
 
 template<typename K, typename V, typename C, typename A>
-struct is_forward_iterable< std::map<K, V, C, A> > : public mpl::true_ {};
+struct is_forward_iterable< std::map<K, V, C, A> > : public std::true_type {};
 
 template<typename K, typename C, typename A>
-struct is_forward_iterable< std::set<K, C, A> > : public mpl::true_ {};
+struct is_forward_iterable< std::set<K, C, A> > : public std::true_type {};
 
 // string is also forward iterable, even if sometimes we want to treat the
 // assertions differently.
 template<>
-struct is_forward_iterable< std::string > : public mpl::true_ {};
+struct is_forward_iterable< std::string > : public std::true_type {};
 
 #else
 
@@ -95,7 +90,7 @@ namespace ut_detail {
 
 // SFINAE helper
 template<typename T>
-struct is_present : public mpl::true_ {};
+struct is_present : public std::true_type {};
 
 //____________________________________________________________________________//
 
@@ -105,7 +100,7 @@ template <class T>
 struct has_member_size {
 private:
     struct nil_t {};
-    template<typename U> static auto  test( U* ) -> decltype(boost::declval<U>().size());
+    template<typename U> static auto  test( U* ) -> decltype(std::declval<U>().size());
     template<typename>   static nil_t test( ... );
 
 public:
@@ -118,7 +113,7 @@ template <class T>
 struct has_member_begin {
 private:
     struct nil_t {};
-    template<typename U>  static auto  test( U* ) -> decltype(std::begin(boost::declval<U&>())); // does not work with boost::begin
+    template<typename U>  static auto  test( U* ) -> decltype(std::begin(std::declval<U&>())); // does not work with boost::begin
     template<typename>    static nil_t test( ... );
 public:
     static bool const value = !std::is_same< decltype(test<T>( nullptr )), nil_t>::value;
@@ -130,7 +125,7 @@ template <class T>
 struct has_member_end {
 private:
     struct nil_t {};
-    template<typename U>  static auto  test( U* ) -> decltype(std::end(boost::declval<U&>())); // does not work with boost::end
+    template<typename U>  static auto  test( U* ) -> decltype(std::end(std::declval<U&>())); // does not work with boost::end
     template<typename>    static nil_t test( ... );
 public:
     static bool const value = !std::is_same< decltype(test<T>( nullptr )), nil_t>::value;
@@ -179,7 +174,7 @@ template<typename T>
 struct is_forward_iterable {
     typedef typename std::remove_reference<T>::type T_ref;
     typedef ut_detail::is_forward_iterable_impl<T_ref> is_fwd_it_t;
-    typedef mpl::bool_<is_fwd_it_t::value> type;
+    typedef std::integral_constant<bool, is_fwd_it_t::value> type;
     enum { value = is_fwd_it_t::value };
 };
 
@@ -188,7 +183,7 @@ template<typename T>
 struct is_container_forward_iterable {
     typedef typename std::remove_reference<T>::type T_ref;
     typedef ut_detail::is_container_forward_iterable_impl<T_ref> is_fwd_it_t;
-    typedef mpl::bool_<is_fwd_it_t::value> type;
+    typedef std::integral_constant<bool, is_fwd_it_t::value> type;
     enum { value = is_fwd_it_t::value };
 };
 
@@ -208,9 +203,9 @@ struct bt_iterator_traits< T, true >{
     typedef typename T::const_iterator const_iterator;
     typedef typename std::iterator_traits<const_iterator>::value_type value_type;
 #else
-    typedef decltype(boost::declval<
-        typename boost::add_const<
-          typename boost::remove_reference<T>::type
+    typedef decltype(std::declval<
+        typename std::add_const<
+          typename std::remove_reference<T>::type
         >::type>().begin()) const_iterator;
 
     typedef typename std::iterator_traits<const_iterator>::value_type value_type;
@@ -246,8 +241,8 @@ private:
 
 template <typename T, std::size_t N>
 struct bt_iterator_traits< T [N], true > {
-    typedef typename boost::add_const<T>::type T_const;
-    typedef typename boost::add_pointer<T_const>::type const_iterator;
+    typedef typename std::add_const<T>::type T_const;
+    typedef typename std::add_pointer<T_const>::type const_iterator;
     typedef T value_type;
 
     static const_iterator begin(T_const (&array)[N]) {

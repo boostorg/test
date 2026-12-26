@@ -19,7 +19,8 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/function/function0.hpp>
-#include <boost/utility/declval.hpp>
+#include <type_traits>
+#include <utility>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -77,7 +78,7 @@ namespace impl_fixture {
     template<typename T>
     struct has_setup {
     private:
-        template<typename U> static auto Test(U*) -> typename fixture_detect<decltype(boost::declval<U>().setup())>::type;
+        template<typename U> static auto Test(U*) -> typename fixture_detect<decltype(std::declval<U>().setup())>::type;
         template<typename U> static int Test(...);
     public:
         static const bool value = sizeof(Test<T>(0)) == sizeof(char);
@@ -86,7 +87,7 @@ namespace impl_fixture {
     template<typename T>
     struct has_teardown {
     private:
-        template<typename U> static auto Test(U*) -> typename fixture_detect<decltype(boost::declval<U>().teardown())>::type;
+        template<typename U> static auto Test(U*) -> typename fixture_detect<decltype(std::declval<U>().teardown())>::type;
         template<typename U> static int Test(...);
     public:
         static const bool value = sizeof(Test<T>(0)) == sizeof(char);

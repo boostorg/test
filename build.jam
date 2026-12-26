@@ -21,7 +21,6 @@ constant boost_dependencies :
     /boost/optional//boost_optional
     /boost/preprocessor//boost_preprocessor
     /boost/smart_ptr//boost_smart_ptr
-    /boost/type_traits//boost_type_traits
     /boost/utility//boost_utility ;
 
 project /boost/test
