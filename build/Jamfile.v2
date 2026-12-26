@@ -112,6 +112,4 @@ lib boost_unit_test_framework
     <link>shared:<define>BOOST_TEST_DYN_LINK=1
   ;
 
-alias minimal ;
-
 alias included ;
