@@ -111,19 +111,19 @@ private:
 class BOOST_TEST_DECL unit_test_log_t : public test_observer {
 public:
     // test_observer interface implementation
-    void        test_start( counter_t test_cases_amount, test_unit_id ) BOOST_OVERRIDE;
-    void        test_finish() BOOST_OVERRIDE;
-    void        test_aborted() BOOST_OVERRIDE;
+    void        test_start( counter_t test_cases_amount, test_unit_id ) override;
+    void        test_finish() override;
+    void        test_aborted() override;
 
-    void        test_unit_start( test_unit const& ) BOOST_OVERRIDE;
-    void        test_unit_finish( test_unit const&, unsigned long elapsed ) BOOST_OVERRIDE;
-    void        test_unit_skipped( test_unit const&, const_string ) BOOST_OVERRIDE;
-    void        test_unit_aborted( test_unit const& ) BOOST_OVERRIDE;
-    void        test_unit_timed_out( test_unit const& ) BOOST_OVERRIDE;
+    void        test_unit_start( test_unit const& ) override;
+    void        test_unit_finish( test_unit const&, unsigned long elapsed ) override;
+    void        test_unit_skipped( test_unit const&, const_string ) override;
+    void        test_unit_aborted( test_unit const& ) override;
+    void        test_unit_timed_out( test_unit const& ) override;
 
-    void        exception_caught( execution_exception const& ex ) BOOST_OVERRIDE;
+    void        exception_caught( execution_exception const& ex ) override;
 
-    int         priority() BOOST_OVERRIDE { return 2; }
+    int         priority() override { return 2; }
 
     // log configuration methods
     //! Sets the stream for all loggers

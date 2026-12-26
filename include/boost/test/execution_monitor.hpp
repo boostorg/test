@@ -442,7 +442,7 @@ public:
     : translator_holder_base( next, tag ), m_translator( tr ) {}
 
     // translator holder interface
-    int operator()( boost::function<int ()> const& F ) BOOST_OVERRIDE
+    int operator()( boost::function<int ()> const& F ) override
     {
         BOOST_TEST_I_TRY {
             return m_next ? (*m_next)( F ) : F();
@@ -453,7 +453,7 @@ public:
         }
     }
 #ifndef BOOST_NO_RTTI
-    translator_holder_base_ptr erase( translator_holder_base_ptr this_, std::type_info const& ti ) BOOST_OVERRIDE
+    translator_holder_base_ptr erase( translator_holder_base_ptr this_, std::type_info const& ti ) override
     {
         return ti == typeid(ExceptionType) ? m_next : this_;
     }

@@ -133,8 +133,8 @@ public:
 
 private:
     // Fixture interface
-    void    setup() BOOST_OVERRIDE         { m_inst.reset( new F( m_arg ) ); setup_conditional(*m_inst); }
-    void    teardown() BOOST_OVERRIDE      { teardown_conditional(*m_inst); m_inst.reset(); }
+    void    setup() override         { m_inst.reset( new F( m_arg ) ); setup_conditional(*m_inst); }
+    void    teardown() override      { teardown_conditional(*m_inst); m_inst.reset(); }
 
     // Data members
     scoped_ptr<F>   m_inst;
@@ -151,8 +151,8 @@ public:
 
 private:
     // Fixture interface
-    void    setup() BOOST_OVERRIDE         { m_inst.reset( new F ); setup_conditional(*m_inst); }
-    void    teardown() BOOST_OVERRIDE      { teardown_conditional(*m_inst); m_inst.reset(); }
+    void    setup() override         { m_inst.reset( new F ); setup_conditional(*m_inst); }
+    void    teardown() override      { teardown_conditional(*m_inst); m_inst.reset(); }
 
     // Data members
     scoped_ptr<F>   m_inst;
@@ -175,8 +175,8 @@ public:
 
 private:
     // Fixture interface
-    void                setup() BOOST_OVERRIDE     { if( m_setup ) m_setup(); }
-    void                teardown() BOOST_OVERRIDE  { if( m_teardown ) m_teardown(); }
+    void                setup() override     { if( m_setup ) m_setup(); }
+    void                teardown() override  { if( m_teardown ) m_teardown(); }
 
     // Data members
     boost::function<void ()>    m_setup;
