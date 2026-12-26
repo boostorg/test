@@ -18,6 +18,7 @@
 
 // Boost
 #include <type_traits>
+#include <memory>
 
 #include <boost/bind/bind.hpp>
 #include <boost/function/function1.hpp>
@@ -99,13 +100,13 @@ struct user_param_tc_method_invoker {
     typedef void (UserTestCase::*test_method)( ParamType );
 
     // Constructor
-    user_param_tc_method_invoker( shared_ptr<UserTestCase> inst, test_method test_method )
+    user_param_tc_method_invoker( std::shared_ptr<UserTestCase> inst, test_method test_method )
     : m_inst( inst ), m_test_method( test_method ) {}
 
     void operator()( ParamType p ) { ((*m_inst).*m_test_method)( p ); }
 
     // Data members
-    shared_ptr<UserTestCase> m_inst;
+    std::shared_ptr<UserTestCase> m_inst;
     test_method              m_test_method;
 };
 
@@ -150,7 +151,7 @@ make_test_case( void (UserTestCase::*test_method )( ParamType ),
                 const_string                           tc_name,
                 const_string                           tc_file,
                 std::size_t                            tc_line,
-                boost::shared_ptr<UserTestCase> const& user_test_case,
+                std::shared_ptr<UserTestCase> const& user_test_case,
                 ParamIter                              par_begin,
                 ParamIter                              par_end )
 {

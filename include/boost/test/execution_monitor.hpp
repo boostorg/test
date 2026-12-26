@@ -21,8 +21,7 @@
 #include <boost/test/utils/class_properties.hpp>
 
 // Boost
-#include <boost/shared_ptr.hpp>
-#include <boost/scoped_array.hpp>
+#include <memory>
 #include <boost/type.hpp>
 #include <boost/cstdlib.hpp>
 #include <boost/function/function0.hpp>
@@ -179,7 +178,7 @@ namespace boost {
 namespace detail {
 
 class translator_holder_base;
-typedef boost::shared_ptr<translator_holder_base> translator_holder_base_ptr;
+typedef std::shared_ptr<translator_holder_base> translator_holder_base_ptr;
 
 class BOOST_TEST_DECL translator_holder_base {
 protected:
@@ -425,7 +424,7 @@ private:
 
     // Data members
     detail::translator_holder_base_ptr  m_custom_translators;
-    boost::scoped_array<char>           m_alt_stack;
+    std::unique_ptr<char[]>             m_alt_stack;
 }; // execution_monitor
 
 // ************************************************************************** //

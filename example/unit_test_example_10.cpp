@@ -133,7 +133,7 @@ struct account_test {
 struct account_test_suite : public test_suite {
     account_test_suite( double init_value ) : test_suite("account_test_suite") {
         // add member function test cases to a test suite
-        boost::shared_ptr<account_test> instance( new account_test( init_value ) );
+        std::shared_ptr<account_test> instance( new account_test( init_value ) );
 
         test_case* init_test_case     = BOOST_CLASS_TEST_CASE( &account_test::test_init, instance );
         test_case* deposit_test_case  = BOOST_CLASS_TEST_CASE( &account_test::test_deposit, instance );

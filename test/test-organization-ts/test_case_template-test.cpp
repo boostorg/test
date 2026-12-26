@@ -24,7 +24,6 @@ typedef boost::onullstream onullstream_type;
 #include <boost/mpl/range_c.hpp>
 #include <boost/mpl/list_c.hpp>
 #include <boost/mpl/vector.hpp>
-#include <boost/scoped_ptr.hpp>
 
 #include <boost/config.hpp>
 
