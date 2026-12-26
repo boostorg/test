@@ -66,7 +66,7 @@ template<typename ReadFunc>
 inline void
 fetch_absent( parameters_store const& params, runtime::arguments_store& args, ReadFunc read_func )
 {
-    BOOST_TEST_FOREACH( parameters_store::storage_type::value_type const&, v, params.all() ) {
+    for( parameters_store::storage_type::value_type const& v : params.all() ) {
         basic_param_ptr param = v.second;
 
         if( args.has( param->p_name ) || param->p_env_var.empty() )
