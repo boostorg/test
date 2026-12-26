@@ -121,18 +121,18 @@ public:
 class BOOST_TEST_DECL results_collector_t : public test_observer {
 public:
 
-    void        test_start( counter_t, test_unit_id ) BOOST_OVERRIDE;
+    void        test_start( counter_t, test_unit_id ) override;
 
-    void        test_unit_start( test_unit const& ) BOOST_OVERRIDE;
-    void        test_unit_finish( test_unit const&, unsigned long ) BOOST_OVERRIDE;
-    void        test_unit_skipped( test_unit const&, const_string ) BOOST_OVERRIDE;
-    void        test_unit_aborted( test_unit const& ) BOOST_OVERRIDE;
-    void        test_unit_timed_out( test_unit const& ) BOOST_OVERRIDE;
+    void        test_unit_start( test_unit const& ) override;
+    void        test_unit_finish( test_unit const&, unsigned long ) override;
+    void        test_unit_skipped( test_unit const&, const_string ) override;
+    void        test_unit_aborted( test_unit const& ) override;
+    void        test_unit_timed_out( test_unit const& ) override;
 
-    void        assertion_result( unit_test::assertion_result ) BOOST_OVERRIDE;
-    void        exception_caught( execution_exception const& ) BOOST_OVERRIDE;
+    void        assertion_result( unit_test::assertion_result ) override;
+    void        exception_caught( execution_exception const& ) override;
 
-    int         priority() BOOST_OVERRIDE { return 3; }
+    int         priority() override { return 3; }
 
     /// Results access per test unit
     ///

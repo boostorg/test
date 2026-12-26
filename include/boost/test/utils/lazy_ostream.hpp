@@ -77,7 +77,7 @@ public:
     {
     }
 
-    std::ostream&   operator()( std::ostream& ostr ) const BOOST_OVERRIDE
+    std::ostream&   operator()( std::ostream& ostr ) const override
     {
         return m_prev(ostr) << test_tools::tt_detail::print_helper(m_value);
     }

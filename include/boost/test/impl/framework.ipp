@@ -274,13 +274,13 @@ private:
     }
 
     // test_tree_visitor interface
-    void    visit( test_case const& tc ) BOOST_OVERRIDE
+    void    visit( test_case const& tc ) override
     {
         // make sure we only accept test cases if we match last component of the filter
         if( m_depth == m_components.size() && filter_unit( tc ) )
             m_targ_list.push_back( tc.p_id ); // found a test case
     }
-    bool    test_suite_start( test_suite const& ts ) BOOST_OVERRIDE
+    bool    test_suite_start( test_suite const& ts ) override
     {
         if( !filter_unit( ts ) )
             return false;
@@ -294,7 +294,7 @@ private:
 
         return false;
     }
-    void    test_suite_finish( test_suite const& /*ts*/ ) BOOST_OVERRIDE
+    void    test_suite_finish( test_suite const& /*ts*/ ) override
     {
         --m_depth;
     }
@@ -320,7 +320,7 @@ public:
 
 private:
     // test_tree_visitor interface
-    bool    visit( test_unit const& tu ) BOOST_OVERRIDE
+    bool    visit( test_unit const& tu ) override
     {
         if( tu.has_label( m_label ) ) {
             // found a test unit; add it to list of tu to enable with children and stop recursion in case of suites
@@ -348,7 +348,7 @@ public:
     {}
 
     // test_tree_visitor interface
-    bool    visit( test_unit const& tu ) BOOST_OVERRIDE
+    bool    visit( test_unit const& tu ) override
     {
         const_cast<test_unit&>(tu).p_run_status.value = m_new_status == test_unit::RS_INVALID ? tu.p_default_status : m_new_status;
         if( m_dep_collector ) {
@@ -460,12 +460,12 @@ void random_shuffle( RandomIt first, RandomIt last, RandomFunc &r )
 class global_fixture_handle : public test_unit_fixture {
 public:
     global_fixture_handle(test_unit_fixture* fixture) : m_global_fixture(fixture) {}
-    ~global_fixture_handle() BOOST_OVERRIDE {}
+    ~global_fixture_handle() override {}
 
-    void    setup() BOOST_OVERRIDE {
+    void    setup() override {
         m_global_fixture->setup();
     }
-    void    teardown() BOOST_OVERRIDE {
+    void    teardown() override {
         m_global_fixture->teardown();
     }
 
@@ -1227,14 +1227,14 @@ finalize_setup_phase( test_unit_id master_tu_id )
     private:
         // test_tree_visitor interface
 
-        bool    test_suite_start( test_suite const& ts) BOOST_OVERRIDE
+        bool    test_suite_start( test_suite const& ts) override
         {
             const_cast<test_suite&>(ts).generate();
             const_cast<test_suite&>(ts).check_for_duplicate_test_cases();
             return test_tree_visitor::test_suite_start(ts);
         }
 
-        bool    visit( test_unit const& tu ) BOOST_OVERRIDE
+        bool    visit( test_unit const& tu ) override
         {
             BOOST_TEST_FOREACH( decorator::base_ptr, d, tu.p_decorators.get() )
                 d->apply( const_cast<test_unit&>(tu) );
