@@ -43,6 +43,7 @@ Boost.Test releases:
 
 * remove dependency on Boost.StaticAssert
 * remove dependency on Boost.Algorithm
+* remove dependency on Boost.SmartPtr
 
 
 [h5 Breaking changes]
@@ -52,6 +53,10 @@ Boost.Test releases:
   `boost::unit_test::data::monomorphic::is_dataset` or `boost::math::fpc::tolerance_based`, now derive from
   `std::true_type` or `std::false_type`. Specializations deriving from the `boost` or `boost::mpl` counterparts
   are still accepted, but the corresponding headers are not included by Boost.Test anymore.
+* The shared pointers of the interface of Boost.Test are now `std::shared_ptr` instead of `boost::shared_ptr`.
+  In particular the instance given to `BOOST_CLASS_TEST_CASE` and `BOOST_PARAM_CLASS_TEST_CASE` should now be
+  a `std::shared_ptr`, and the types `boost::unit_test::decorator::base_ptr` and
+  `boost::unit_test::test_unit_fixture_ptr` are aliases of `std::shared_ptr`.
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]

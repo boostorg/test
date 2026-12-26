@@ -30,10 +30,10 @@ else()
       numeric/conversion
       optional
       preprocessor
-      smart_ptr
       utility
 
       # Secondary dependencies
+      smart_ptr
       type_traits
       concept_check
       throw_exception

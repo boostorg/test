@@ -25,7 +25,7 @@
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 
 // Boost
-#include <boost/shared_ptr.hpp>
+#include <memory>
 #include <boost/function/function0.hpp>
 #include <boost/function/function1.hpp>
 
@@ -48,7 +48,7 @@ namespace decorator {
 // ************************************************************************** //
 
 class base;
-typedef boost::shared_ptr<base> base_ptr;
+typedef std::shared_ptr<base> base_ptr;
 
 class BOOST_TEST_DECL collector_t {
 

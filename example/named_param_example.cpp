@@ -14,7 +14,7 @@ using namespace boost::nfp;
 // Example:
 
 #include <iostream>
-#include <boost/shared_ptr.hpp>
+#include <memory>
 
 namespace test {
   typed_keyword<char const*,struct name_t>  name;
@@ -60,7 +60,7 @@ namespace test {
   }
 
   template<typename T>
-  void moo1( boost::shared_ptr<T> const& t )
+  void moo1( std::shared_ptr<T> const& t )
   {
       std::cout << "shared " << *t << std::endl;
   }
@@ -110,7 +110,7 @@ int main()
    int i = 5;
 
    moo( instance = &i );
-   moo( instance = boost::shared_ptr<float>( new float(1.2) ) );
+   moo( instance = std::shared_ptr<float>( new float(1.2) ) );
 
    goo( ref = i );
 

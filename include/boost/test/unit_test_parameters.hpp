@@ -17,7 +17,7 @@
 // Boost.Test
 #include <boost/test/detail/global_typedef.hpp>
 #include <boost/test/utils/runtime/argument.hpp>
-#include <boost/make_shared.hpp>
+#include <memory>
 
 // Boost
 #include <boost/function/function0.hpp>
@@ -113,7 +113,7 @@ public:
         if( stream_name == "stderr" ) {
             m_stream = &std::cerr;
             if(cleaner_callback) {
-                m_cleaner = boost::make_shared<callback_cleaner>(cleaner_callback);
+                m_cleaner = std::make_shared<callback_cleaner>(cleaner_callback);
             }
             else {
                 m_cleaner.reset();
@@ -122,14 +122,14 @@ public:
         else if( stream_name == "stdout" ) {
             m_stream = &std::cout;
             if (cleaner_callback) {
-                m_cleaner = boost::make_shared<callback_cleaner>(cleaner_callback);
+                m_cleaner = std::make_shared<callback_cleaner>(cleaner_callback);
             }
             else {
                 m_cleaner.reset();
             }
         }
         else {
-            m_cleaner = boost::make_shared<callback_cleaner>(cleaner_callback);
+            m_cleaner = std::make_shared<callback_cleaner>(cleaner_callback);
             m_cleaner->m_file.open( std::string(stream_name.begin(), stream_name.end()).c_str() );
             m_stream = &m_cleaner->m_file;
         }
@@ -153,7 +153,7 @@ private:
     };
 
     // Data members
-    boost::shared_ptr<callback_cleaner>   m_cleaner;
+    std::shared_ptr<callback_cleaner>   m_cleaner;
     std::ostream*                         m_stream;
 };
 

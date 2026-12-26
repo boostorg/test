@@ -26,7 +26,7 @@
 #include <boost/test/tree/traverse.hpp>
 
 // Boost
-#include <boost/scoped_ptr.hpp>
+#include <memory>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -108,7 +108,7 @@ struct progress_monitor_impl {
     }
 
     std::ostream*                   m_stream;
-    scoped_ptr<progress_display>    m_progress_display;
+    std::unique_ptr<progress_display> m_progress_display;
     bool                            m_color_output;
 };
 

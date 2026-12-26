@@ -46,6 +46,7 @@
 #include <boost/cstdlib.hpp>
 
 // STL
+#include <memory>
 #include <cstdlib>
 #include <iostream>
 #include <fstream>
@@ -656,7 +657,7 @@ static rt::parameters_store s_parameters_store;
 void
 init( int& argc, char** argv )
 {
-    shared_ptr<rt::cla::parser> parser;
+    std::shared_ptr<rt::cla::parser> parser;
 
     BOOST_TEST_I_TRY {
         // Initialize parameters list

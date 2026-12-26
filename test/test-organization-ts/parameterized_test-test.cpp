@@ -21,7 +21,6 @@ typedef boost::onullstream onullstream_type;
 namespace ut = boost::unit_test;
 
 // BOOST
-#include <boost/scoped_ptr.hpp>
 
 // STL
 #include <list>

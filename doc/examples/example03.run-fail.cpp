@@ -25,7 +25,7 @@ public:
 
 test_suite* init_unit_test_suite( int /*argc*/, char* /*argv*/[] )
 {
-  boost::shared_ptr<test_class> tester( new test_class );
+  std::shared_ptr<test_class> tester( new test_class );
 
   framework::master_test_suite().
     add( BOOST_TEST_CASE( boost::bind( &test_class::test_method1, tester )));

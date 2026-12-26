@@ -115,7 +115,7 @@ std::string save_file_name( "test_tools-test.pattern" );
 static tt::output_test_stream&
 ots()
 {
-    static boost::shared_ptr<tt::output_test_stream> inst;
+    static std::shared_ptr<tt::output_test_stream> inst;
 
     if( !inst ) {
         inst.reset(

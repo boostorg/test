@@ -28,7 +28,7 @@
 #include <boost/test/tree/traverse.hpp>
 
 // Boost
-#include <boost/scoped_ptr.hpp>
+#include <memory>
 #include <boost/io/ios_state.hpp>
 typedef ::boost::io::ios_base_all_saver io_saver_type;
 
@@ -79,13 +79,13 @@ struct results_reporter_impl : test_tree_visitor {
         m_formatter->test_unit_report_finish( ts, *m_stream );
     }
 
-    typedef scoped_ptr<io_saver_type> saver_ptr;
+    typedef std::unique_ptr<io_saver_type> saver_ptr;
 
     // Data members
     std::ostream*       m_stream;
     saver_ptr           m_stream_state_saver;
     report_level        m_report_level;
-    scoped_ptr<format>  m_formatter;
+    std::unique_ptr<format> m_formatter;
 };
 
 results_reporter_impl& s_rr_impl() { static results_reporter_impl the_inst; return the_inst; }
