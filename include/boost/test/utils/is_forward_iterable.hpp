@@ -34,7 +34,6 @@
 #else
 
 // Boost
-#include <boost/static_assert.hpp>
 #include <boost/test/utils/is_cstring.hpp>
 
 // STL
@@ -196,7 +195,7 @@ struct bt_iterator_traits;
 
 template <typename T>
 struct bt_iterator_traits< T, true >{
-    BOOST_STATIC_ASSERT((is_forward_iterable<T>::value));
+    static_assert( is_forward_iterable<T>::value, "T should be a forward iterable type" );
 
 #if defined(BOOST_TEST_FWD_ITERABLE_CXX03) || \
     (defined(BOOST_MSVC) && (BOOST_MSVC_FULL_VER <= 170061232))

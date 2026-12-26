@@ -66,7 +66,7 @@ BOOST_AUTO_TEST_CASE( test_array_make_type )
     int arr1[] = {1,2,3};
 
     typedef int (&arr_t)[3];
-    BOOST_STATIC_ASSERT(( std::is_array< std::remove_reference<arr_t>::type >::value ) );
+    static_assert( std::is_array< std::remove_reference<arr_t>::type >::value, "arr_t should be an array" );
 
     typedef data::result_of::make<int (&)[3]>::type dataset_array_type;
     dataset_array_type res = data::make( arr1 );

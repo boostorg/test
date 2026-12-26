@@ -21,7 +21,6 @@
 
 // Boost
 #include <boost/mpl/or.hpp>
-#include <boost/static_assert.hpp>
 #include <type_traits>
 #include <utility>
 
@@ -62,8 +61,8 @@ namespace tt_detail {
 
         template <class T>
         std::ostream& boost_test_print_type(std::ostream& ostr, T const& t) {
-            BOOST_STATIC_ASSERT_MSG( (has_left_shift<T>::value),
-                                    "Type has to implement operator<< to be printable");
+            static_assert( has_left_shift<T>::value,
+                          "Type has to implement operator<< to be printable");
             ostr << t;
             return ostr;
         }

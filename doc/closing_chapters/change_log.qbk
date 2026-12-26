@@ -39,6 +39,10 @@ Boost.Test releases:
 
 [#ref_CHANGE_LOG_3_26][h4 Boost.Test v3.26 / boost 1.94]
 
+[h5 New features]
+
+* remove dependency on Boost.StaticAssert
+
 [h5 Breaking changes]
 
 * Boost.Test does not depend on Boost.TypeTraits anymore and uses the type traits of the C++11 standard library.
