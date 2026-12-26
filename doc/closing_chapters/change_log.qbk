@@ -66,6 +66,9 @@ Boost.Test releases:
   * `boost/test/tools/floating_point_comparison.hpp` for `boost/test/floating_point_comparison.hpp`
   * `boost/test/tools/output_test_stream.hpp` for `boost/test/output_test_stream.hpp`
   * `boost/test/tools/assertion_result.hpp` for `boost/test/predicate_result.hpp`
+* `boost/test/minimal.hpp`, which emits a deprecation message since Boost 1.70, has been removed, together with the `minimal`
+  alias of the Boost.Build project. The tests using it can be converted to the header-only variant of Boost.Test,
+  `boost/test/included/unit_test.hpp`, as explained in the [link ref_CHANGE_LOG_3_10 change log of Boost 1.70].
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]
