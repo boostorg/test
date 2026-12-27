@@ -27,12 +27,10 @@
 #include <boost/test/tree/test_unit.hpp>
 #include <boost/test/tree/traverse.hpp>
 
-// Boost
-#include <memory>
-#include <boost/io/ios_state.hpp>
-typedef ::boost::io::ios_base_all_saver io_saver_type;
+#include <boost/test/utils/boost_helpers.hpp>
 
 // STL
+#include <memory>
 #include <iostream>
 
 #include <boost/test/detail/suppress_warnings.hpp>
@@ -53,7 +51,7 @@ struct results_reporter_impl : test_tree_visitor {
     // Constructor
     results_reporter_impl()
     : m_stream( &std::cerr )
-    , m_stream_state_saver( new io_saver_type( std::cerr ) )
+    , m_stream_state_saver( new ut_detail::ios_base_state_saver( std::cerr ) )
     , m_report_level( CONFIRMATION_REPORT )
     , m_formatter( new output::plain_report_formatter )
     {}
@@ -79,7 +77,7 @@ struct results_reporter_impl : test_tree_visitor {
         m_formatter->test_unit_report_finish( ts, *m_stream );
     }
 
-    typedef std::unique_ptr<io_saver_type> saver_ptr;
+    typedef std::unique_ptr<ut_detail::ios_base_state_saver> saver_ptr;
 
     // Data members
     std::ostream*       m_stream;
@@ -109,7 +107,7 @@ void
 set_stream( std::ostream& ostr )
 {
     s_rr_impl().m_stream = &ostr;
-    s_rr_impl().m_stream_state_saver.reset( new io_saver_type( ostr ) );
+    s_rr_impl().m_stream_state_saver.reset( new ut_detail::ios_base_state_saver( ostr ) );
 }
 
 //____________________________________________________________________________//

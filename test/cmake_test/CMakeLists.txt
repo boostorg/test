@@ -24,13 +24,13 @@ else()
       detail
       exception
       function
-      io
       iterator
       mpl
       optional
       preprocessor
 
       # Secondary dependencies
+      io
       utility
       smart_ptr
       type_traits

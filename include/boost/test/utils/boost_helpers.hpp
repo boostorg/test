@@ -12,6 +12,7 @@
 #ifndef BOOST_TEST_BOOST_HELPERS_HPP__
 #define BOOST_TEST_BOOST_HELPERS_HPP__
 
+#include <ios>
 #include <type_traits>
 
 // BOOST_TEST_CURRENT_FUNCTION: the signature of the enclosing function, including its template
@@ -41,6 +42,36 @@ struct call_param_type
 template<typename MemberType>
 struct base_from_member {
     MemberType member;
+};
+
+// ios_base_state_saver: saves the formatting flags, the precision and the field width of a stream, and
+// restores them when restore() is called and on destruction.
+class ios_base_state_saver {
+public:
+    explicit ios_base_state_saver( std::ios_base& stream )
+    : m_stream( stream )
+    , m_flags( stream.flags() )
+    , m_precision( stream.precision() )
+    , m_width( stream.width() )
+    {}
+
+    ios_base_state_saver( ios_base_state_saver const& ) = delete;
+    ios_base_state_saver& operator=( ios_base_state_saver const& ) = delete;
+
+    ~ios_base_state_saver()     { restore(); }
+
+    void restore()
+    {
+        m_stream.width( m_width );
+        m_stream.precision( m_precision );
+        m_stream.flags( m_flags );
+    }
+
+private:
+    std::ios_base&          m_stream;
+    std::ios_base::fmtflags m_flags;
+    std::streamsize         m_precision;
+    std::streamsize         m_width;
 };
 
 } // namespace ut_detail

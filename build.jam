@@ -13,7 +13,6 @@ constant boost_dependencies :
     /boost/detail//boost_detail
     /boost/exception//boost_exception
     /boost/function//boost_function
-    /boost/io//boost_io
     /boost/iterator//boost_iterator
     /boost/mpl//boost_mpl
     /boost/optional//boost_optional
