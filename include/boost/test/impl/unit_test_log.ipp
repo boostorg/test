@@ -23,16 +23,15 @@
 #include <boost/test/unit_test_parameters.hpp>
 
 #include <boost/test/utils/basic_cstring/compare.hpp>
+#include <boost/test/utils/boost_helpers.hpp>
 #include <boost/test/utils/foreach.hpp>
 
 #include <boost/test/output/compiler_log_formatter.hpp>
 #include <boost/test/output/xml_log_formatter.hpp>
 #include <boost/test/output/junit_log_formatter.hpp>
 
-// Boost
+// STL
 #include <memory>
-#include <boost/io/ios_state.hpp>
-typedef ::boost::io::ios_base_all_saver io_saver_type;
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -85,8 +84,8 @@ namespace {
 
 // log data
 struct unit_test_log_data_helper_impl {
-  typedef std::shared_ptr<unit_test_log_formatter> formatter_ptr;
-  typedef std::shared_ptr<io_saver_type>           saver_ptr;
+  typedef std::shared_ptr<unit_test_log_formatter>         formatter_ptr;
+  typedef std::shared_ptr<ut_detail::ios_base_state_saver> saver_ptr;
 
   bool                m_enabled;
   output_format       m_format;
@@ -99,7 +98,7 @@ struct unit_test_log_data_helper_impl {
     : m_enabled( enabled )
     , m_format( format )
     , m_stream( &std::cout )
-    , m_stream_state_saver( new io_saver_type( std::cout ) )
+    , m_stream_state_saver( new ut_detail::ios_base_state_saver( std::cout ) )
     , m_log_formatter()
     , m_entry_in_progress( false )
   {
@@ -570,7 +569,7 @@ unit_test_log_t::set_stream( std::ostream& str )
         unit_test_log_data_helper_impl& current_logger_data = *it;
 
         current_logger_data.m_stream = &str;
-        current_logger_data.m_stream_state_saver.reset( new io_saver_type( str ) );
+        current_logger_data.m_stream_state_saver.reset( new ut_detail::ios_base_state_saver( str ) );
     }
 }
 
@@ -588,7 +587,7 @@ unit_test_log_t::set_stream( output_format log_format, std::ostream& str )
         unit_test_log_data_helper_impl& current_logger_data = *it;
         if( current_logger_data.m_format == log_format) {
             current_logger_data.m_stream = &str;
-            current_logger_data.m_stream_state_saver.reset( new io_saver_type( str ) );
+            current_logger_data.m_stream_state_saver.reset( new ut_detail::ios_base_state_saver( str ) );
             break;
         }
     }
