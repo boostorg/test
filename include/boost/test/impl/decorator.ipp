@@ -24,6 +24,9 @@
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
+// STL
+#include <cassert>
+
 //____________________________________________________________________________//
 
 namespace boost {

@@ -25,6 +25,9 @@
 
 #include <boost/test/detail/pp_variadic.hpp>
 
+// STL
+#include <functional>
+
 
 
 //____________________________________________________________________________//
@@ -34,7 +37,7 @@
 // ************************************************************************** //
 
 #define BOOST_TEST_CASE_NAME( test_function, test_name )                   \
-boost::unit_test::make_test_case( boost::function<void ()>(test_function), \
+boost::unit_test::make_test_case( std::function<void ()>(test_function), \
                                   test_name ,                              \
                                   __FILE__, __LINE__ )
 #define BOOST_TEST_CASE( test_function )                                   \

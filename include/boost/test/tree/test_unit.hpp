@@ -26,11 +26,8 @@
 
 #include <boost/test/utils/class_properties.hpp>
 
-// Boost
-#include <boost/function/function0.hpp>
-#include <boost/function/function1.hpp>
-
 // STL
+#include <functional>
 #include <memory>
 #include <vector>
 #include <string>
@@ -66,7 +63,7 @@ public:
     typedef std::vector<decorator::base_ptr>                                decor_list_t;
     typedef BOOST_READONLY_PROPERTY(std::vector<std::string>,(test_unit))   label_list_t;
 
-    typedef boost::function<test_tools::assertion_result (test_unit_id)>    precondition_t;
+    typedef std::function<test_tools::assertion_result (test_unit_id)>    precondition_t;
     typedef BOOST_READONLY_PROPERTY(std::vector<precondition_t>,(test_unit)) precond_list_t;
 
     // preconditions management
@@ -138,11 +135,11 @@ public:
     enum { type = TUT_CASE };
 
     // Constructor
-    test_case( const_string tc_name, boost::function<void ()> const& test_func );
-    test_case( const_string tc_name, const_string tc_file, std::size_t tc_line, boost::function<void ()> const& test_func );
+    test_case( const_string tc_name, std::function<void ()> const& test_func );
+    test_case( const_string tc_name, const_string tc_file, std::size_t tc_line, std::function<void ()> const& test_func );
 
     // Public property
-    typedef BOOST_READONLY_PROPERTY(boost::function<void ()>,(test_case))  test_func;
+    typedef BOOST_READONLY_PROPERTY(std::function<void ()>,(test_case))  test_func;
 
     test_func   p_test_func;
 
@@ -261,7 +258,7 @@ struct user_tc_method_invoker {
 // ************************************************************************** //
 
 inline test_case*
-make_test_case( boost::function<void ()> const& test_func, const_string tc_name, const_string tc_file, std::size_t tc_line )
+make_test_case( std::function<void ()> const& test_func, const_string tc_name, const_string tc_file, std::size_t tc_line )
 {
     return new test_case( ut_detail::normalize_test_case_name( tc_name ), tc_file, tc_line, test_func );
 }

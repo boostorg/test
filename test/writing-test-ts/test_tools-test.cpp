@@ -25,10 +25,10 @@
 #include <boost/test/detail/suppress_warnings.hpp>
 
 // Boost
-#include <boost/bind/bind.hpp>
 #include <boost/noncopyable.hpp>
 
 // STL
+#include <functional>
 #include <iostream>
 #include <iomanip>
 
@@ -489,9 +489,8 @@ TEST_CASE( test_BOOST_CHECK_PREDICATE )
     using std::not_equal_to;
     BOOST_CHECK_PREDICATE( not_equal_to<int>(), (i)(17) );
 
-    using namespace boost::placeholders;
     int j=15;
-    BOOST_CHECK_PREDICATE( boost::bind( is_even, boost::bind( &foo, _1, _2 ) ), (i)(j) );
+    BOOST_CHECK_PREDICATE( std::bind( is_even, std::bind( &foo, std::placeholders::_1, std::placeholders::_2 ) ), (i)(j) );
 
     ut::unit_test_log.set_threshold_level( ut::log_warnings );
     BOOST_WARN_PREDICATE( moo, (12)(i)(j) );

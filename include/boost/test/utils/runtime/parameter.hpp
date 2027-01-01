@@ -26,11 +26,9 @@
 #include <boost/test/utils/foreach.hpp>
 #include <boost/test/utils/setcolor.hpp>
 
-// Boost
-#include <boost/function.hpp>
-
 // STL
 #include <algorithm>
+#include <functional>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -125,7 +123,7 @@ typedef std::vector<parameter_cla_id> param_cla_ids;
 cstring const help_prefix("////");
 
 class basic_param {
-    typedef function<void (cstring)>            callback_type;
+    typedef std::function<void (cstring)>       callback_type;
     typedef unit_test::readwrite_property<bool> bool_property;
 
 protected:

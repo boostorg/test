@@ -19,10 +19,8 @@
 #include <boost/test/utils/runtime/argument.hpp>
 #include <memory>
 
-// Boost
-#include <boost/function/function0.hpp>
-
 // STL
+#include <functional>
 #include <iostream>
 #include <fstream>
 
@@ -105,7 +103,7 @@ public:
     }
 
     void            setup( const const_string& stream_name,
-                           boost::function<void ()> const &cleaner_callback = boost::function<void ()>() )
+                           std::function<void ()> const &cleaner_callback = std::function<void ()>() )
     {
         if(stream_name.empty())
             return;
@@ -140,7 +138,7 @@ public:
 
 private:
     struct callback_cleaner {
-        callback_cleaner(boost::function<void ()> cleaner_callback)
+        callback_cleaner(std::function<void ()> cleaner_callback)
         : m_cleaner_callback(cleaner_callback)
         , m_file() {
         }
@@ -148,7 +146,7 @@ private:
             if( m_cleaner_callback )
                 m_cleaner_callback();
         }
-        boost::function<void ()> m_cleaner_callback;
+        std::function<void ()> m_cleaner_callback;
         std::ofstream m_file;
     };
 

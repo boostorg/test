@@ -24,14 +24,11 @@
 #include <boost/test/tools/assertion_result.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 
-// Boost
-#include <memory>
-#include <boost/function/function0.hpp>
-#include <boost/function/function1.hpp>
-
 #include <boost/test/detail/suppress_warnings.hpp>
 
 // STL
+#include <functional>
+#include <memory>
 #include <vector>
 
 //____________________________________________________________________________//
@@ -262,7 +259,7 @@ fixture( Arg const& arg )
 //____________________________________________________________________________//
 
 inline fixture_t
-fixture( boost::function<void()> const& setup, boost::function<void()> const& teardown = boost::function<void()>() )
+fixture( std::function<void()> const& setup, std::function<void()> const& teardown = std::function<void()>() )
 {
     return fixture_t( test_unit_fixture_ptr( new unit_test::function_based_fixture( setup, teardown ) ) );
 }
@@ -275,7 +272,7 @@ fixture( boost::function<void()> const& setup, boost::function<void()> const& te
 
 class BOOST_TEST_DECL precondition : public decorator::base {
 public:
-    typedef boost::function<test_tools::assertion_result (test_unit_id)>   predicate_t;
+    typedef std::function<test_tools::assertion_result (test_unit_id)>   predicate_t;
 
     explicit                precondition( predicate_t p ) : m_precondition( p ) {}
 

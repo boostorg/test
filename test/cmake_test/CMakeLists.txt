@@ -18,12 +18,10 @@ else()
     set(deps
       # Primary dependencies
       assert
-      bind
       config
       core
       detail
       exception
-      function
       mpl
       optional
       preprocessor
@@ -37,7 +35,6 @@ else()
       tuple
       predef
       move
-      functional
       integer
       mp11
       describe

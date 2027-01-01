@@ -48,6 +48,8 @@ Boost.Test releases:
 * remove dependency on Boost.Utility
 * remove dependency on Boost.IO
 * remove dependency on Boost.Iterator
+* remove dependency on Boost.Bind
+* remove dependency on Boost.Function
 
 
 [h5 Breaking changes]
@@ -64,6 +66,10 @@ Boost.Test releases:
 * The header `boost/test/utils/iterator/input_iterator_facade.hpp` and the class
   `boost::unit_test::utils::range_token_iterator` are removed: Boost.Test tokenizes strings only, with
   `boost::unit_test::utils::string_token_iterator`.
+* `boost::function` is replaced by `std::function` in the interface of Boost.Test: the type `dbg_starter`,
+  the function parameters of `execution_monitor::execute`, `execution_monitor::vexecute` and
+  `test_case`, and the function based fixtures and preconditions now use `std::function`.
+  `boost::bind` is replaced by `std::bind` in the implementation and the examples.
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]

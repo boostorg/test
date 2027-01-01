@@ -18,10 +18,8 @@
 #include <boost/test/detail/config.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 
-// Boost
-#include <boost/function/function1.hpp>
-
 // STL
+#include <functional>
 #include <string>
 
 #include <boost/test/detail/suppress_warnings.hpp>
@@ -72,7 +70,7 @@ struct dbg_startup_info {
 };
 
 /// Signature of debugger starter routine. Takes an instance of dbg_startup_into as only argument
-typedef boost::function<void (dbg_startup_info const&)> dbg_starter;
+typedef std::function<void (dbg_startup_info const&)> dbg_starter;
 
 // ************************************************************************** //
 /// Specifies which debugger to use when attaching and optionally what routine to use to start that debugger

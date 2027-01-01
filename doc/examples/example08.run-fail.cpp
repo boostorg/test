@@ -10,7 +10,7 @@
 #include <boost/test/included/unit_test.hpp>
 #include <boost/test/tools/floating_point_comparison.hpp>
 #include <boost/test/parameterized_test.hpp>
-#include <boost/bind/bind.hpp>
+#include <functional>
 using namespace boost::unit_test;
 namespace tt=boost::test_tools;
 
@@ -25,11 +25,11 @@ public:
 
 bool init_unit_test()
 {
-  using boost::bind;
-  using boost::placeholders::_1;
+  using std::bind;
+  using std::placeholders::_1;
   double params[] = { 1., 1.1, 1.01, 1.001, 1.0001 };
 
-  boost::function<void (double)> test_method = bind( &test_class::test_method, &tester, _1);
+  std::function<void (double)> test_method = bind( &test_class::test_method, &tester, _1);
 
   framework::master_test_suite().
     add( BOOST_PARAM_TEST_CASE( test_method, params, params+5 ) );

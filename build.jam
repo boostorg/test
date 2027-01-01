@@ -7,12 +7,10 @@ require-b2 5.2 ;
 
 constant boost_dependencies :
     /boost/assert//boost_assert
-    /boost/bind//boost_bind
     /boost/config//boost_config
     /boost/core//boost_core
     /boost/detail//boost_detail
     /boost/exception//boost_exception
-    /boost/function//boost_function
     /boost/mpl//boost_mpl
     /boost/optional//boost_optional
     /boost/preprocessor//boost_preprocessor ;

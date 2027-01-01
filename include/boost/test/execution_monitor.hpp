@@ -24,7 +24,9 @@
 #include <memory>
 #include <boost/type.hpp>
 #include <boost/cstdlib.hpp>
-#include <boost/function/function0.hpp>
+
+// STL
+#include <functional>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -132,7 +134,7 @@ namespace boost {
 /// - void ()
 ///
 /// This function is expected to be self sufficient part of your application. You can't pass any arguments to this function directly. Instead you
-/// should bind them into executable nullary function using bind function (either standard or boost variant). Neither you can return any other value,
+/// should bind them into executable nullary function using std::bind. Neither you can return any other value,
 /// but an integer result code. If necessary you can bind output parameters by reference or use some other more complicated nullary functor, which
 /// maintains state. This includes class methods, static class methods etc.
 ///
@@ -196,7 +198,7 @@ public:
 
     // translator holder interface
     // invokes the function F inside the try/catch guarding against specific exception
-    virtual int operator()( boost::function<int ()> const& F ) = 0;
+    virtual int operator()( std::function<int ()> const& F ) = 0;
 
     // erases specific translator holder from the chain
     translator_holder_base_ptr erase( translator_holder_base_ptr this_, const_string tag )
@@ -367,14 +369,14 @@ public:
     /// @param[in] F  Function to monitor
     /// @returns  value returned by function call F().
     /// @see vexecute
-    int         execute( boost::function<int ()> const& F );
+    int         execute( std::function<int ()> const& F );
 
     /// @brief Execution monitor entry point for functions returning void
     ///
     /// This method is semantically identical to execution_monitor::execute, but doesn't produce any result code.
     /// @param[in] F  Function to monitor
     /// @see execute
-    void         vexecute( boost::function<void ()> const& F );
+    void         vexecute( std::function<void ()> const& F );
     // @}
 
     // @name Exception translator registration
@@ -420,7 +422,7 @@ public:
 
 private:
     // implementation helpers
-    int         catch_signals( boost::function<int ()> const& F );
+    int         catch_signals( std::function<int ()> const& F );
 
     // Data members
     detail::translator_holder_base_ptr  m_custom_translators;
@@ -441,7 +443,7 @@ public:
     : translator_holder_base( next, tag ), m_translator( tr ) {}
 
     // translator holder interface
-    int operator()( boost::function<int ()> const& F ) override
+    int operator()( std::function<int ()> const& F ) override
     {
         BOOST_TEST_I_TRY {
             return m_next ? (*m_next)( F ) : F();

@@ -16,12 +16,10 @@
 #include <boost/test/unit_test_suite.hpp>
 #include <boost/test/utils/string_cast.hpp>
 
-// Boost
-#include <type_traits>
+// STL
+#include <functional>
 #include <memory>
-
-#include <boost/bind/bind.hpp>
-#include <boost/function/function1.hpp>
+#include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -54,7 +52,7 @@ namespace ut_detail {
 template<typename ParamType, typename ParamIter>
 class param_test_case_generator : public test_unit_generator {
 public:
-    param_test_case_generator( boost::function<void (ParamType)> const& test_func,
+    param_test_case_generator( std::function<void (ParamType)> const& test_func,
                                const_string                             tc_name,
                                const_string                             tc_file,
                                std::size_t                              tc_line,
@@ -74,7 +72,7 @@ public:
         if( m_par_begin == m_par_end )
             return (test_unit*)0;
 
-        test_unit* res = new test_case( m_tc_name + "_" + utils::string_cast(m_index), m_tc_file, m_tc_line, boost::bind( m_test_func, *m_par_begin ) );
+        test_unit* res = new test_case( m_tc_name + "_" + utils::string_cast(m_index), m_tc_file, m_tc_line, std::bind( m_test_func, *m_par_begin ) );
 
         ++m_par_begin;
         ++m_index;
@@ -84,7 +82,7 @@ public:
 
 private:
     // Data members
-    boost::function<void (ParamType)>    m_test_func;
+    std::function<void (ParamType)>    m_test_func;
     std::string             m_tc_name;
     const_string            m_tc_file;
     std::size_t             m_tc_line;
@@ -116,7 +114,7 @@ struct user_param_tc_method_invoker {
 
 template<typename ParamType, typename ParamIter>
 inline ut_detail::param_test_case_generator<ParamType,ParamIter>
-make_test_case( boost::function<void (ParamType)> const& test_func,
+make_test_case( std::function<void (ParamType)> const& test_func,
                 const_string                             tc_name,
                 const_string                             tc_file,
                 std::size_t                              tc_line,
