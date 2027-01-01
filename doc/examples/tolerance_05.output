@@ -1,8 +1,8 @@
 //[example_output
 > tolerance_05
 Running 1 test case...
-../doc/examples/tolerance_05.run.cpp(20): error: in "test": check o1 == o2 has failed [ 1 !=  0.99]
-../doc/examples/tolerance_05.run.cpp(21): error: in "test": check o1 == d2 has failed [ 1 != 0.98999999999999999]
+../doc/examples/tolerance_05.run-fail.cpp:22: error: in "test": check o1 == o3 has failed [std::optional<double>(1) != std::optional<double>(0.90000000000000002)]: relative difference exceeds tolerance [0.111111 > 0.02]
+../doc/examples/tolerance_05.run-fail.cpp:23: error: in "test": check o1 == d3 has failed [std::optional<double>(1) != 0.90000000000000002]: relative difference exceeds tolerance [0.111111 > 0.02]
 
 *** 2 failures are detected in the test module "tolerance_05"
 //]

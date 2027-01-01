@@ -23,7 +23,6 @@ else()
       detail
       exception
       mpl
-      optional
       preprocessor
 
       # Secondary dependencies
