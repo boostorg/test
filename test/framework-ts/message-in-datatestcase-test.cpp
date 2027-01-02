@@ -103,7 +103,7 @@ struct guard {
 BOOST_AUTO_TEST_CASE( messages_in_datasets )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME "messages-in-datasets-test.pattern"
 

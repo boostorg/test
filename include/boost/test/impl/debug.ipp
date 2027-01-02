@@ -22,8 +22,6 @@
 #include <boost/test/debug.hpp>
 #include <boost/test/debug_config.hpp>
 
-#include <boost/core/ignore_unused.hpp>
-
 // Implementation on Windows
 #if defined(_WIN32) && !defined(UNDER_CE) && !defined(BOOST_DISABLE_WIN32) // ******* WIN32
 
@@ -997,7 +995,7 @@ attach_debugger( bool break_or_continue )
 void
 detect_memory_leaks( bool on_off, unit_test::const_string report_file )
 {
-    boost::ignore_unused( on_off );
+    (void)on_off;
 
 #ifdef BOOST_MS_CRT_BASED_DEBUG
     int flags = _CrtSetDbgFlag( _CRTDBG_REPORT_FLAG );
@@ -1019,7 +1017,7 @@ detect_memory_leaks( bool on_off, unit_test::const_string report_file )
 
     _CrtSetDbgFlag ( flags );
 #else
-    boost::ignore_unused( report_file );
+    (void)report_file;
 #endif // BOOST_MS_CRT_BASED_DEBUG
 }
 
@@ -1033,7 +1031,7 @@ detect_memory_leaks( bool on_off, unit_test::const_string report_file )
 void
 break_memory_alloc( long mem_alloc_order_num )
 {
-    boost::ignore_unused( mem_alloc_order_num );
+    (void)mem_alloc_order_num;
 
 #ifdef BOOST_MS_CRT_BASED_DEBUG
     // only set the value if one was supplied (do not use default used by UTF just as a indicator to enable leak detection)

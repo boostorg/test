@@ -17,8 +17,6 @@
 #include <boost/test/data/monomorphic/fwd.hpp>
 #include <boost/test/data/index_sequence.hpp>
 
-#include <boost/core/ref.hpp>
-
 #include <algorithm>
 #include <memory>
 #include <type_traits>

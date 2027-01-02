@@ -25,10 +25,10 @@
 #include <boost/preprocessor/seq/for_each.hpp>
 #endif
 #include <type_traits>
-#include <boost/utility/addressof.hpp>
 
 // STL
 #include <iosfwd>
+#include <memory>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -130,7 +130,7 @@ public:
     explicit        readonly_property( write_param_t init_value ) : base_prop( init_value ) {}
 
     // access methods
-    arrow_res_t     operator->() const      { return boost::addressof( base_prop::value ); }
+    arrow_res_t     operator->() const      { return std::addressof( base_prop::value ); }
 };
 
 //____________________________________________________________________________//
@@ -174,8 +174,8 @@ public:
 
     // access methods
     void            set( write_param_t v )  { base_prop::value = v; }
-    arrow_res_t     operator->()            { return boost::addressof( base_prop::value ); }
-    const_arrow_res_t operator->() const    { return boost::addressof( base_prop::value ); }
+    arrow_res_t     operator->()            { return std::addressof( base_prop::value ); }
+    const_arrow_res_t operator->() const    { return std::addressof( base_prop::value ); }
 
 #ifndef BOOST_TEST_NO_PROTECTED_USING
     using           base_prop::value;

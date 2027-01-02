@@ -57,7 +57,7 @@ struct log_guard {
 
 void very_bad_foo()  {
     log_guard lg;
-    boost::ignore_unused( lg );
+    (void)lg;
     onullstream_type null_out;
     unit_test_log.set_stream( null_out );
     BOOST_FAIL( "" );
@@ -66,7 +66,7 @@ void very_bad_foo()  {
 void timeout_foo()
 {
     log_guard lg;
-    boost::ignore_unused( lg );
+    (void)lg;
     onullstream_type null_out;
     unit_test_log.set_stream( null_out );
     using boost::execution_exception;
@@ -127,7 +127,7 @@ struct guard {
 BOOST_AUTO_TEST_CASE( test_result_reports )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME "result_report_test.pattern"
 
@@ -299,7 +299,7 @@ void check2( output_test_stream& output, test_suite* ts )
 BOOST_AUTO_TEST_CASE( test_result_reports_default_behaviour )
 {
     guard G;
-    boost::ignore_unused( G );
+    (void)G;
 
 #define PATTERN_FILE_NAME_DEFAULT_BEHAVIOUR "result_report_test.pattern.default_behaviour"
 

@@ -20,8 +20,6 @@
 #include <boost/preprocessor/seq/size.hpp>
 #include <boost/preprocessor/seq/to_tuple.hpp>
 
-#include <boost/core/ignore_unused.hpp>
-
 #include <boost/test/detail/suppress_warnings.hpp>
 
 //____________________________________________________________________________//
@@ -105,7 +103,7 @@ do {                                                                            
         BOOST_TEST_TOOL_IMPL( 2, false, "exception " BOOST_STRINGIZE(E) " expected but not raised", \
                               TL, CHECK_MSG, _ );                                       \
     } catch( E const& ex ) {                                                            \
-        boost::ignore_unused( ex );                                                     \
+        (void)ex;                                                                       \
         BOOST_TEST_TOOL_IMPL( 2, P,                                                     \
                               "exception \"" BOOST_STRINGIZE( E )"\" raised as expected" postfix,   \
                               TL, CHECK_MSG, _  );                                      \

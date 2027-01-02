@@ -767,7 +767,7 @@ struct print_log_value<double> {
 TEST_CASE( test_BOOST_TEST_fpv_comp )
 {
     ScientificNotationExponentOutputNormalizer norm;
-    boost::ignore_unused( norm );
+    (void)norm;
 
     double d1 = 1.1e-5;
     double d2 = 1.101e-5;
@@ -929,7 +929,7 @@ BOOST_AUTO_TEST_CASE( test_rvalue_erasure )
 TEST_CASE( test_BOOST_TEST_fpv_comp_on_collections )
 {
     ScientificNotationExponentOutputNormalizer norm;
-    boost::ignore_unused( norm );
+    (void)norm;
 
     using namespace boost::test_tools;
     ut::unit_test_log.set_threshold_level( ut::log_successful_tests ); // we log everything

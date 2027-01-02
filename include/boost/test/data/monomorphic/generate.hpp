@@ -16,7 +16,6 @@
 #include <boost/test/data/config.hpp>
 #include <boost/test/data/monomorphic/fwd.hpp>
 
-#include <boost/core/ref.hpp>
 #include <type_traits>
 
 #include <boost/test/detail/suppress_warnings.hpp>
@@ -88,7 +87,7 @@ public:
     data::size_t    size() const            { return m_generator.capacity(); }
 
     //! Iterator on the beginning of the dataset
-    iterator        begin() const           { return iterator( boost::ref(const_cast<Generator&>(m_generator)) ); }
+    iterator        begin() const           { return iterator( const_cast<Generator&>(m_generator) ); }
 
 private:
     // Data members
