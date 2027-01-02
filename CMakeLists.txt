@@ -17,7 +17,6 @@ set(_boost_test_dependencies
   Boost::describe
   Boost::exception
   Boost::function
-  Boost::iterator
   Boost::mpl
   Boost::optional
   Boost::preprocessor

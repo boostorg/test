@@ -47,6 +47,7 @@ Boost.Test releases:
 * remove dependency on Boost.NumericConversion
 * remove dependency on Boost.Utility
 * remove dependency on Boost.IO
+* remove dependency on Boost.Iterator
 
 
 [h5 Breaking changes]
@@ -60,6 +61,9 @@ Boost.Test releases:
   In particular the instance given to `BOOST_CLASS_TEST_CASE` and `BOOST_PARAM_CLASS_TEST_CASE` should now be
   a `std::shared_ptr`, and the types `boost::unit_test::decorator::base_ptr` and
   `boost::unit_test::test_unit_fixture_ptr` are aliases of `std::shared_ptr`.
+* The header `boost/test/utils/iterator/input_iterator_facade.hpp` and the class
+  `boost::unit_test::utils::range_token_iterator` are removed: Boost.Test tokenizes strings only, with
+  `boost::unit_test::utils::string_token_iterator`.
 
 
 [#ref_CHANGE_LOG_3_25][h4 Boost.Test v3.25 / boost 1.93]

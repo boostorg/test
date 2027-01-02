@@ -17,13 +17,8 @@
 #include <boost/test/unit_test.hpp>
 #include <boost/test/utils/iterator/token_iterator.hpp>
 
-// BOOST
-#include <boost/iterator/transform_iterator.hpp>
-
 // STL
 #include <iostream>
-#include <list>
-#include <iterator>
 
 #ifdef BOOST_NO_STDC_NAMESPACE
 namespace std{ using ::toupper; using ::tolower; }
@@ -119,70 +114,6 @@ BOOST_AUTO_TEST_CASE( test_custom_compare )
     my_token_iterator end;
     BOOST_CHECK_EQUAL_COLLECTIONS( tit, end, res, res + sizeof(res)/sizeof(char const*) );
 }
-
-//____________________________________________________________________________//
-
-BOOST_AUTO_TEST_CASE( test_range_token_iterator )
-{
-    typedef utu::range_token_iterator<std::list<char>::iterator> my_token_iterator;
-
-    std::list<char> l;
-    char const* pattern = "a bc , cd";
-    std::copy( pattern, pattern+9, std::back_inserter( l ) );
-
-    my_token_iterator tit( l.begin(), l.end() );
-    char const* res[] = { "a", "bc", ",", "cd" };
-
-    my_token_iterator end;
-    BOOST_CHECK_EQUAL_COLLECTIONS( tit, end, res, res + sizeof(res)/sizeof(char const*) );
-}
-
-//____________________________________________________________________________//
-
-template<typename Iter>
-void moo( Iter b )
-{
-    char const* res[6] = { "ABC", "SDF", " ", "SD", "FG", " " };
-
-    Iter end;
-    BOOST_CHECK_EQUAL_COLLECTIONS( b, end, res, res+sizeof(res)/sizeof(char const*) );
-}
-
-template<typename Iter>
-void foo( Iter b, Iter e )
-{
-    moo( utu::make_range_token_iterator( b, e, (utu::kept_delimeters = utu::dt_isspace, utu::dropped_delimeters = "2" )) );
-}
-
-inline char loo( char c ) { return (char)(std::toupper)( c ); }
-
-BOOST_AUTO_TEST_CASE( test_make_range_token_iterator )
-{
-    char const* str = "Abc22sdf sd2fg ";
-
-    foo( boost::make_transform_iterator( str, loo ),
-         boost::make_transform_iterator( str+15, loo ) );
-}
-
-//____________________________________________________________________________//
-
-#if DEBUG_ONLY
-
-BOOST_AUTO_TEST_CASE( test_istream_token_iterator )
-{
-    typedef utu::range_token_iterator<std::istream_iterator<char> > my_token_iterator;
-
-    std::istream_iterator<char> in_it( std::cin );
-
-    my_token_iterator tit( in_it, std::istream_iterator<char>(), utu::dropped_delimeters = ":" );
-
-    while( tit != my_token_iterator() ) {
-        std::cout << '<' << *tit << '>';
-        ++tit;
-    }
-}
-
-#endif
 
 //____________________________________________________________________________//
 

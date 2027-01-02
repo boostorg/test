@@ -9,7 +9,7 @@
 //
 //  Version     : $Revision$
 //
-//  Description : token iterator for string and range tokenization
+//  Description : token iterator for string tokenization
 // ***************************************************************************
 
 #ifndef BOOST_TEST_UTILS_TOKEN_ITERATOR_HPP
@@ -19,10 +19,6 @@
 #include <boost/config.hpp>
 #include <boost/detail/workaround.hpp>
 
-#include <boost/iterator/iterator_categories.hpp>
-#include <boost/iterator/iterator_traits.hpp>
-
-#include <boost/test/utils/iterator/input_iterator_facade.hpp>
 #include <boost/test/utils/basic_cstring/basic_cstring.hpp>
 #include <boost/test/utils/named_params.hpp>
 #include <boost/test/utils/foreach.hpp>
@@ -30,6 +26,8 @@
 // STL
 #include <iosfwd>
 #include <cctype>
+#include <cstddef>
+#include <iterator>
 
 #include <boost/test/detail/suppress_warnings.hpp>
 
@@ -124,38 +122,6 @@ private:
     ti_delimeter_type   m_type;
 };
 
-// ************************************************************************** //
-// **************                 token_assigner               ************** //
-// ************************************************************************** //
-
-template<typename TraversalTag>
-struct token_assigner {
-#if BOOST_WORKAROUND( BOOST_DINKUMWARE_STDLIB, < 306 )
-    template<typename Iterator, typename C, typename T>
-    static void assign( Iterator b, Iterator e, std::basic_string<C,T>& t )
-    { for( ; b != e; ++b ) t += *b; }
-
-    template<typename Iterator, typename C>
-    static void assign( Iterator b, Iterator e, basic_cstring<C>& t )  { t.assign( b, e ); }
-#else
-    template<typename Iterator, typename Token>
-    static void assign( Iterator b, Iterator e, Token& t )  { t.assign( b, e ); }
-#endif
-    template<typename Iterator, typename Token>
-    static void append_move( Iterator& b, Token& )          { ++b; }
-};
-
-//____________________________________________________________________________//
-
-template<>
-struct token_assigner<single_pass_traversal_tag> {
-    template<typename Iterator, typename Token>
-    static void assign( Iterator /*b*/, Iterator /*e*/, Token& /*t*/ )  {}
-
-    template<typename Iterator, typename Token>
-    static void append_move( Iterator& b, Token& t )        { t += *b; ++b; }
-};
-
 } // namespace ut_detail
 
 // ************************************************************************** //
@@ -170,30 +136,101 @@ nfp::typed_keyword<std::size_t,struct max_tokens_t > max_tokens;
 }
 
 // ************************************************************************** //
-// **************             token_iterator_base              ************** //
+// **************          basic_string_token_iterator         ************** //
 // ************************************************************************** //
 
-template<typename Derived,
-         typename CharT,
-         typename CharCompare   = ut_detail::default_char_compare<CharT>,
-         typename ValueType     = basic_cstring<CharT const>,
-         typename Reference     = basic_cstring<CharT const>,
-         typename Traversal     = forward_traversal_tag>
-class token_iterator_base
-: public input_iterator_facade<Derived,ValueType,Reference,Traversal> {
-    typedef basic_cstring<CharT const>                                      cstring;
-    typedef ut_detail::delim_policy<CharT,CharCompare>                      delim_policy;
-    typedef input_iterator_facade<Derived,ValueType,Reference,Traversal>    base;
+/// Input iterator over the tokens of a string.
+///
+/// The tokens are views on the string given to the constructor, which should outlive the iterator.
+/// A default constructed iterator indicates the end of the tokens.
+template<typename CharT,
+         typename CharCompare = ut_detail::default_char_compare<CharT> >
+class basic_string_token_iterator {
+    typedef basic_cstring<CharT const>                      cstring;
+    typedef typename cstring::iterator                      iterator;
+    typedef ut_detail::delim_policy<CharT,CharCompare>      delim_policy;
 
-protected:
-    // Constructor
-    explicit    token_iterator_base()
+public:
+    // Iterator types
+    typedef std::input_iterator_tag     iterator_category;
+    typedef cstring                     value_type;
+    typedef std::ptrdiff_t              difference_type;
+    typedef cstring const*              pointer;
+    typedef cstring                     reference;
+
+    // Constructors
+    explicit    basic_string_token_iterator()
     : m_is_dropped( dt_isspace )
     , m_is_kept( dt_ispunct )
     , m_keep_empty_tokens( false )
     , m_tokens_left( static_cast<std::size_t>(-1) )
     , m_token_produced( false )
+    , m_valid( false )
     {
+    }
+
+    explicit    basic_string_token_iterator( cstring src )
+    : basic_string_token_iterator()
+    {
+        m_src = src;
+
+        init();
+    }
+
+    // warning: making the constructor accept anything else than a cstring should
+    // ensure that no temporary object is created during string creation (previous
+    // definition was "template<typename Src, typename Modifier> basic_string_token_iterator( Src src ..."
+    // which may create a temporary string copy when called with an std::string.
+    template<typename Modifier>
+    basic_string_token_iterator( cstring src, Modifier const& m )
+    : basic_string_token_iterator()
+    {
+        m_src = src;
+
+        apply_modifier( m );
+
+        init();
+    }
+
+    // Input iterator interface
+    reference   operator*() const   { return m_value; }
+    pointer     operator->() const  { return &m_value; }
+
+    basic_string_token_iterator& operator++()
+    {
+        // incrementing an iterator that reached the end is safe
+        if( m_valid )
+            m_valid = get();
+
+        return *this;
+    }
+
+    basic_string_token_iterator operator++( int )
+    {
+        basic_string_token_iterator res( *this );
+
+        ++*this;
+
+        return res;
+    }
+
+    // two iterators that reached the end are equal, any other two are different
+    friend bool operator==( basic_string_token_iterator const& lhs, basic_string_token_iterator const& rhs )
+    {
+        return !lhs.m_valid && !rhs.m_valid;
+    }
+
+    friend bool operator!=( basic_string_token_iterator const& lhs, basic_string_token_iterator const& rhs )
+    {
+        return !(lhs == rhs);
+    }
+
+private:
+    void        init()
+    {
+        m_valid = true;
+
+        ++*this;
     }
 
     template<typename Modifier>
@@ -212,13 +249,22 @@ protected:
         nfp::opt_assign( m_tokens_left, m, max_tokens );
     }
 
-    template<typename Iter>
-    bool                    get( Iter& begin, Iter end )
+    // extracts the next token from the source, returns false if there is none
+    bool        get()
     {
-        typedef ut_detail::token_assigner<BOOST_DEDUCED_TYPENAME iterator_traversal<Iter>::type> Assigner;
-        Iter check_point;
+        iterator begin = m_src.begin();
+        bool res = get( begin, m_src.end() );
 
-        this->m_value.clear();
+        m_src.assign( begin, m_src.end() );
+
+        return res;
+    }
+
+    bool        get( iterator& begin, iterator end )
+    {
+        iterator check_point;
+
+        m_value.clear();
 
         if( !m_keep_empty_tokens ) {
             while( begin != end && m_is_dropped( *begin ) )
@@ -230,13 +276,12 @@ protected:
             check_point = begin;
 
             if( m_tokens_left == 1 )
-                while( begin != end )
-                    Assigner::append_move( begin, this->m_value );
+                begin = end;
             else if( m_is_kept( *begin ) )
-                Assigner::append_move( begin, this->m_value );
+                ++begin;
             else
                 while( begin != end && !m_is_dropped( *begin ) && !m_is_kept( *begin ) )
-                    Assigner::append_move( begin, this->m_value );
+                    ++begin;
 
             --m_tokens_left;
         }
@@ -251,7 +296,7 @@ protected:
             }
             if( m_is_kept( *begin ) ) {
                 if( m_token_produced )
-                    Assigner::append_move( begin, this->m_value );
+                    ++begin;
 
                 m_token_produced = !m_token_produced;
             }
@@ -262,150 +307,31 @@ protected:
                     check_point = ++begin;
 
                 while( begin != end && !m_is_dropped( *begin ) && !m_is_kept( *begin ) )
-                    Assigner::append_move( begin, this->m_value );
+                    ++begin;
 
                 m_token_produced = true;
             }
         }
 
-        Assigner::assign( check_point, begin, this->m_value );
+        m_value.assign( check_point, begin );
 
         return true;
     }
 
-private:
     // Data members
     delim_policy            m_is_dropped;
     delim_policy            m_is_kept;
     bool                    m_keep_empty_tokens;
     std::size_t             m_tokens_left;
     bool                    m_token_produced;
-};
 
-// ************************************************************************** //
-// **************          basic_string_token_iterator         ************** //
-// ************************************************************************** //
-
-template<typename CharT,
-         typename CharCompare = ut_detail::default_char_compare<CharT> >
-class basic_string_token_iterator
-: public token_iterator_base<basic_string_token_iterator<CharT,CharCompare>,CharT,CharCompare> {
-    typedef basic_cstring<CharT const> cstring;
-    typedef token_iterator_base<basic_string_token_iterator<CharT,CharCompare>,CharT,CharCompare> base;
-public:
-    explicit    basic_string_token_iterator() {}
-    explicit    basic_string_token_iterator( cstring src )
-    : m_src( src )
-    {
-        this->init();
-    }
-
-    // warning: making the constructor accept anything else than a cstring should
-    // ensure that no temporary object is created during string creation (previous
-    // definition was "template<typename Src, typename Modifier> basic_string_token_iterator( Src src ..."
-    // which may create a temporary string copy when called with an std::string.
-    template<typename Modifier>
-    basic_string_token_iterator( cstring src, Modifier const& m )
-    : m_src( src )
-    {
-        this->apply_modifier( m );
-
-        this->init();
-    }
-
-private:
-    friend class input_iterator_core_access;
-
-    // input iterator implementation
-    bool        get()
-    {
-        typename cstring::iterator begin = m_src.begin();
-        bool res = base::get( begin, m_src.end() );
-
-        m_src.assign( begin, m_src.end() );
-
-        return res;
-    }
-
-    // Data members
-    cstring     m_src;
+    cstring                 m_src;
+    cstring                 m_value;
+    bool                    m_valid;
 };
 
 typedef basic_string_token_iterator<char>       string_token_iterator;
 typedef basic_string_token_iterator<wchar_t>    wstring_token_iterator;
-
-// ************************************************************************** //
-// **************              range_token_iterator            ************** //
-// ************************************************************************** //
-
-template<typename Iter,
-         typename CharCompare = ut_detail::default_char_compare<BOOST_DEDUCED_TYPENAME iterator_value<Iter>::type>,
-         typename ValueType   = std::basic_string<BOOST_DEDUCED_TYPENAME iterator_value<Iter>::type>,
-         typename Reference   = ValueType const&>
-class range_token_iterator
-: public token_iterator_base<range_token_iterator<Iter,CharCompare,ValueType,Reference>,
-                             typename iterator_value<Iter>::type,CharCompare,ValueType,Reference> {
-    typedef basic_cstring<typename ValueType::value_type> cstring;
-    typedef token_iterator_base<range_token_iterator<Iter,CharCompare,ValueType,Reference>,
-                                typename iterator_value<Iter>::type,CharCompare,ValueType,Reference> base;
-public:
-    explicit    range_token_iterator() {}
-    explicit    range_token_iterator( Iter begin, Iter end = Iter() )
-    : m_begin( begin ), m_end( end )
-    {
-        this->init();
-    }
-    range_token_iterator( range_token_iterator const& rhs )
-    : base( rhs )
-    {
-        if( this->m_valid ) {
-            m_begin = rhs.m_begin;
-            m_end   = rhs.m_end;
-        }
-    }
-
-    template<typename Modifier>
-    range_token_iterator( Iter begin, Iter end, Modifier const& m )
-    : m_begin( begin ), m_end( end )
-    {
-        this->apply_modifier( m );
-
-        this->init();
-    }
-
-private:
-    friend class input_iterator_core_access;
-
-    // input iterator implementation
-    bool        get()
-    {
-        return base::get( m_begin, m_end );
-    }
-
-    // Data members
-    Iter m_begin;
-    Iter m_end;
-};
-
-// ************************************************************************** //
-// **************            make_range_token_iterator         ************** //
-// ************************************************************************** //
-
-template<typename Iter>
-inline range_token_iterator<Iter>
-make_range_token_iterator( Iter begin, Iter end = Iter() )
-{
-    return range_token_iterator<Iter>( begin, end );
-}
-
-//____________________________________________________________________________//
-
-template<typename Iter,typename Modifier>
-inline range_token_iterator<Iter>
-make_range_token_iterator( Iter begin, Iter end, Modifier const& m )
-{
-    return range_token_iterator<Iter>( begin, end, m );
-}
 
 //____________________________________________________________________________//
 
