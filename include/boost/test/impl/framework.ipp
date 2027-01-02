@@ -49,9 +49,9 @@
 
 // Boost
 #include <boost/test/utils/timer.hpp>
-#include <boost/bind/bind.hpp>
 
 // STL
+#include <algorithm>
 #include <functional>
 #include <limits>
 #include <map>
@@ -270,8 +270,8 @@ private:
         std::vector<component> const& filters = m_components[m_depth-1];
 
         // look for match
-        using namespace boost::placeholders;
-        return std::find_if( filters.begin(), filters.end(), bind( &component::pass, _1, std::ref(tu) ) ) != filters.end();
+        return std::find_if( filters.begin(), filters.end(),
+                             std::bind( &component::pass, std::placeholders::_1, std::ref(tu) ) ) != filters.end();
     }
 
     // test_tree_visitor interface
@@ -705,7 +705,7 @@ public:
         // 30. Execute setup fixtures if any; any failure here leads to test unit abortion
         BOOST_TEST_FOREACH( test_unit_fixture_ptr, F, tu.p_fixtures.get() ) {
             ut_detail::test_unit_id_restore restore_current_test_unit(m_curr_test_unit, tu.p_id);
-            result = unit_test_monitor.execute_and_translate( boost::bind( &test_unit_fixture::setup, F ) );
+            result = unit_test_monitor.execute_and_translate( [F]() { F->setup(); } );
             if( result != unit_test_monitor_t::test_ok )
                 break;
             test_results const& test_rslt = unit_test::results_collector.results( m_curr_test_unit );
@@ -828,7 +828,7 @@ public:
             // execute teardown fixtures if any in reverse order
             BOOST_TEST_REVERSE_FOREACH( test_unit_fixture_ptr, F, tu.p_fixtures.get() ) {
                 ut_detail::test_unit_id_restore restore_current_test_unit(m_curr_test_unit, tu.p_id);
-                result = (std::min)( result, unit_test_monitor.execute_and_translate( boost::bind( &test_unit_fixture::teardown, F ), 0 ) );
+                result = (std::min)( result, unit_test_monitor.execute_and_translate( [F]() { F->teardown(); }, 0 ) );
 
                 if( unit_test_monitor.is_critical_error( result ) )
                     break;
@@ -985,10 +985,7 @@ setup_loggers()
             runtime_config::stream_holder& stream_logger = s_frk_state().m_log_sinks[format];
             if( runtime_config::has( runtime_config::btrt_log_sink ) ) {
                 // we remove all streams in this case, so we do not specify the format
-                boost::function< void () > log_cleaner = boost::bind( &unit_test_log_t::set_stream,
-                                                                      &unit_test_log,
-                                                                      std::ref(std::cout)
-                                                                      );
+                std::function< void () > log_cleaner = []() { unit_test_log.set_stream( std::cout ); };
                 stream_logger.setup( runtime_config::get<std::string>( runtime_config::btrt_log_sink ),
                                      log_cleaner );
             }
@@ -1118,10 +1115,7 @@ setup_loggers()
                     unit_test_log.set_threshold_level( format, formatter_log_level );
 
                     runtime_config::stream_holder& stream_logger = s_frk_state().m_log_sinks[format];
-                    boost::function< void () > log_cleaner = boost::bind( &unit_test_log_t::set_stream,
-                                                                          &unit_test_log,
-                                                                          format,
-                                                                          std::ref(std::cout) );
+                    std::function< void () > log_cleaner = [format]() { unit_test_log.set_stream( format, std::cout ); };
                     if( ++current_format_specs != utils::string_token_iterator() &&
                         current_format_specs->size() ) {
                         stream_logger.setup( *current_format_specs,
@@ -1176,9 +1170,7 @@ init( init_unit_test_func init_func, int argc, char* argv[] )
     results_reporter::set_format( runtime_config::get<output_format>( runtime_config::btrt_report_format ) );
 
     if( runtime_config::has( runtime_config::btrt_report_sink ) ) {
-        boost::function< void () > report_cleaner = boost::bind( &results_reporter::set_stream,
-                                                                 std::ref(std::cerr)
-                                                                );
+        std::function< void () > report_cleaner = []() { results_reporter::set_stream( std::cerr ); };
         s_frk_state().m_report_sink.setup( runtime_config::get<std::string>( runtime_config::btrt_report_sink ),
                                            report_cleaner );
     }
@@ -1207,7 +1199,7 @@ init( init_unit_test_func init_func, int argc, char* argv[] )
 
     // 70. Invoke test module initialization routine
     BOOST_TEST_I_TRY {
-        s_frk_state().m_aux_em.vexecute( boost::bind( &impl::invoke_init_func, init_func ) );
+        s_frk_state().m_aux_em.vexecute( std::bind( &impl::invoke_init_func, init_func ) );
     }
     BOOST_TEST_I_CATCH( execution_exception, ex )  {
         BOOST_TEST_SETUP_ASSERT( false, ex.what() );
@@ -1665,7 +1657,7 @@ run( test_unit_id id, bool continue_test )
         BOOST_TEST_FOREACH( test_observer*, to, impl::s_frk_state().m_observers ) {
             BOOST_TEST_I_TRY {
                 ut_detail::test_unit_id_restore restore_current_test_unit(impl::s_frk_state().m_curr_test_unit, id);
-                unit_test_monitor_t::error_level result = unit_test_monitor.execute_and_translate( boost::bind( &test_observer::test_start, to, tcc.p_count, id ) );
+                unit_test_monitor_t::error_level result = unit_test_monitor.execute_and_translate( std::bind( &test_observer::test_start, to, tcc.p_count, id ) );
                 if( init_ok ) {
                     if( result != unit_test_monitor_t::test_ok ) {
                         init_ok = false;

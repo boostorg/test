@@ -253,7 +253,7 @@ See [link boost_test.tests_organization.enabling here] for more details.
 [section:decorator_fixture fixture (decorator)]
 
 ``
-fixture(const boost::function<void()>& setup, const boost::function<void()>& teardown = {});
+fixture(const std::function<void()>& setup, const std::function<void()>& teardown = {});
 
 template <typename Fx>
   fixture<Fx>();
@@ -309,7 +309,7 @@ See [link boost_test.tests_organization.tests_grouping here] for more details.
 
 [def __class_assertion_result__ [classref boost::test_tools::assertion_result test_tools::assertion_result]]
 ``
-typedef boost::function<__class_assertion_result__ (test_unit_id)> predicate_t;
+typedef std::function<__class_assertion_result__ (test_unit_id)> predicate_t;
 
 precondition(predicate_t predicate);
 ``

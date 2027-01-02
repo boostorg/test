@@ -18,8 +18,7 @@
 
 #include <boost/thread.hpp>
 #include <boost/thread/barrier.hpp>
-#include <boost/bind/bind.hpp>
-#include <boost/ref.hpp>
+#include <functional>
 
 using namespace boost;
 namespace ut = boost::unit_test;
@@ -49,7 +48,7 @@ BOOST_AUTO_TEST_CASE( test_multiple_assertion_faults)
                                  // until all 100 threads were created
 
     for(size_t i=0; i<100; ++i)
-        tg.create_thread(boost::bind(thread_function, ref(b))); /// create a thread and pass it the barrier
+        tg.create_thread(std::bind(thread_function, std::ref(b))); /// create a thread and pass it the barrier
 
     tg.join_all();
 }

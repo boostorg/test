@@ -10,13 +10,11 @@ project(boost_test VERSION "${BOOST_SUPERPROJECT_VERSION}" LANGUAGES CXX)
 
 set(_boost_test_dependencies
   Boost::assert
-  Boost::bind
   Boost::config
   Boost::core
   Boost::detail
   Boost::describe
   Boost::exception
-  Boost::function
   Boost::mpl
   Boost::optional
   Boost::preprocessor

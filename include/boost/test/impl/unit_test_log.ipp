@@ -31,6 +31,7 @@
 #include <boost/test/output/junit_log_formatter.hpp>
 
 // STL
+#include <algorithm>
 #include <memory>
 
 #include <boost/test/detail/suppress_warnings.hpp>

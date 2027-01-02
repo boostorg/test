@@ -32,12 +32,12 @@
 #include <boost/preprocessor/control/iif.hpp>
 #include <boost/preprocessor/comparison/equal.hpp>
 
-#include <boost/bind/bind.hpp>
 #include <type_traits>
 
 #include <boost/test/tools/detail/print_helper.hpp>
 #include <boost/test/utils/string_cast.hpp>
 
+#include <functional>
 #include <list>
 #include <string>
 #include <memory>
@@ -174,13 +174,13 @@ public:
 
 #if !defined(BOOST_TEST_DATASET_VARIADIC)
     // see BOOST_TEST_DATASET_MAX_ARITY to increase the default supported arity
-    // there is also a limit on boost::bind
+    // there is also a limit on std::bind
 #define TC_MAKE(z,arity,_)                                                              \
     template<BOOST_PP_ENUM_PARAMS(arity, typename Arg)>                                 \
     void    operator()( BOOST_PP_ENUM_BINARY_PARAMS(arity, Arg, const& arg) ) const     \
     {                                                                                   \
         m_test_cases.push_back( new test_case( genTestCaseName(), m_tc_file, m_tc_line, \
-           boost::bind( &TestCase::template test_method<BOOST_PP_ENUM_PARAMS(arity,Arg)>,\
+           std::bind( &TestCase::template test_method<BOOST_PP_ENUM_PARAMS(arity,Arg)>,\
            BOOST_PP_ENUM_PARAMS(arity, arg) ) ) );                                      \
     }                                                                                   \
 

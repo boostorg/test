@@ -7,7 +7,7 @@
 
 //[example_code
 #include <boost/test/included/unit_test.hpp>
-#include <boost/bind/bind.hpp>
+#include <functional>
 using namespace boost::unit_test;
 
 class test_class
@@ -28,9 +28,9 @@ test_suite* init_unit_test_suite( int /*argc*/, char* /*argv*/[] )
   std::shared_ptr<test_class> tester( new test_class );
 
   framework::master_test_suite().
-    add( BOOST_TEST_CASE( boost::bind( &test_class::test_method1, tester )));
+    add( BOOST_TEST_CASE( std::bind( &test_class::test_method1, tester.get() )));
   framework::master_test_suite().
-    add( BOOST_TEST_CASE( boost::bind( &test_class::test_method2, tester )));
+    add( BOOST_TEST_CASE( std::bind( &test_class::test_method2, tester.get() )));
   return 0;
 }
 //]

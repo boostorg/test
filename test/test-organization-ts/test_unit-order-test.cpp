@@ -23,13 +23,14 @@ typedef boost::onullstream onullstream_type;
 namespace ut = boost::unit_test;
 namespace tt = boost::test_tools;
 
+#include <functional>
 #include <iostream>
 
 //____________________________________________________________________________//
 
 void some_test() {}
 #define TC( name )                                                      \
-boost::unit_test::make_test_case( boost::function<void ()>(some_test),  \
+boost::unit_test::make_test_case( std::function<void ()>(some_test),   \
                                   BOOST_TEST_STRINGIZE( name ),         \
                                   __FILE__, __LINE__ )
 

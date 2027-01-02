@@ -7,15 +7,9 @@
 
 // Boost.Test
 #include <boost/test/unit_test.hpp>
-#include <boost/test/utils/algorithm.hpp>
 #include <boost/test/tools/floating_point_comparison.hpp>
 #include <boost/test/parameterized_test.hpp>
 using namespace boost::unit_test;
-
-// BOOST
-#include <boost/functional.hpp>
-#include <boost/mem_fn.hpp>
-#include <boost/bind/bind.hpp>
 
 // STL
 #include <string>
@@ -65,7 +59,7 @@ public:
             throw std::runtime_error( "Wrong argument size" );
 
         std::string::const_iterator it = std::find_if( arg.begin(), arg.end(),
-            BOOST_TEST_BIND1ST( boost::mem_fun( &hash_function::helper_ ), this ) );
+            std::bind( &hash_function::helper_, this, std::placeholders::_1 ) );
 
         if( it != arg.end() )
             throw std::out_of_range( std::string( "Invalid character " ) + *it );

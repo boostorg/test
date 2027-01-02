@@ -38,6 +38,7 @@
 // STL
 #include <iostream>
 #include <fstream>
+#include <cassert>
 #include <set>
 
 #include <boost/test/detail/suppress_warnings.hpp>

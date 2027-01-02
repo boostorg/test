@@ -25,9 +25,6 @@
 #include <boost/test/utils/basic_cstring/compare.hpp>
 #include <boost/test/utils/string_cast.hpp>
 
-// Boost
-#include <boost/function/function2.hpp>
-
 // STL
 #include <vector>
 

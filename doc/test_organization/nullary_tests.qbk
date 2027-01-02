@@ -31,7 +31,7 @@ registers the test case with the name `free_test_function` automatically.
 [#ref_BOOST_TEST_CASE][h4 Manual registration]
 
 The __UTF__ allows to manually create test case without parameters based on nullary free functions, nullary
-function objects (including those created with `boost::bind` and nullary `boost::function`
+function objects (including those created with `std::bind` and nullary `std::function`
 instances). To do this, employ the macro __BOOST_TEST_CASE__:
 
 ``

@@ -15,9 +15,9 @@
 // Boost.Test
 #include <boost/test/detail/config.hpp>
 
-// Boost
+// STL
+#include <functional>
 #include <memory>
-#include <boost/function/function0.hpp>
 #include <type_traits>
 #include <utility>
 
@@ -166,7 +166,7 @@ private:
 class function_based_fixture : public test_unit_fixture {
 public:
     // Constructor
-    function_based_fixture( boost::function<void ()> const& setup_, boost::function<void ()> const& teardown_ )
+    function_based_fixture( std::function<void ()> const& setup_, std::function<void ()> const& teardown_ )
     : m_setup( setup_ )
     , m_teardown( teardown_ )
     {
@@ -178,8 +178,8 @@ private:
     void                teardown() override  { if( m_teardown ) m_teardown(); }
 
     // Data members
-    boost::function<void ()>    m_setup;
-    boost::function<void ()>    m_teardown;
+    std::function<void ()>    m_setup;
+    std::function<void ()>    m_teardown;
 };
 
 } // namespace unit_test
