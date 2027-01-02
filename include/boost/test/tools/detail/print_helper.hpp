@@ -33,6 +33,10 @@
 #endif
 #if !defined(BOOST_NO_CXX17_HDR_OPTIONAL)
 #include <optional>
+#if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
+#include <boost/core/demangle.hpp>
+#include <typeinfo>
+#endif
 #endif
 
 #include <boost/test/detail/suppress_warnings.hpp>
@@ -199,16 +203,23 @@ struct print_log_value<std::nullptr_t> {
 template<typename T>
 struct print_log_value<std::optional<T>> {
     void    operator()( std::ostream& ostr, std::optional<T> const& t ) {
-        if( t )
-            ostr << ' ' << *t;
+        ostr << "std::optional";
+#if !defined(BOOST_NO_TYPEID) && !defined(BOOST_NO_RTTI)
+        ostr << '<' << boost::core::demangle( typeid(T).name() ) << '>';
+#endif
+        if( t ) {
+            ostr << '(';
+            print_log_value<T>()( ostr, *t );
+            ostr << ')';
+        }
         else
-            ostr << "--";
+            ostr << "()";
     }
 };
 template<>
 struct print_log_value<std::nullopt_t> {
     void    operator()( std::ostream& ostr, std::nullopt_t /*t*/ ) {
-        ostr << "--";
+        ostr << "std::nullopt";
     }
 };
 #endif

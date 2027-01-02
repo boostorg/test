@@ -1,0 +1,10 @@
+Running 1 test case...
+xxx/cxx17-optional-support-fail.cpp:74: Entering test suite "optional failures"
+xxx/cxx17-optional-support-fail.cpp:75: Entering test case "optional_failures"
+xxx/cxx17-optional-support-fail.cpp:43: error: in "optional failures/optional_failures": check a == b has failed [std::optional<int>(1) != std::optional<int>(2)]
+xxx/cxx17-optional-support-fail.cpp:44: error: in "optional failures/optional_failures": check std::make_optional(5) == std::nullopt has failed [std::optional<int>(5) != std::nullopt]
+xxx/cxx17-optional-support-fail.cpp:45: error: in "optional failures/optional_failures": check std::optional<int>{} == std::make_optional(5) has failed [std::optional<int>() != std::optional<int>(5)]
+xxx/cxx17-optional-support-fail.cpp:48: error: in "optional failures/optional_failures": check x == y has failed [std::optional<double>(1) != std::optional<double>(0.90000000000000002)]: relative difference exceeds tolerance [0.111111 > 0.02]
+xxx/cxx17-optional-support-fail.cpp:49: error: in "optional failures/optional_failures": check x == 0.90 has failed [std::optional<double>(1) != 0.90000000000000002]: relative difference exceeds tolerance [0.111111 > 0.02]
+xxx/cxx17-optional-support-fail.cpp:75: Leaving test case "optional_failures"
+xxx/cxx17-optional-support-fail.cpp:74: Leaving test suite "optional failures"

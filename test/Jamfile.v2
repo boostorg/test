@@ -94,6 +94,11 @@ rule docs-example-as-test ( test-file )
     test-file-name = [ path.basename $(test-file) ] ;
     test-name-rule = [ MATCH (.+)\\.(.+)\\.cpp : $(test-file-name) ] ;
 
+    local doc-example-requirements = $(requirements_documentation) ;
+    if $(test-name-rule[1]) = tolerance_05
+    {
+        doc-example-requirements += [ requires cxx17_hdr_optional ] <cxxstd>17 ;
+    }
 
     return [ boost.test-self-test $(test-name-rule[2])
               : ../doc/examples
@@ -103,7 +108,7 @@ rule docs-example-as-test ( test-file )
               : $(test-file)
               :
               :
-              : $(requirements_documentation) # requirements
+              : $(doc-example-requirements) # requirements
                 <library>/boost/rational//boost_rational
             ] ;
 }
@@ -189,6 +194,7 @@ test-suite "writing-test-ts"
   # [ boost.test-self-test run : writing-test-ts : test-timeout-suite : : : : : : $(requirements_datasets) [ requires cxx11_hdr_thread cxx11_hdr_chrono ] ]
   # [ boost.test-self-test run-fail : writing-test-ts : test-timeout-suite-fail : : : : : : $(requirements_datasets) [ requires cxx11_hdr_thread cxx11_hdr_chrono ] ]
   [ boost.test-self-test run : writing-test-ts : cxx17-optional-support : : : : : : [ requires cxx17_hdr_optional ] ]
+  [ boost.test-self-test run-fail : writing-test-ts : cxx17-optional-support-fail : : baseline-outputs/cxx17-optional-support-fail.pattern : : : : [ requires cxx17_hdr_optional ] ]
 ;
 
 #_________________________________________________________________________________________________#

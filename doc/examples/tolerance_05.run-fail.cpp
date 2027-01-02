@@ -8,17 +8,18 @@
 //[example_code
 #define BOOST_TEST_MODULE tolerance_05
 #include <boost/test/included/unit_test.hpp>
-#include <boost/optional.hpp>
-#include <boost/optional/optional_io.hpp>
+#include <optional>
 
 BOOST_AUTO_TEST_CASE(test, * boost::unit_test::tolerance(0.02))
 {
-  double                  d1 = 1.00, d2 = 0.99;
-  boost::optional<double> o1 = 1.00, o2 = 0.99;
+  double                 d1 = 1.00, d2 = 0.99, d3 = 0.90;
+  std::optional<double> o1 = 1.00, o2 = 0.99, o3 = 0.90;
 
   BOOST_TEST(d1 == d2);   // with tolerance    (double vs. double)
-  BOOST_TEST(o1 == o2);   // without tolerance (optional vs. optional)
-  BOOST_TEST(o1 == d2);   // without tolerance (optional vs. double)
-  BOOST_TEST(*o1 == *o2); // with tolerance    (double vs. double)
+  BOOST_TEST(o1 == o2);   // with tolerance    (optional vs. optional)
+  BOOST_TEST(o1 == d2);   // with tolerance    (optional vs. double)
+  BOOST_TEST(d1 == o2);   // with tolerance    (double vs. optional)
+  BOOST_TEST(o1 == o3);   // failure with tolerance (optional vs. optional)
+  BOOST_TEST(o1 == d3);   // failure with tolerance (optional vs. double)
 }
 //]

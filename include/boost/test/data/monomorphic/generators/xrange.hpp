@@ -19,7 +19,6 @@
 #include <boost/test/data/monomorphic/generate.hpp>
 
 // Boost
-#include <boost/optional.hpp>
 #include <type_traits>
 
 // STL
@@ -103,18 +102,19 @@ struct make_xrange {
     _( Params const& params )
     {
         SampleType           begin_val  = params.has( data::begin )  ? params[data::begin] : SampleType();
-        optional<SampleType> end_val    = params.has( data::end )    ? params[data::end]   : optional<SampleType>();
+        bool const           has_end    = params.has( data::end );
+        SampleType           end_val    = has_end ? params[data::end] : SampleType();
         StepType             step_val   = params.has( data::step )   ? params[data::step]  : 1;
 
         BOOST_TEST_DS_ASSERT( step_val != 0, "Range step can't be zero" );
 
         data::size_t size;
-        if( !end_val.is_initialized() )
+        if( !has_end )
             size = BOOST_TEST_DS_INFINITE_SIZE;
         else {
-            BOOST_TEST_DS_ASSERT( (step_val < 0) ^ (begin_val < *end_val), "Invalid step direction" );
+            BOOST_TEST_DS_ASSERT( (step_val < 0) ^ (begin_val < end_val), "Invalid step direction" );
 
-            SampleType  abs_distance    = step_val < 0 ? begin_val - *end_val : *end_val-begin_val;
+            SampleType  abs_distance    = step_val < 0 ? begin_val - end_val : end_val-begin_val;
             StepType    abs_step        = make_xrange::abs(step_val, (typename std::is_unsigned<StepType>::type*)0 );
             std::size_t s = static_cast<std::size_t>(abs_distance/abs_step);
 

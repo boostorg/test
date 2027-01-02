@@ -52,6 +52,7 @@
 #  include <boost/test/tools/interface.hpp>
 #  include <boost/test/tools/assertion.hpp>
 #  include <boost/test/tools/fpc_op.hpp>
+#  include <boost/test/tools/optional_opt.hpp>
 #  include <boost/test/tools/collection_comparison_op.hpp>
 #  include <boost/test/tools/cstring_comparison_op.hpp>
 

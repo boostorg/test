@@ -29,7 +29,13 @@ foreach(_h IN LISTS BOOST_UTF_DOC_EXAMPLES)
     PROPERTIES
         FOLDER "Doc examples"
         VS_DEBUGGER_WORKING_DIRECTORY ${BOOST_TEST_UNITTESTS_FOLDER})
-        target_include_directories(doc-${_hh}
+  if("${_h}" MATCHES "tolerance_05\\.run-fail\\.cpp$")
+    set_target_properties(doc-${_hh}
+      PROPERTIES
+          CXX_STANDARD 17
+          CXX_STANDARD_REQUIRED ON)
+  endif()
+  target_include_directories(doc-${_hh}
     PUBLIC
         ${BOOST_TEST_ROOT_DIR}/include/
         ${BOOST_ROOT_DIR_ABS}/)

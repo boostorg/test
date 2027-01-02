@@ -50,6 +50,9 @@ Boost.Test releases:
 * remove dependency on Boost.Iterator
 * remove dependency on Boost.Bind
 * remove dependency on Boost.Function
+* remove dependency on Boost.Optional
+* better `std::optional` support in `BOOST_TEST`: comparisons with `std::nullopt` ([github_issue 152]) and
+  tolerance-based floating-point comparisons of the contained values
 
 
 [h5 Breaking changes]

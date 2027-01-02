@@ -12,7 +12,6 @@ constant boost_dependencies :
     /boost/detail//boost_detail
     /boost/exception//boost_exception
     /boost/mpl//boost_mpl
-    /boost/optional//boost_optional
     /boost/preprocessor//boost_preprocessor ;
 
 project /boost/test
